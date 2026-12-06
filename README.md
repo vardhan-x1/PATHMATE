@@ -21,6 +21,12 @@
 
 ## ◈ About
 
+<p align="center">
+  <a href="https://pathmate-rxk0.onrender.com">
+    <strong>🌐 Live Demo — PATHMATE</strong>
+  </a>
+</p>
+
 PATHMATE is a career guidance platform designed to help students navigate the journey from academic interests to career opportunities.
 
 It brings career exploration, interest-based recommendations, college discovery, scholarship information, and AI-powered guidance into a unified experience.
