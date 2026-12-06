@@ -1,11 +1,10 @@
-
 <div align="center">
 
 # PATHMATE
 
 ### Your Future. Your Path.
 
-*A personalized career guidance platform for discovering possibilities, exploring opportunities, and shaping your future.*
+_A personalized career guidance platform for discovering possibilities, exploring opportunities, and shaping your future._
 
 [![Python](https://img.shields.io/badge/Python-3.12+-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
 [![Flask](https://img.shields.io/badge/Flask-Web_Framework-202020?style=flat-square&logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
@@ -13,7 +12,7 @@
 [![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=flat-square&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
 [![Gemini](https://img.shields.io/badge/Gemini-AI_Assistant-8E75B2?style=flat-square&logo=googlegemini&logoColor=white)](https://ai.google.dev/)
 
-[Explore Repository](https://github.com/vardhanx1-lgtm/PATHMATE) · [Report an Issue](https://github.com/vardhanx1-lgtm/PATHMATE/issues)
+[🌐 Live Demo](https://pathmate-rxk0.onrender.com) · [Explore Repository](https://github.com/vardhanx1-lgtm/PATHMATE) · [Report an Issue](https://github.com/vardhanx1-lgtm/PATHMATE/issues)
 
 </div>
 
@@ -68,17 +67,17 @@ The goal is simple: make career discovery more accessible, organized, and person
 
 ## ◈ Technology Stack
 
-| Layer | Technologies |
-|:--|:--|
-| Backend | Python, Flask |
-| Frontend | HTML5, CSS3, JavaScript |
-| Database | PostgreSQL, Neon |
-| ORM | SQLAlchemy |
-| Database Migrations | Alembic |
-| AI Integration | Google Gemini API |
-| Email Service | Brevo API |
-| Testing | Pytest |
-| Version Control | Git, GitHub |
+| Layer               | Technologies            |
+| :------------------ | :---------------------- |
+| Backend             | Python, Flask           |
+| Frontend            | HTML5, CSS3, JavaScript |
+| Database            | PostgreSQL, Neon        |
+| ORM                 | SQLAlchemy              |
+| Database Migrations | Alembic                 |
+| AI Integration      | Google Gemini API       |
+| Email Service       | Brevo API               |
+| Testing             | Pytest                  |
+| Version Control     | Git, GitHub             |
 
 ## ◈ Architecture
 
@@ -158,16 +157,16 @@ flowchart TD
     class H future
 ```
 
-| Milestone | Status |
-|:--|:--:|
-| Core platform and UI | Complete |
-| Career, college, and scholarship discovery | Complete |
-| Authentication and user profiles | Complete |
-| Orbit AI integration | Complete |
-| PostgreSQL integration | Complete |
-| Automated testing | Complete |
-| UI refinement | In progress |
-| Public cloud deployment | Planned |
+| Milestone                                  |   Status    |
+| :----------------------------------------- | :---------: |
+| Core platform and UI                       |  Complete   |
+| Career, college, and scholarship discovery |  Complete   |
+| Authentication and user profiles           |  Complete   |
+| Orbit AI integration                       |  Complete   |
+| PostgreSQL integration                     |  Complete   |
+| Automated testing                          |  Complete   |
+| UI refinement                              | In progress |
+| Public cloud deployment                    |   Planned   |
 
 ## ◈ Getting Started
 
@@ -238,13 +237,13 @@ pytest
 
 Use `.env.example` as the configuration reference.
 
-| Configuration | Purpose |
-|:--|:--|
-| `DATABASE_URL` | Database connection |
-| `SECRET_KEY` | Flask session security |
-| `BREVO_API_KEY` | Email delivery |
-| `ORBIT_AI_MODEL` | AI model configuration |
-| `ORBIT_AI_BASE_URL` | AI provider endpoint |
+| Configuration       | Purpose                |
+| :------------------ | :--------------------- |
+| `DATABASE_URL`      | Database connection    |
+| `SECRET_KEY`        | Flask session security |
+| `BREVO_API_KEY`     | Email delivery         |
+| `ORBIT_AI_MODEL`    | AI model configuration |
+| `ORBIT_AI_BASE_URL` | AI provider endpoint   |
 
 Actual variable names and required settings should follow the project's `.env.example`.
 
@@ -264,6 +263,6 @@ PATHMATE is intended to be released under the **MIT License**. See `LICENSE` for
 
 ### PATHMATE
 
-*Discover your interests. Explore your options. Shape your future.*
+_Discover your interests. Explore your options. Shape your future._
 
 </div>
