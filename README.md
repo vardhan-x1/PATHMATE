@@ -29,16 +29,42 @@ The goal is simple: make career discovery more accessible, organized, and person
 
 ## ◈ Core Features
 
-| Feature | Description |
-|:--|:--|
-| <img src="https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/compass.svg" width="20" height="20" alt="Compass"/> **Career Exploration** | Explore career sectors and detailed career paths. |
-| <img src="https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/target.svg" width="20" height="20" alt="Target"/> **Interest Matching** | Discover career directions based on personal interests. |
-| <img src="https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/graduation-cap.svg" width="20" height="20" alt="Graduation cap"/> **College Discovery** | Explore colleges and potential academic opportunities. |
-| <img src="https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/award.svg" width="20" height="20" alt="Award"/> **Scholarship Discovery** | Find scholarship opportunities for students. |
-| <img src="https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/sparkles.svg" width="20" height="20" alt="Sparkles"/> **Orbit AI** | Get AI-assisted answers to career-related questions. |
-| <img src="https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/bookmark.svg" width="20" height="20" alt="Bookmark"/> **Saved Items** | Keep track of saved careers, colleges, and scholarships. |
-| <img src="https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/shield-check.svg" width="20" height="20" alt="Shield"/> **Authentication** | User accounts with email OTP verification. |
-| <img src="https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/moon.svg" width="20" height="20" alt="Moon"/> **Theme System** | Dark and light appearance modes. |
+## ✦ Features
+
+<table>
+  <tr>
+    <td align="center" width="60"><img src="https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/compass.svg" width="24" height="24" alt="Career Discovery"></td>
+    <td><b>Career Discovery</b><br>Explore career paths across multiple sectors.</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/target.svg" width="24" height="24" alt="Career Matching"></td>
+    <td><b>Interest-Based Matching</b><br>Discover careers that align with your interests and preferences.</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/graduation-cap.svg" width="24" height="24" alt="College Discovery"></td>
+    <td><b>College Discovery</b><br>Find colleges and explore educational opportunities.</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/award.svg" width="24" height="24" alt="Scholarships"></td>
+    <td><b>Scholarship Explorer</b><br>Discover scholarship opportunities for your education.</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/sparkles.svg" width="24" height="24" alt="Orbit AI"></td>
+    <td><b>Orbit AI</b><br>Get AI-powered career guidance and answers.</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/bookmark.svg" width="24" height="24" alt="Saved Items"></td>
+    <td><b>Saved Items</b><br>Save careers, colleges, and scholarships for later.</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/shield-check.svg" width="24" height="24" alt="Authentication"></td>
+    <td><b>Secure Authentication</b><br>Email OTP verification and account management.</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/moon.svg" width="24" height="24" alt="Theme"></td>
+    <td><b>Theme Support</b><br>Minimal dark and light themes.</td>
+  </tr>
+</table>
 
 ## ◈ Technology Stack
 
