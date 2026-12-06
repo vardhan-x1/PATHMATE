@@ -1,0 +1,3216 @@
+[
+  {
+    "name": "Telangana ePASS Post-Matric Scholarship — SC Welfare (RTF & MTF)",
+    "slug": "telangana-epass-post-matric-scholarship-sc-welfare-rtf-mtf",
+    "provider": "Scheduled Castes Development Dept., Govt. of Telangana",
+    "description": "Reimbursement of Tuition Fee (RTF) and Maintenance Charges (MTF) for SC students admitted under convener quota in Intermediate, Diploma, UG, PG, and Professional courses.",
+    "education_levels_json": [
+      "Class 11-12",
+      "Diploma / Polytechnic",
+      "Undergraduate",
+      "Postgraduate",
+      "PhD / Research"
+    ],
+    "courses_json": [
+      "All"
+    ],
+    "eligibility_json": {
+      "min_percentage": null,
+      "categories": [
+        "SC"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Tuition fees",
+        "Maintenance",
+        "Accommodation"
+      ],
+      "states": [
+        "Telangana"
+      ],
+      "application_frequency": "Annual (Fresh & Renewal)",
+      "source_url": "https://telanganaepass.cgg.gov.in/"
+    },
+    "family_income_limit": 200000,
+    "award_amount_min": null,
+    "award_amount_max": null,
+    "award_summary": "Full convener tuition reimbursement + monthly MTF per Telangana GO norms",
+    "required_documents_json": [
+      "Aadhaar Card (NPCI-seeded bank account)",
+      "MeeSeva Income Certificate",
+      "MeeSeva Caste / Community Certificate (where applicable)",
+      "SSC / Previous Qualifying Exam Marks Memo",
+      "Bonafide & Allotment Order (Convener Quota)"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://telanganaepass.cgg.gov.in/",
+    "source": "Telangana ePASS Official Portal (https://telanganaepass.cgg.gov.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "Telangana ePASS Post-Matric Scholarship — ST Welfare (RTF & MTF)",
+    "slug": "telangana-epass-post-matric-scholarship-st-welfare-rtf-mtf",
+    "provider": "Tribal Welfare Dept., Govt. of Telangana",
+    "description": "Tuition fee reimbursement and maintenance charges for ST students domiciled in Telangana pursuing Intermediate, Diploma, B.Tech, MBBS, or Degree studies.",
+    "education_levels_json": [
+      "Class 11-12",
+      "Diploma / Polytechnic",
+      "Undergraduate",
+      "Postgraduate",
+      "PhD / Research"
+    ],
+    "courses_json": [
+      "All"
+    ],
+    "eligibility_json": {
+      "min_percentage": null,
+      "categories": [
+        "ST"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Tuition fees",
+        "Maintenance",
+        "Accommodation"
+      ],
+      "states": [
+        "Telangana"
+      ],
+      "application_frequency": "Annual (Fresh & Renewal)",
+      "source_url": "https://telanganaepass.cgg.gov.in/"
+    },
+    "family_income_limit": 200000,
+    "award_amount_min": null,
+    "award_amount_max": null,
+    "award_summary": "Convener tuition reimbursement + maintenance allowance per Telangana ePASS slabs",
+    "required_documents_json": [
+      "Aadhaar Card (NPCI-seeded bank account)",
+      "MeeSeva Income Certificate",
+      "MeeSeva Caste / Community Certificate (where applicable)",
+      "SSC / Previous Qualifying Exam Marks Memo",
+      "Bonafide & Allotment Order (Convener Quota)"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://telanganaepass.cgg.gov.in/",
+    "source": "Telangana ePASS Official Portal (https://telanganaepass.cgg.gov.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "Telangana ePASS Post-Matric Scholarship — BC Welfare (RTF & MTF)",
+    "slug": "telangana-epass-post-matric-scholarship-bc-welfare-rtf-mtf",
+    "provider": "Backward Classes Welfare Dept., Govt. of Telangana",
+    "description": "Supports Telangana BC students in Intermediate, Diploma, Polytechnic, Engineering, Medicine, and Degree programs with 75%+ quarterly attendance.",
+    "education_levels_json": [
+      "Class 11-12",
+      "Diploma / Polytechnic",
+      "Undergraduate",
+      "Postgraduate"
+    ],
+    "courses_json": [
+      "All"
+    ],
+    "eligibility_json": {
+      "min_percentage": null,
+      "categories": [
+        "OBC"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Tuition fees",
+        "Maintenance"
+      ],
+      "states": [
+        "Telangana"
+      ],
+      "application_frequency": "Annual (Fresh & Renewal)",
+      "source_url": "https://telanganaepass.cgg.gov.in/"
+    },
+    "family_income_limit": 200000,
+    "award_amount_min": null,
+    "award_amount_max": null,
+    "award_summary": "Tuition reimbursement + maintenance allowance (income limit ₹1.5L rural / ₹2L urban)",
+    "required_documents_json": [
+      "Aadhaar Card (NPCI-seeded bank account)",
+      "MeeSeva Income Certificate",
+      "MeeSeva Caste / Community Certificate (where applicable)",
+      "SSC / Previous Qualifying Exam Marks Memo",
+      "Bonafide & Allotment Order (Convener Quota)"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://telanganaepass.cgg.gov.in/",
+    "source": "Telangana ePASS Official Portal (https://telanganaepass.cgg.gov.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "Telangana ePASS Post-Matric Scholarship — EBC Welfare",
+    "slug": "telangana-epass-post-matric-scholarship-ebc-welfare",
+    "provider": "Economically Backward Classes / BC Welfare Dept., Govt. of Telangana",
+    "description": "Fee reimbursement and maintenance support for Economically Backward Class (EBC) students pursuing Intermediate, Diploma, UG, or PG courses in Telangana.",
+    "education_levels_json": [
+      "Class 11-12",
+      "Diploma / Polytechnic",
+      "Undergraduate",
+      "Postgraduate"
+    ],
+    "courses_json": [
+      "All"
+    ],
+    "eligibility_json": {
+      "min_percentage": null,
+      "categories": [
+        "EWS",
+        "General"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Tuition fees",
+        "Maintenance"
+      ],
+      "states": [
+        "Telangana"
+      ],
+      "application_frequency": "Annual (Fresh & Renewal)",
+      "source_url": "https://telanganaepass.cgg.gov.in/"
+    },
+    "family_income_limit": 200000,
+    "award_amount_min": null,
+    "award_amount_max": null,
+    "award_summary": "Convener quota tuition reimbursement + maintenance per Telangana ePASS rules",
+    "required_documents_json": [
+      "Aadhaar Card (NPCI-seeded bank account)",
+      "MeeSeva Income Certificate",
+      "MeeSeva Caste / Community Certificate (where applicable)",
+      "SSC / Previous Qualifying Exam Marks Memo",
+      "Bonafide & Allotment Order (Convener Quota)"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://telanganaepass.cgg.gov.in/",
+    "source": "Telangana ePASS Official Portal (https://telanganaepass.cgg.gov.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "Telangana ePASS Post-Matric Scholarship — Minority Welfare",
+    "slug": "telangana-epass-post-matric-scholarship-minority-welfare",
+    "provider": "Minorities Welfare Dept., Govt. of Telangana",
+    "description": "Reimburses tuition and maintenance costs for notified minority community students enrolled in Intermediate, Diploma, Degree, B.Tech, and Medical courses.",
+    "education_levels_json": [
+      "Class 11-12",
+      "Diploma / Polytechnic",
+      "Undergraduate",
+      "Postgraduate"
+    ],
+    "courses_json": [
+      "All"
+    ],
+    "eligibility_json": {
+      "min_percentage": null,
+      "categories": [
+        "Minority"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Tuition fees",
+        "Maintenance"
+      ],
+      "states": [
+        "Telangana"
+      ],
+      "application_frequency": "Annual (Fresh & Renewal)",
+      "source_url": "https://telanganaepass.cgg.gov.in/"
+    },
+    "family_income_limit": 200000,
+    "award_amount_min": null,
+    "award_amount_max": null,
+    "award_summary": "Tuition fee reimbursement + MTF per Telangana ePASS Minority Welfare norms",
+    "required_documents_json": [
+      "Aadhaar Card (NPCI-seeded bank account)",
+      "MeeSeva Income Certificate",
+      "MeeSeva Caste / Community Certificate (where applicable)",
+      "SSC / Previous Qualifying Exam Marks Memo",
+      "Bonafide & Allotment Order (Convener Quota)"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://telanganaepass.cgg.gov.in/",
+    "source": "Telangana ePASS Official Portal (https://telanganaepass.cgg.gov.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "Telangana ePASS Post-Matric Scholarship — Disabled Welfare",
+    "slug": "telangana-epass-post-matric-scholarship-disabled-welfare",
+    "provider": "Dept. for Empowerment of Persons with Disabilities, Govt. of Telangana",
+    "description": "Supports differently-abled students in Telangana pursuing Intermediate, Polytechnic, Undergraduate, or Postgraduate courses.",
+    "education_levels_json": [
+      "Class 11-12",
+      "Diploma / Polytechnic",
+      "Undergraduate",
+      "Postgraduate"
+    ],
+    "courses_json": [
+      "All"
+    ],
+    "eligibility_json": {
+      "min_percentage": null,
+      "categories": [
+        "All"
+      ],
+      "gender": "All",
+      "disability_required": true,
+      "college_types": [],
+      "assistance_types": [
+        "Tuition fees",
+        "Maintenance",
+        "Books"
+      ],
+      "states": [
+        "Telangana"
+      ],
+      "application_frequency": "Annual",
+      "source_url": "https://telanganaepass.cgg.gov.in/"
+    },
+    "family_income_limit": 100000,
+    "award_amount_min": null,
+    "award_amount_max": null,
+    "award_summary": "Tuition & maintenance support for PwD students (income <= ₹1,00,000)",
+    "required_documents_json": [
+      "Aadhaar Card (NPCI-seeded bank account)",
+      "MeeSeva Income Certificate",
+      "MeeSeva Caste / Community Certificate (where applicable)",
+      "SSC / Previous Qualifying Exam Marks Memo",
+      "Bonafide & Allotment Order (Convener Quota)",
+      "SADAREM / UDID Disability Certificate"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://telanganaepass.cgg.gov.in/",
+    "source": "Telangana ePASS Official Portal (https://telanganaepass.cgg.gov.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "Telangana ePASS Pre-Matric Scholarship (SC / ST / BC / Disabled — Classes 5–10)",
+    "slug": "telangana-epass-pre-matric-scholarship-sc-st-bc-disabled-classes-5-10",
+    "provider": "Welfare Departments, Govt. of Telangana",
+    "description": "Financial assistance for school students in Telangana belonging to SC, ST, BC, and Disabled categories studying in Classes 5 to 10.",
+    "education_levels_json": [
+      "Class 10"
+    ],
+    "courses_json": [
+      "All"
+    ],
+    "eligibility_json": {
+      "min_percentage": null,
+      "categories": [
+        "SC",
+        "ST",
+        "OBC"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Books",
+        "Maintenance",
+        "General financial assistance"
+      ],
+      "states": [
+        "Telangana"
+      ],
+      "application_frequency": "Annual",
+      "source_url": "https://telanganaepass.cgg.gov.in/"
+    },
+    "family_income_limit": 200000,
+    "award_amount_min": null,
+    "award_amount_max": null,
+    "award_summary": "Day-scholar / hosteller school stipend per Telangana Pre-Matric norms",
+    "required_documents_json": [
+      "Aadhaar Card",
+      "Bonafide School Certificate",
+      "Income & Caste Certificate"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://telanganaepass.cgg.gov.in/",
+    "source": "Telangana ePASS Official Portal (https://telanganaepass.cgg.gov.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "Ambedkar Overseas Vidya Nidhi / Telangana Overseas Scholarship",
+    "slug": "ambedkar-overseas-vidya-nidhi-telangana-overseas-scholarship",
+    "provider": "SC / ST / BC / Minority Welfare Depts., Govt. of Telangana",
+    "description": "Supports meritorious Telangana students pursuing Master's or PhD programs at accredited universities abroad.",
+    "education_levels_json": [
+      "Postgraduate",
+      "PhD / Research"
+    ],
+    "courses_json": [
+      "All"
+    ],
+    "eligibility_json": {
+      "min_percentage": 60,
+      "categories": [
+        "SC",
+        "ST",
+        "OBC",
+        "Minority"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Tuition fees",
+        "Maintenance"
+      ],
+      "states": [
+        "Telangana"
+      ],
+      "application_frequency": "Biannual / Cycle-based",
+      "source_url": "https://telanganaepass.cgg.gov.in/"
+    },
+    "family_income_limit": 500000,
+    "award_amount_min": null,
+    "award_amount_max": 2000000,
+    "award_summary": "Up to ₹20,00,000 grant + airfare/visa support per category GO",
+    "required_documents_json": [
+      "Passport & Offer Letter",
+      "GRE/GMAT/TOEFL/IELTS Score",
+      "Income & Caste Certificates"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://telanganaepass.cgg.gov.in/",
+    "source": "Telangana ePASS Official Portal (https://telanganaepass.cgg.gov.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "PM-USP Central Sector Scheme of Scholarships for College and University Students (CSSS)",
+    "slug": "pm-usp-central-sector-scheme-of-scholarships-for-college-and-university-students-csss",
+    "provider": "Dept. of Higher Education, Ministry of Education (via NSP)",
+    "description": "Merit-cum-means assistance for regular UG and PG students who scored above the 80th percentile in Class 12 board examinations.",
+    "education_levels_json": [
+      "Undergraduate",
+      "Postgraduate"
+    ],
+    "courses_json": [
+      "All"
+    ],
+    "eligibility_json": {
+      "min_percentage": 80,
+      "categories": [
+        "All"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Tuition fees",
+        "Maintenance",
+        "General financial assistance"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Annual (Recurring)",
+      "source_url": "https://scholarships.gov.in/"
+    },
+    "family_income_limit": 450000,
+    "award_amount_min": 12000,
+    "award_amount_max": 20000,
+    "award_summary": "₹12,000/yr (UG first 3 yrs) & ₹20,000/yr (PG / 4th-5th yr)",
+    "required_documents_json": [
+      "Class 12 Marksheet",
+      "Income Certificate",
+      "Aadhaar OTR",
+      "College Verification"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://scholarships.gov.in/",
+    "source": "National Scholarship Portal (https://scholarships.gov.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "PM-USP Special Scholarship Scheme for Jammu & Kashmir and Ladakh (PMSSS)",
+    "slug": "pm-usp-special-scholarship-scheme-for-jammu-kashmir-and-ladakh-pmsss",
+    "provider": "AICTE / Dept. of Higher Education",
+    "description": "Supports Class 12 passouts domiciled in J&K and Ladakh studying outside their UT in AICTE/UGC-approved institutions.",
+    "education_levels_json": [
+      "Undergraduate"
+    ],
+    "courses_json": [
+      "All"
+    ],
+    "eligibility_json": {
+      "min_percentage": 50,
+      "categories": [
+        "All"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Tuition fees",
+        "Maintenance",
+        "Accommodation"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Annual (Recurring)",
+      "source_url": "https://www.aicte-india.org/"
+    },
+    "family_income_limit": 800000,
+    "award_amount_min": 30000,
+    "award_amount_max": 300000,
+    "award_summary": "Academic fee ceiling + ₹1,00,000/yr maintenance allowance per AICTE norms",
+    "required_documents_json": [
+      "J&K/Ladakh Domicile",
+      "Income Certificate",
+      "Class 12 Marksheet",
+      "Allotment Letter"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://www.aicte-india.org/",
+    "source": "AICTE / National Scholarship Portal (https://scholarships.gov.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "AICTE Pragati Scholarship for Girl Students (Degree)",
+    "slug": "aicte-pragati-scholarship-for-girl-students-degree",
+    "provider": "All India Council for Technical Education (AICTE) via NSP",
+    "description": "Supports girl students admitted to first year or lateral-entry second year of AICTE-approved technical Degree (B.Tech/B.E.) programs.",
+    "education_levels_json": [
+      "Undergraduate"
+    ],
+    "courses_json": [
+      "Engineering",
+      "Technology",
+      "B.Tech",
+      "Computer Science"
+    ],
+    "eligibility_json": {
+      "min_percentage": null,
+      "categories": [
+        "All"
+      ],
+      "gender": "Female",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Tuition fees",
+        "Books",
+        "General financial assistance"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Annual (Recurring)",
+      "source_url": "https://scholarships.gov.in/"
+    },
+    "family_income_limit": 800000,
+    "award_amount_min": 50000,
+    "award_amount_max": 50000,
+    "award_summary": "₹50,000/annum toward tuition, books, and equipment",
+    "required_documents_json": [
+      "Class 10/12 Marksheet",
+      "AICTE Admission Proof",
+      "Family Income Certificate",
+      "Aadhaar OTR"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://scholarships.gov.in/",
+    "source": "AICTE / National Scholarship Portal (https://scholarships.gov.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "AICTE Pragati Scholarship for Girl Students (Diploma)",
+    "slug": "aicte-pragati-scholarship-girls",
+    "provider": "All India Council for Technical Education (AICTE) via NSP",
+    "description": "Supports girl students admitted to first year or lateral-entry second year of AICTE-approved technical Polytechnic Diploma programs.",
+    "education_levels_json": [
+      "Diploma / Polytechnic"
+    ],
+    "courses_json": [
+      "Engineering",
+      "Technology",
+      "Diploma",
+      "Computer Science"
+    ],
+    "eligibility_json": {
+      "min_percentage": null,
+      "categories": [
+        "All"
+      ],
+      "gender": "Female",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Tuition fees",
+        "Books",
+        "General financial assistance"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Annual (Recurring)",
+      "source_url": "https://scholarships.gov.in/"
+    },
+    "family_income_limit": 800000,
+    "award_amount_min": 50000,
+    "award_amount_max": 50000,
+    "award_summary": "₹50,000/annum for up to 3 years of technical diploma study",
+    "required_documents_json": [
+      "Class 10 Marksheet",
+      "Polytechnic Admission Proof",
+      "Family Income Certificate",
+      "Aadhaar OTR"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://scholarships.gov.in/",
+    "source": "AICTE / National Scholarship Portal (https://scholarships.gov.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "AICTE Saksham Scholarship for Specially-Abled Students (Degree & Diploma)",
+    "slug": "aicte-saksham-scholarship-pwd",
+    "provider": "All India Council for Technical Education (AICTE) via NSP",
+    "description": "Financial assistance for students with >=40% benchmark disability admitted to AICTE-approved technical Diploma or Degree courses.",
+    "education_levels_json": [
+      "Diploma / Polytechnic",
+      "Undergraduate"
+    ],
+    "courses_json": [
+      "Engineering",
+      "Technology",
+      "Diploma",
+      "B.Tech"
+    ],
+    "eligibility_json": {
+      "min_percentage": null,
+      "categories": [
+        "All"
+      ],
+      "gender": "All",
+      "disability_required": true,
+      "college_types": [],
+      "assistance_types": [
+        "Tuition fees",
+        "Books",
+        "Maintenance"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Annual (Recurring)",
+      "source_url": "https://scholarships.gov.in/"
+    },
+    "family_income_limit": 800000,
+    "award_amount_min": 50000,
+    "award_amount_max": 50000,
+    "award_summary": "₹50,000/annum for tuition & incidentals",
+    "required_documents_json": [
+      "UDID / Disability Certificate (40%+)",
+      "Income Certificate",
+      "AICTE Admission Proof"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://scholarships.gov.in/",
+    "source": "AICTE / National Scholarship Portal (https://scholarships.gov.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "AICTE Swanath Scholarship Scheme (Technical Degree & Diploma)",
+    "slug": "aicte-swanath-scholarship-scheme-technical-degree-diploma",
+    "provider": "All India Council for Technical Education (AICTE) via NSP",
+    "description": "Supports orphans, students who lost parents to COVID-19, and wards of Armed Forces/CAPF personnel martyred in action pursuing AICTE Degree/Diploma courses.",
+    "education_levels_json": [
+      "Diploma / Polytechnic",
+      "Undergraduate"
+    ],
+    "courses_json": [
+      "Engineering",
+      "Technology",
+      "Diploma",
+      "B.Tech"
+    ],
+    "eligibility_json": {
+      "min_percentage": null,
+      "categories": [
+        "All"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Tuition fees",
+        "Books",
+        "General financial assistance"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Annual (Recurring)",
+      "source_url": "https://scholarships.gov.in/"
+    },
+    "family_income_limit": 800000,
+    "award_amount_min": 50000,
+    "award_amount_max": 50000,
+    "award_summary": "₹50,000/annum for every year of study",
+    "required_documents_json": [
+      "Orphan / Martyr Dependent Proof",
+      "Income Certificate",
+      "Admission Proof",
+      "Aadhaar OTR"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://scholarships.gov.in/",
+    "source": "AICTE / National Scholarship Portal (https://scholarships.gov.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "National Means-cum-Merit Scholarship Scheme (NMMSS)",
+    "slug": "national-means-cum-merit-scholarship-scheme-nmmss",
+    "provider": "Dept. of School Education & Literacy, Ministry of Education (via NSP)",
+    "description": "Supports meritorious Class 9–12 students from economically weaker sections selected via state-level NMMSS exam in Class 8.",
+    "education_levels_json": [
+      "Class 10",
+      "Class 11-12"
+    ],
+    "courses_json": [
+      "All"
+    ],
+    "eligibility_json": {
+      "min_percentage": 55,
+      "categories": [
+        "All"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Maintenance",
+        "Books",
+        "General financial assistance"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Annual (Recurring)",
+      "source_url": "https://scholarships.gov.in/"
+    },
+    "family_income_limit": 350000,
+    "award_amount_min": 12000,
+    "award_amount_max": 12000,
+    "award_summary": "₹12,000/annum (₹1,000/month) through Class 12",
+    "required_documents_json": [
+      "NMMSS Selection Certificate",
+      "Class 8/9/10/11 Marksheets",
+      "Income Certificate"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://scholarships.gov.in/",
+    "source": "National Scholarship Portal (https://scholarships.gov.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "Central Sector Top Class Education Scheme for SC Students",
+    "slug": "central-sector-top-class-education-scheme-for-sc-students",
+    "provider": "Ministry of Social Justice & Empowerment (via NSP)",
+    "description": "Covers full tuition fees, living expenses, books, and computer grants for SC students admitted to notified premier institutions (IITs, IIMs, NITs, AIIMS, NLUs).",
+    "education_levels_json": [
+      "Undergraduate",
+      "Postgraduate"
+    ],
+    "courses_json": [
+      "All"
+    ],
+    "eligibility_json": {
+      "min_percentage": null,
+      "categories": [
+        "SC"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Tuition fees",
+        "Maintenance",
+        "Books",
+        "Accommodation"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Annual (Recurring)",
+      "source_url": "https://scholarships.gov.in/"
+    },
+    "family_income_limit": 800000,
+    "award_amount_min": null,
+    "award_amount_max": null,
+    "award_summary": "Full tuition + living allowance + one-time computer & book allowance",
+    "required_documents_json": [
+      "Caste Certificate",
+      "Income Certificate",
+      "Admission Proof in Notified Institution"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://scholarships.gov.in/",
+    "source": "National Scholarship Portal (https://scholarships.gov.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "National Fellowship and Scholarship for Higher Education of ST Students (Top Class ST)",
+    "slug": "national-fellowship-and-scholarship-for-higher-education-of-st-students-top-class-st",
+    "provider": "Ministry of Tribal Affairs (via NSP)",
+    "description": "Supports ST students pursuing graduate/postgraduate courses in notified institutions of excellence across India.",
+    "education_levels_json": [
+      "Undergraduate",
+      "Postgraduate"
+    ],
+    "courses_json": [
+      "All"
+    ],
+    "eligibility_json": {
+      "min_percentage": null,
+      "categories": [
+        "ST"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Tuition fees",
+        "Maintenance",
+        "Books"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Annual (Recurring)",
+      "source_url": "https://scholarships.gov.in/"
+    },
+    "family_income_limit": 600000,
+    "award_amount_min": null,
+    "award_amount_max": null,
+    "award_summary": "Full tuition fee ceiling + monthly stipend + book/computer grant",
+    "required_documents_json": [
+      "Tribe Certificate",
+      "Income Certificate",
+      "Institution Verification"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://scholarships.gov.in/",
+    "source": "National Scholarship Portal (https://scholarships.gov.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "Top Class Education Scheme for Students with Disabilities (DEPwD)",
+    "slug": "top-class-education-scheme-for-students-with-disabilities-depwd",
+    "provider": "Dept. of Empowerment of Persons with Disabilities (via NSP)",
+    "description": "Supports PwD students (>=40% disability) admitted to graduate/postgraduate programs at notified institutions of excellence.",
+    "education_levels_json": [
+      "Undergraduate",
+      "Postgraduate"
+    ],
+    "courses_json": [
+      "All"
+    ],
+    "eligibility_json": {
+      "min_percentage": null,
+      "categories": [
+        "All"
+      ],
+      "gender": "All",
+      "disability_required": true,
+      "college_types": [],
+      "assistance_types": [
+        "Tuition fees",
+        "Maintenance",
+        "Books",
+        "Accommodation"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Annual (Recurring)",
+      "source_url": "https://scholarships.gov.in/"
+    },
+    "family_income_limit": 800000,
+    "award_amount_min": null,
+    "award_amount_max": 200000,
+    "award_summary": "Tuition ceiling up to ₹2,00,000/yr + maintenance & special allowances",
+    "required_documents_json": [
+      "UDID / Disability Certificate",
+      "Income Certificate",
+      "Admission Proof"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://scholarships.gov.in/",
+    "source": "National Scholarship Portal (https://scholarships.gov.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "Post-Matric Scholarship for Students with Disabilities (DEPwD)",
+    "slug": "post-matric-scholarship-for-students-with-disabilities-depwd",
+    "provider": "Dept. of Empowerment of Persons with Disabilities (via NSP)",
+    "description": "Tuition, maintenance, and disability allowance for students with benchmark disabilities in Class 11–12, Diploma, UG, and PG.",
+    "education_levels_json": [
+      "Class 11-12",
+      "Diploma / Polytechnic",
+      "Undergraduate",
+      "Postgraduate"
+    ],
+    "courses_json": [
+      "All"
+    ],
+    "eligibility_json": {
+      "min_percentage": null,
+      "categories": [
+        "All"
+      ],
+      "gender": "All",
+      "disability_required": true,
+      "college_types": [],
+      "assistance_types": [
+        "Tuition fees",
+        "Maintenance",
+        "Books"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Annual (Recurring)",
+      "source_url": "https://scholarships.gov.in/"
+    },
+    "family_income_limit": 250000,
+    "award_amount_min": null,
+    "award_amount_max": null,
+    "award_summary": "Maintenance & fee reimbursement per DEPwD course group norms",
+    "required_documents_json": [
+      "UDID / Disability Certificate",
+      "Income Certificate",
+      "Marksheet"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://scholarships.gov.in/",
+    "source": "National Scholarship Portal (https://scholarships.gov.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "Pre-Matric Scholarship for Students with Disabilities (DEPwD)",
+    "slug": "pre-matric-scholarship-for-students-with-disabilities-depwd",
+    "provider": "Dept. of Empowerment of Persons with Disabilities (via NSP)",
+    "description": "Supports Class 9 and Class 10 students with >=40% disability with monthly maintenance and book grants.",
+    "education_levels_json": [
+      "Class 10"
+    ],
+    "courses_json": [
+      "All"
+    ],
+    "eligibility_json": {
+      "min_percentage": null,
+      "categories": [
+        "All"
+      ],
+      "gender": "All",
+      "disability_required": true,
+      "college_types": [],
+      "assistance_types": [
+        "Books",
+        "Maintenance"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Annual (Recurring)",
+      "source_url": "https://scholarships.gov.in/"
+    },
+    "family_income_limit": 250000,
+    "award_amount_min": null,
+    "award_amount_max": null,
+    "award_summary": "Monthly stipend + annual book grant per DEPwD norms",
+    "required_documents_json": [
+      "UDID / Disability Certificate",
+      "Income Certificate",
+      "School Verification"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://scholarships.gov.in/",
+    "source": "National Scholarship Portal (https://scholarships.gov.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "PM YASASVI Post-Matric Scholarship for OBC, EBC & DNT Students",
+    "slug": "pm-yasasvi-post-matric-scholarship-for-obc-ebc-dnt-students",
+    "provider": "Ministry of Social Justice & Empowerment (via NSP / State Portals)",
+    "description": "Academic and maintenance allowance for OBC, EBC, and DNT students pursuing post-Class 10 diploma, degree, and PG courses.",
+    "education_levels_json": [
+      "Class 11-12",
+      "Diploma / Polytechnic",
+      "Undergraduate",
+      "Postgraduate"
+    ],
+    "courses_json": [
+      "All"
+    ],
+    "eligibility_json": {
+      "min_percentage": null,
+      "categories": [
+        "OBC",
+        "EWS"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Tuition fees",
+        "Maintenance"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Annual (Recurring)",
+      "source_url": "https://scholarships.gov.in/"
+    },
+    "family_income_limit": 250000,
+    "award_amount_min": 5000,
+    "award_amount_max": 20000,
+    "award_summary": "Academic & maintenance allowance per official PM YASASVI group",
+    "required_documents_json": [
+      "Category / Income Certificate",
+      "Marksheet",
+      "Institution Verification"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://scholarships.gov.in/",
+    "source": "National Scholarship Portal (https://scholarships.gov.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "PM YASASVI Top Class Education in Schools (OBC / EBC / DNT)",
+    "slug": "pm-yasasvi-top-class-education-in-schools-obc-ebc-dnt",
+    "provider": "Ministry of Social Justice & Empowerment (via NSP)",
+    "description": "Tuition and hostel fee assistance for OBC/EBC/DNT students in Classes 9–12 at identified top residential/private schools.",
+    "education_levels_json": [
+      "Class 10",
+      "Class 11-12"
+    ],
+    "courses_json": [
+      "All"
+    ],
+    "eligibility_json": {
+      "min_percentage": null,
+      "categories": [
+        "OBC",
+        "EWS"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Tuition fees",
+        "Accommodation"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Annual (Recurring)",
+      "source_url": "https://scholarships.gov.in/"
+    },
+    "family_income_limit": 250000,
+    "award_amount_min": null,
+    "award_amount_max": 125000,
+    "award_summary": "Up to ₹75,000 (Class 9–10) / ₹1,25,000 (Class 11–12) per official guidelines",
+    "required_documents_json": [
+      "Category / Income Certificate",
+      "School Admission Proof"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://scholarships.gov.in/",
+    "source": "National Scholarship Portal (https://scholarships.gov.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "PM YASASVI Top Class Education in Colleges (OBC / EBC / DNT)",
+    "slug": "pm-yasasvi-top-class-education-in-colleges-obc-ebc-dnt",
+    "provider": "Ministry of Social Justice & Empowerment (via NSP)",
+    "description": "Supports meritorious OBC, EBC, and DNT students admitted to notified premier colleges across India.",
+    "education_levels_json": [
+      "Undergraduate",
+      "Postgraduate"
+    ],
+    "courses_json": [
+      "All"
+    ],
+    "eligibility_json": {
+      "min_percentage": null,
+      "categories": [
+        "OBC",
+        "EWS"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Tuition fees",
+        "Maintenance",
+        "Books"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Annual (Recurring)",
+      "source_url": "https://scholarships.gov.in/"
+    },
+    "family_income_limit": 250000,
+    "award_amount_min": null,
+    "award_amount_max": 200000,
+    "award_summary": "Tuition fee ceiling + living expenses + computer/book grant per guidelines",
+    "required_documents_json": [
+      "Category Certificate",
+      "Income Certificate",
+      "Notified College Verification"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://scholarships.gov.in/",
+    "source": "National Scholarship Portal (https://scholarships.gov.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "Central Sector Post-Matric Scholarship for SC Students (NSP)",
+    "slug": "post-matric-scholarship-sc-nsp",
+    "provider": "Ministry of Social Justice & Empowerment (via NSP / State Portals)",
+    "description": "Covers compulsory fees and academic allowance for SC students pursuing Class 11–12, Diploma, UG, PG, and PhD.",
+    "education_levels_json": [
+      "Class 11-12",
+      "Diploma / Polytechnic",
+      "Undergraduate",
+      "Postgraduate",
+      "PhD / Research"
+    ],
+    "courses_json": [
+      "All"
+    ],
+    "eligibility_json": {
+      "min_percentage": null,
+      "categories": [
+        "SC"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Tuition fees",
+        "Maintenance",
+        "Accommodation"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Annual (Recurring)",
+      "source_url": "https://scholarships.gov.in/"
+    },
+    "family_income_limit": 250000,
+    "award_amount_min": null,
+    "award_amount_max": null,
+    "award_summary": "Compulsory non-refundable fees + academic allowance per scheme slab",
+    "required_documents_json": [
+      "SC Certificate",
+      "Income Certificate",
+      "Aadhaar",
+      "Fee Receipt"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://scholarships.gov.in/",
+    "source": "National Scholarship Portal (https://scholarships.gov.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "Umbrella Scheme for Education of ST Students — Post-Matric Scholarship",
+    "slug": "umbrella-scheme-for-education-of-st-students-post-matric-scholarship",
+    "provider": "Ministry of Tribal Affairs (via NSP / State Portals)",
+    "description": "Financial assistance for ST students across India enrolled in post-matriculation diploma, degree, medical, and engineering programs.",
+    "education_levels_json": [
+      "Class 11-12",
+      "Diploma / Polytechnic",
+      "Undergraduate",
+      "Postgraduate",
+      "PhD / Research"
+    ],
+    "courses_json": [
+      "All"
+    ],
+    "eligibility_json": {
+      "min_percentage": null,
+      "categories": [
+        "ST"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Tuition fees",
+        "Maintenance",
+        "Books"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Annual (Recurring)",
+      "source_url": "https://scholarships.gov.in/"
+    },
+    "family_income_limit": 250000,
+    "award_amount_min": null,
+    "award_amount_max": null,
+    "award_summary": "Compulsory fees + monthly maintenance allowance per Tribal Affairs norms",
+    "required_documents_json": [
+      "ST Certificate",
+      "Income Certificate",
+      "Bonafide Certificate"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://scholarships.gov.in/",
+    "source": "National Scholarship Portal (https://scholarships.gov.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "Post-Matric Scholarship Scheme for Minorities (NSP)",
+    "slug": "post-matric-scholarship-scheme-for-minorities-nsp",
+    "provider": "Ministry of Minority Affairs (via NSP)",
+    "description": "Supports notified minority community students pursuing Class 11–12, Diploma, UG, or PG courses with >=50% marks.",
+    "education_levels_json": [
+      "Class 11-12",
+      "Diploma / Polytechnic",
+      "Undergraduate",
+      "Postgraduate"
+    ],
+    "courses_json": [
+      "All"
+    ],
+    "eligibility_json": {
+      "min_percentage": 50,
+      "categories": [
+        "Minority"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Tuition fees",
+        "Maintenance"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Annual (Recurring)",
+      "source_url": "https://scholarships.gov.in/"
+    },
+    "family_income_limit": 200000,
+    "award_amount_min": null,
+    "award_amount_max": null,
+    "award_summary": "Admission/tuition & maintenance allowance subject to NSP guidelines",
+    "required_documents_json": [
+      "Minority Community Declaration",
+      "Income Certificate",
+      "Previous Marksheet (50%+)"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://scholarships.gov.in/",
+    "source": "National Scholarship Portal (https://scholarships.gov.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "Merit-cum-Means Scholarship for Professional and Technical Courses CS (Minorities)",
+    "slug": "merit-cum-means-scholarship-for-professional-and-technical-courses-cs-minorities",
+    "provider": "Ministry of Minority Affairs (via NSP)",
+    "description": "Supports meritorious minority students pursuing technical and professional UG/PG degrees (B.Tech, MBBS, MBA, etc.).",
+    "education_levels_json": [
+      "Undergraduate",
+      "Postgraduate"
+    ],
+    "courses_json": [
+      "Engineering",
+      "Medical",
+      "MBA",
+      "Law",
+      "Pharmacy"
+    ],
+    "eligibility_json": {
+      "min_percentage": 50,
+      "categories": [
+        "Minority"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Tuition fees",
+        "Maintenance"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Annual (Recurring)",
+      "source_url": "https://scholarships.gov.in/"
+    },
+    "family_income_limit": 250000,
+    "award_amount_min": 20000,
+    "award_amount_max": null,
+    "award_summary": "Course fee reimbursement (up to ₹20,000/yr or full at listed institutes) + maintenance",
+    "required_documents_json": [
+      "Minority Declaration",
+      "Income Certificate",
+      "Marksheet (50%+)",
+      "Fee Receipt"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://scholarships.gov.in/",
+    "source": "National Scholarship Portal (https://scholarships.gov.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "Begum Hazrat Mahal National Scholarship (Minority Girl Students)",
+    "slug": "begum-hazrat-mahal-national-scholarship-minority-girl-students",
+    "provider": "Maulana Azad Education Foundation / Ministry of Minority Affairs",
+    "description": "Supports meritorious girl students from notified minority communities studying in Classes 9 to 12.",
+    "education_levels_json": [
+      "Class 10",
+      "Class 11-12"
+    ],
+    "courses_json": [
+      "All"
+    ],
+    "eligibility_json": {
+      "min_percentage": 50,
+      "categories": [
+        "Minority"
+      ],
+      "gender": "Female",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Tuition fees",
+        "Books",
+        "General financial assistance"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Annual (Verify active cycle on NSP)",
+      "source_url": "https://scholarships.gov.in/"
+    },
+    "family_income_limit": 200000,
+    "award_amount_min": 5000,
+    "award_amount_max": 6000,
+    "award_summary": "Reference: ₹5,000 (Class 9–10) to ₹6,000 (Class 11–12); check NSP status",
+    "required_documents_json": [
+      "Minority Declaration",
+      "Income Certificate",
+      "Previous Marksheet (50%+)"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://scholarships.gov.in/",
+    "source": "National Scholarship Portal (https://scholarships.gov.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "Ishan Uday Special Scholarship Scheme for North Eastern Region (NER)",
+    "slug": "ishan-uday-special-scholarship-scheme-for-north-eastern-region-ner",
+    "provider": "University Grants Commission (UGC) via NSP",
+    "description": "Supports economically weaker students domiciled in North Eastern states pursuing general, technical, or professional UG degrees.",
+    "education_levels_json": [
+      "Undergraduate"
+    ],
+    "courses_json": [
+      "All"
+    ],
+    "eligibility_json": {
+      "min_percentage": null,
+      "categories": [
+        "All"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Tuition fees",
+        "Maintenance"
+      ],
+      "states": [
+        "Assam"
+      ],
+      "application_frequency": "Annual (Recurring)",
+      "source_url": "https://scholarships.gov.in/"
+    },
+    "family_income_limit": 450000,
+    "award_amount_min": 64800,
+    "award_amount_max": 93600,
+    "award_summary": "Monthly scholarship for general & technical/professional UG courses",
+    "required_documents_json": [
+      "NER Domicile Certificate",
+      "Income Certificate",
+      "Class 12 Marksheet"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://scholarships.gov.in/",
+    "source": "National Scholarship Portal (https://scholarships.gov.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "UGC PG Indira Gandhi Scholarship for Single Girl Child",
+    "slug": "ugc-pg-indira-gandhi-scholarship-for-single-girl-child",
+    "provider": "University Grants Commission (UGC) via NSP",
+    "description": "Encourages single girl children pursuing regular full-time first-year Postgraduate non-professional degree programs.",
+    "education_levels_json": [
+      "Postgraduate"
+    ],
+    "courses_json": [
+      "All"
+    ],
+    "eligibility_json": {
+      "min_percentage": null,
+      "categories": [
+        "All"
+      ],
+      "gender": "Female",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Maintenance",
+        "General financial assistance"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Annual (Recurring)",
+      "source_url": "https://scholarships.gov.in/"
+    },
+    "family_income_limit": null,
+    "award_amount_min": 36200,
+    "award_amount_max": 36200,
+    "award_summary": "₹36,200/annum for 2 years of full-time PG study",
+    "required_documents_json": [
+      "Single Girl Child Affidavit",
+      "PG Admission Proof",
+      "University Joining Report"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://scholarships.gov.in/",
+    "source": "National Scholarship Portal (https://scholarships.gov.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "UGC PG Scholarship for University Rank Holders",
+    "slug": "ugc-pg-scholarship-for-university-rank-holders",
+    "provider": "University Grants Commission (UGC) via NSP",
+    "description": "Rewards first and second rank holders at the undergraduate level admitted to regular postgraduate programs.",
+    "education_levels_json": [
+      "Postgraduate"
+    ],
+    "courses_json": [
+      "All"
+    ],
+    "eligibility_json": {
+      "min_percentage": 60,
+      "categories": [
+        "All"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Maintenance",
+        "General financial assistance"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Annual (Recurring)",
+      "source_url": "https://scholarships.gov.in/"
+    },
+    "family_income_limit": null,
+    "award_amount_min": null,
+    "award_amount_max": null,
+    "award_summary": "Monthly fellowship grant for 2 years per UGC Rank Holder norms",
+    "required_documents_json": [
+      "University Rank Certificate",
+      "UG Marksheets",
+      "PG Admission Proof"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://scholarships.gov.in/",
+    "source": "National Scholarship Portal (https://scholarships.gov.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "UGC PG Scholarship Scheme for SC/ST Students Pursuing Professional Courses",
+    "slug": "ugc-pg-scholarship-scheme-for-sc-st-students-pursuing-professional-courses",
+    "provider": "University Grants Commission (UGC) via NSP",
+    "description": "Supports SC and ST students pursuing full-time postgraduate professional courses (M.Tech, MBA, M.Pharm, LLM, etc.).",
+    "education_levels_json": [
+      "Postgraduate"
+    ],
+    "courses_json": [
+      "Engineering",
+      "Medical",
+      "MBA",
+      "Law",
+      "Pharmacy"
+    ],
+    "eligibility_json": {
+      "min_percentage": null,
+      "categories": [
+        "SC",
+        "ST"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Maintenance",
+        "Tuition fees"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Annual (Recurring)",
+      "source_url": "https://scholarships.gov.in/"
+    },
+    "family_income_limit": null,
+    "award_amount_min": null,
+    "award_amount_max": null,
+    "award_summary": "Monthly scholarship + contingency per UGC professional PG norms",
+    "required_documents_json": [
+      "SC/ST Certificate",
+      "PG Professional Admission Proof"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://scholarships.gov.in/",
+    "source": "National Scholarship Portal (https://scholarships.gov.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "Prime Minister's Scholarship Scheme for CAPF & Assam Rifles (PMSS - WARB)",
+    "slug": "prime-minister-s-scholarship-scheme-for-capf-assam-rifles-pmss-warb",
+    "provider": "Ministry of Home Affairs (WARB) via NSP",
+    "description": "Supports dependent wards and widows of CAPF & Assam Rifles personnel pursuing professional and technical degrees.",
+    "education_levels_json": [
+      "Undergraduate",
+      "Postgraduate"
+    ],
+    "courses_json": [
+      "Engineering",
+      "Medical",
+      "BBA",
+      "MBA",
+      "Law",
+      "Pharmacy",
+      "Nursing"
+    ],
+    "eligibility_json": {
+      "min_percentage": 60,
+      "categories": [
+        "All"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Tuition fees",
+        "General financial assistance"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Annual (Recurring)",
+      "source_url": "https://scholarships.gov.in/"
+    },
+    "family_income_limit": null,
+    "award_amount_min": 30000,
+    "award_amount_max": 36000,
+    "award_summary": "₹2,500/month (boys) & ₹3,000/month (girls) per WARB norms",
+    "required_documents_json": [
+      "Force Service/Dependent Certificate",
+      "Class 12/Grad Marksheet (60%+)",
+      "Bonafide"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://scholarships.gov.in/",
+    "source": "National Scholarship Portal (https://scholarships.gov.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "Prime Minister's Scholarship Scheme for RPF/RPSF (Ministry of Railways)",
+    "slug": "prime-minister-s-scholarship-scheme-for-rpf-rpsf-ministry-of-railways",
+    "provider": "Ministry of Railways via NSP",
+    "description": "Financial assistance for dependent wards/widows of RPF/RPSF personnel pursuing recognized technical and professional degree courses.",
+    "education_levels_json": [
+      "Undergraduate",
+      "Postgraduate"
+    ],
+    "courses_json": [
+      "Engineering",
+      "Medical",
+      "BBA",
+      "MBA",
+      "Law",
+      "Pharmacy"
+    ],
+    "eligibility_json": {
+      "min_percentage": 60,
+      "categories": [
+        "All"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Tuition fees",
+        "General financial assistance"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Annual (Recurring)",
+      "source_url": "https://scholarships.gov.in/"
+    },
+    "family_income_limit": null,
+    "award_amount_min": 30000,
+    "award_amount_max": 36000,
+    "award_summary": "₹2,500/month (boys) & ₹3,000/month (girls)",
+    "required_documents_json": [
+      "RPF Service Certificate",
+      "Previous Marksheet (60%+)",
+      "Bonafide"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://scholarships.gov.in/",
+    "source": "National Scholarship Portal (https://scholarships.gov.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "Prime Minister's Scholarship Scheme for Ex-Servicemen Wards (KSB)",
+    "slug": "prime-minister-s-scholarship-scheme-for-ex-servicemen-wards-ksb",
+    "provider": "Kendriya Sainik Board (Ministry of Defence)",
+    "description": "Supports dependent wards and widows of Ex-Servicemen / Ex-Coast Guard personnel in professional degree programs.",
+    "education_levels_json": [
+      "Undergraduate"
+    ],
+    "courses_json": [
+      "Engineering",
+      "Medical",
+      "BBA",
+      "Law",
+      "Pharmacy",
+      "Nursing"
+    ],
+    "eligibility_json": {
+      "min_percentage": 60,
+      "categories": [
+        "All"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Tuition fees",
+        "General financial assistance"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Annual (Recurring)",
+      "source_url": "https://ksb.gov.in/"
+    },
+    "family_income_limit": null,
+    "award_amount_min": 30000,
+    "award_amount_max": 36000,
+    "award_summary": "₹2,500/month (boys) & ₹3,000/month (girls)",
+    "required_documents_json": [
+      "Ex-Serviceman Identity Card",
+      "Class 12 Marksheet (60%+)",
+      "Bonafide Certificate"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://ksb.gov.in/",
+    "source": "Kendriya Sainik Board Official Portal (https://ksb.gov.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "DST INSPIRE Scholarship for Higher Education (SHE)",
+    "slug": "dst-inspire-she",
+    "provider": "Dept. of Science & Technology (DST), Govt. of India",
+    "description": "Supports top-1% Class 12 science rankers and competitive exam qualifiers pursuing B.Sc / BS / Integrated M.Sc in basic & natural sciences.",
+    "education_levels_json": [
+      "Undergraduate",
+      "Postgraduate"
+    ],
+    "courses_json": [
+      "Science",
+      "B.Sc",
+      "M.Sc",
+      "Physics",
+      "Chemistry",
+      "Biology",
+      "Mathematics"
+    ],
+    "eligibility_json": {
+      "min_percentage": 85,
+      "categories": [
+        "All"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Maintenance",
+        "Books",
+        "General financial assistance"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Annual (Recurring)",
+      "source_url": "https://online-inspire.gov.in/"
+    },
+    "family_income_limit": null,
+    "award_amount_min": 60000,
+    "award_amount_max": 80000,
+    "award_summary": "Annual scholarship + summer mentorship grant per DST INSPIRE norms",
+    "required_documents_json": [
+      "Top 1% Board Advisory / Competitive Rank",
+      "University Endorsement",
+      "Marksheets"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://online-inspire.gov.in/",
+    "source": "DST INSPIRE Official Portal (https://online-inspire.gov.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "DST INSPIRE Fellowship (Doctoral Research)",
+    "slug": "dst-inspire-fellowship-doctoral-research",
+    "provider": "Dept. of Science & Technology (DST), Govt. of India",
+    "description": "Supports first-rank postgraduate science/engineering students pursuing full-time PhD research in basic and applied sciences.",
+    "education_levels_json": [
+      "PhD / Research"
+    ],
+    "courses_json": [
+      "Science",
+      "Engineering",
+      "Research"
+    ],
+    "eligibility_json": {
+      "min_percentage": 70,
+      "categories": [
+        "All"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Maintenance",
+        "Books"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Annual (Recurring)",
+      "source_url": "https://online-inspire.gov.in/"
+    },
+    "family_income_limit": null,
+    "award_amount_min": null,
+    "award_amount_max": null,
+    "award_summary": "JRF/SRF monthly fellowship + annual contingency per DST norms",
+    "required_documents_json": [
+      "University 1st Rank Certificate",
+      "PhD Enrollment Proof",
+      "Research Proposal"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://online-inspire.gov.in/",
+    "source": "DST INSPIRE Official Portal (https://online-inspire.gov.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "Prime Minister's Research Fellows (PMRF)",
+    "slug": "prime-minister-s-research-fellows-pmrf",
+    "provider": "Ministry of Education, Govt. of India",
+    "description": "Prestigious doctoral research fellowship for outstanding B.Tech/M.Tech/M.Sc graduates admitted to PhD programs at IITs, IISc, IISERs, and NITs.",
+    "education_levels_json": [
+      "PhD / Research"
+    ],
+    "courses_json": [
+      "Engineering",
+      "Science",
+      "Research"
+    ],
+    "eligibility_json": {
+      "min_percentage": 80,
+      "categories": [
+        "All"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Maintenance",
+        "Books"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Cycle-based",
+      "source_url": "https://www.pmrf.in/"
+    },
+    "family_income_limit": null,
+    "award_amount_min": 840000,
+    "award_amount_max": 960000,
+    "award_summary": "₹70,000–₹80,000/month fellowship + ₹2,00,000/yr research grant",
+    "required_documents_json": [
+      "Academic Transcripts (CGPA 8.0+)",
+      "GATE/Direct Channel Proof",
+      "Research Abstract"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://www.pmrf.in/",
+    "source": "PMRF Official Portal (https://www.pmrf.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "AICTE PG (GATE / GPAT) Scholarship Scheme",
+    "slug": "aicte-pg-gate-gpat-scholarship-scheme",
+    "provider": "All India Council for Technical Education (AICTE)",
+    "description": "Monthly stipend for valid GATE/GPAT-qualified students admitted to AICTE-approved full-time M.Tech, M.E., M.Arch, or M.Pharm programs.",
+    "education_levels_json": [
+      "Postgraduate"
+    ],
+    "courses_json": [
+      "Engineering",
+      "Pharmacy",
+      "Architecture",
+      "M.Tech",
+      "M.Pharm"
+    ],
+    "eligibility_json": {
+      "min_percentage": null,
+      "categories": [
+        "All"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Maintenance",
+        "General financial assistance"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Annual (Recurring)",
+      "source_url": "https://pgscholarship.aicte-india.org/"
+    },
+    "family_income_limit": null,
+    "award_amount_min": 148800,
+    "award_amount_max": 148800,
+    "award_summary": "₹12,400/month for up to 24 months per AICTE PG rules",
+    "required_documents_json": [
+      "Valid GATE/GPAT Scorecard",
+      "PG Admission Proof",
+      "Aadhaar & Bank Details"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://pgscholarship.aicte-india.org/",
+    "source": "AICTE PG Scholarship Portal (https://pgscholarship.aicte-india.org/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "CSIR-UGC NET Junior Research Fellowship (JRF)",
+    "slug": "csir-ugc-net-junior-research-fellowship-jrf",
+    "provider": "Council of Scientific & Industrial Research (CSIR) & UGC",
+    "description": "Supports science postgraduates qualifying CSIR-UGC NET JRF to pursue doctoral research in universities and national labs.",
+    "education_levels_json": [
+      "PhD / Research"
+    ],
+    "courses_json": [
+      "Science",
+      "Research",
+      "Physics",
+      "Chemistry",
+      "Biology",
+      "Mathematics"
+    ],
+    "eligibility_json": {
+      "min_percentage": 55,
+      "categories": [
+        "All"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Maintenance",
+        "Books"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Biannual",
+      "source_url": "https://csirhrdg.res.in/"
+    },
+    "family_income_limit": null,
+    "award_amount_min": 444000,
+    "award_amount_max": 504000,
+    "award_summary": "₹37,000/mo (JRF) & ₹42,000/mo (SRF) + HRA/contingency per revised DST/CSIR norms",
+    "required_documents_json": [
+      "CSIR-NET JRF Award Letter",
+      "PhD Registration Certificate",
+      "M.Sc Marksheet"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://csirhrdg.res.in/",
+    "source": "CSIR HRDG Official Portal (https://csirhrdg.res.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "UGC National Fellowship for Scheduled Caste Students (NFSC)",
+    "slug": "ugc-national-fellowship-for-scheduled-caste-students-nfsc",
+    "provider": "Ministry of Social Justice & Empowerment / UGC",
+    "description": "Provides JRF/SRF fellowships to SC candidates pursuing M.Phil / PhD degrees in Indian universities.",
+    "education_levels_json": [
+      "PhD / Research"
+    ],
+    "courses_json": [
+      "All"
+    ],
+    "eligibility_json": {
+      "min_percentage": null,
+      "categories": [
+        "SC"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Maintenance",
+        "Books"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Annual / Biannual",
+      "source_url": "https://www.ugc.gov.in/"
+    },
+    "family_income_limit": null,
+    "award_amount_min": 444000,
+    "award_amount_max": 504000,
+    "award_summary": "UGC JRF/SRF monthly fellowship + HRA + contingency",
+    "required_documents_json": [
+      "UGC-NET/CSIR-NET Scorecard",
+      "SC Certificate",
+      "PhD Enrollment"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://www.ugc.gov.in/",
+    "source": "UGC Official Portal (https://www.ugc.gov.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "UGC National Fellowship for OBC Students (NFOBC)",
+    "slug": "ugc-national-fellowship-for-obc-students-nfobc",
+    "provider": "Ministry of Social Justice & Empowerment / NBCFDC",
+    "description": "Fellowship supporting OBC candidates registered for full-time M.Phil / PhD research after UGC/CSIR-NET qualification.",
+    "education_levels_json": [
+      "PhD / Research"
+    ],
+    "courses_json": [
+      "All"
+    ],
+    "eligibility_json": {
+      "min_percentage": null,
+      "categories": [
+        "OBC"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Maintenance",
+        "Books"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Annual / Biannual",
+      "source_url": "https://nfobc.ugc.ac.in/"
+    },
+    "family_income_limit": null,
+    "award_amount_min": 444000,
+    "award_amount_max": 504000,
+    "award_summary": "JRF/SRF monthly fellowship + HRA + contingency per UGC norms",
+    "required_documents_json": [
+      "UGC/CSIR-NET Scorecard",
+      "OBC-NCL Certificate",
+      "PhD Enrollment"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://nfobc.ugc.ac.in/",
+    "source": "NFOBC Official Portal (https://nfobc.ugc.ac.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "ICMR Junior Research Fellowship (JRF) — Biomedical Sciences",
+    "slug": "icmr-junior-research-fellowship-jrf-biomedical-sciences",
+    "provider": "Indian Council of Medical Research (ICMR)",
+    "description": "Fellowship for life sciences, biomedical, and social science postgraduates pursuing PhD in medical research institutes.",
+    "education_levels_json": [
+      "PhD / Research"
+    ],
+    "courses_json": [
+      "Medical",
+      "Science",
+      "Biology",
+      "Biotechnology",
+      "Research"
+    ],
+    "eligibility_json": {
+      "min_percentage": 55,
+      "categories": [
+        "All"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Maintenance",
+        "Books"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Annual",
+      "source_url": "https://main.icmr.nic.in/"
+    },
+    "family_income_limit": null,
+    "award_amount_min": 444000,
+    "award_amount_max": 504000,
+    "award_summary": "JRF/SRF monthly stipend + annual contingency grant",
+    "required_documents_json": [
+      "ICMR JRF Exam Result",
+      "PG Degree Marksheets",
+      "PhD Enrollment"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://main.icmr.nic.in/",
+    "source": "ICMR Official Portal (https://main.icmr.nic.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "Financial Assistance for Education of Wards of Beedi / Cine / IOMC / LSDM Workers",
+    "slug": "financial-assistance-for-education-of-wards-of-beedi-cine-iomc-lsdm-workers",
+    "provider": "Ministry of Labour & Employment (via NSP)",
+    "description": "Supports children of registered beedi, cine, and mine workers from Class 1 through professional degree and diploma courses.",
+    "education_levels_json": [
+      "Class 10",
+      "Class 11-12",
+      "Diploma / Polytechnic",
+      "Undergraduate",
+      "Postgraduate"
+    ],
+    "courses_json": [
+      "All"
+    ],
+    "eligibility_json": {
+      "min_percentage": null,
+      "categories": [
+        "All"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Tuition fees",
+        "Books",
+        "General financial assistance"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Annual (Recurring)",
+      "source_url": "https://scholarships.gov.in/"
+    },
+    "family_income_limit": null,
+    "award_amount_min": 1000,
+    "award_amount_max": 25000,
+    "award_summary": "₹1,000 to ₹25,000/yr depending on class/professional course level",
+    "required_documents_json": [
+      "Worker Identity Card",
+      "Previous Exam Marksheet",
+      "Institution Verification"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://scholarships.gov.in/",
+    "source": "National Scholarship Portal (https://scholarships.gov.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "AICTE Visvesvaraya Best Teacher / Doctoral Fellowship (ADF)",
+    "slug": "aicte-visvesvaraya-best-teacher-doctoral-fellowship-adf",
+    "provider": "All India Council for Technical Education (AICTE)",
+    "description": "AICTE Doctoral Fellowship (ADF) supporting full-time PhD scholars in AICTE-approved engineering and technical universities.",
+    "education_levels_json": [
+      "PhD / Research"
+    ],
+    "courses_json": [
+      "Engineering",
+      "Technology",
+      "Research"
+    ],
+    "eligibility_json": {
+      "min_percentage": 70,
+      "categories": [
+        "All"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Maintenance",
+        "Books"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Annual",
+      "source_url": "https://www.aicte-india.org/"
+    },
+    "family_income_limit": null,
+    "award_amount_min": 444000,
+    "award_amount_max": 504000,
+    "award_summary": "Monthly doctoral fellowship + annual contingency per AICTE ADF norms",
+    "required_documents_json": [
+      "Valid GATE/NET Score",
+      "B.Tech & M.Tech Marksheets",
+      "University Offer"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://www.aicte-india.org/",
+    "source": "AICTE Official Portal (https://www.aicte-india.org/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "Reliance Foundation Undergraduate Scholarship",
+    "slug": "reliance-foundation-undergraduate-scholarship",
+    "provider": "Reliance Foundation",
+    "description": "Merit-cum-means scholarship supporting first-year undergraduate students across all streams in India, paired with alumni and skill development.",
+    "education_levels_json": [
+      "Undergraduate"
+    ],
+    "courses_json": [
+      "All"
+    ],
+    "eligibility_json": {
+      "min_percentage": 60,
+      "categories": [
+        "All"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Tuition fees",
+        "General financial assistance"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Annual (Recurring)",
+      "source_url": "https://www.scholarships.reliancefoundation.org/"
+    },
+    "family_income_limit": 1500000,
+    "award_amount_min": null,
+    "award_amount_max": 200000,
+    "award_summary": "Up to ₹2,00,000 over the duration of the undergraduate degree",
+    "required_documents_json": [
+      "Class 12 Marksheet",
+      "UG Admission Proof",
+      "Income Proof",
+      "Aptitude Test"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://www.scholarships.reliancefoundation.org/",
+    "source": "Reliance Foundation Scholarships (https://www.scholarships.reliancefoundation.org/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "Reliance Foundation Postgraduate Scholarship",
+    "slug": "reliance-foundation-postgraduate-scholarship",
+    "provider": "Reliance Foundation",
+    "description": "Supports first-year postgraduate students in AI, Computer Science, Renewable Energy, Mechanical/Electrical/Chemical Engineering, and Life Sciences.",
+    "education_levels_json": [
+      "Postgraduate"
+    ],
+    "courses_json": [
+      "Engineering",
+      "Computer Science",
+      "Science",
+      "Research"
+    ],
+    "eligibility_json": {
+      "min_percentage": null,
+      "categories": [
+        "All"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Tuition fees",
+        "General financial assistance"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Annual (Recurring)",
+      "source_url": "https://www.scholarships.reliancefoundation.org/"
+    },
+    "family_income_limit": null,
+    "award_amount_min": null,
+    "award_amount_max": 600000,
+    "award_summary": "Up to ₹6,00,000 over the duration of the postgraduate program",
+    "required_documents_json": [
+      "GATE / Academic Transcripts",
+      "PG Admission Proof",
+      "Essays & Interview"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://www.scholarships.reliancefoundation.org/",
+    "source": "Reliance Foundation Scholarships (https://www.scholarships.reliancefoundation.org/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "Foundation for Excellence (FFE) Scholarship for Engineering & Medical Students",
+    "slug": "foundation-for-excellence-ffe-scholarship-for-engineering-medical-students",
+    "provider": "Foundation for Excellence (FFE)",
+    "description": "Supports academically talented, financially constrained students admitted to B.E./B.Tech, Integrated M.Tech, MBBS, and B.Pharm programs.",
+    "education_levels_json": [
+      "Undergraduate"
+    ],
+    "courses_json": [
+      "Engineering",
+      "Medical",
+      "Pharmacy",
+      "B.Tech",
+      "MBBS"
+    ],
+    "eligibility_json": {
+      "min_percentage": 70,
+      "categories": [
+        "All"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Tuition fees",
+        "Books",
+        "General financial assistance"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Annual (Recurring)",
+      "source_url": "https://ffe.org/"
+    },
+    "family_income_limit": 300000,
+    "award_amount_min": 40000,
+    "award_amount_max": 50000,
+    "award_summary": "Annual financial support (typically ₹40,000–₹50,000/yr) + mentorship",
+    "required_documents_json": [
+      "Class 12 & Entrance Rank",
+      "Family Income Proof",
+      "College Fee Receipt"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://ffe.org/",
+    "source": "Foundation for Excellence (https://ffe.org/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "Infosys Foundation STEM Stars Scholarship",
+    "slug": "infosys-foundation-stem-stars-scholarship",
+    "provider": "Infosys Foundation",
+    "description": "Supports girl students pursuing 4-year undergraduate degrees in STEM fields (Engineering, Medicine, and related sciences) at NIRF-accredited institutes.",
+    "education_levels_json": [
+      "Undergraduate"
+    ],
+    "courses_json": [
+      "Engineering",
+      "Medical",
+      "Science",
+      "Technology",
+      "B.Tech",
+      "MBBS"
+    ],
+    "eligibility_json": {
+      "min_percentage": null,
+      "categories": [
+        "All"
+      ],
+      "gender": "Female",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Tuition fees",
+        "Books",
+        "Accommodation"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Annual (Recurring)",
+      "source_url": "https://www.infosys.com/infosys-foundation/"
+    },
+    "family_income_limit": 800000,
+    "award_amount_min": null,
+    "award_amount_max": 100000,
+    "award_summary": "Up to ₹1,00,000/annum toward tuition, living, and study materials",
+    "required_documents_json": [
+      "Class 12 Marksheet",
+      "NIRF Institute Admission Proof",
+      "Income Certificate"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://www.infosys.com/infosys-foundation/",
+    "source": "Infosys Foundation Official Portal (https://www.infosys.com/infosys-foundation/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "HDFC Bank Parivartan's ECSS Programme (School to PG)",
+    "slug": "hdfc-bank-parivartan-s-ecss-programme-school-to-pg",
+    "provider": "HDFC Bank Parivartan",
+    "description": "Merit-cum-means and crisis-support scholarship covering school students (Classes 1–12), Diploma, Undergraduate, and Postgraduate courses.",
+    "education_levels_json": [
+      "Class 10",
+      "Class 11-12",
+      "Diploma / Polytechnic",
+      "Undergraduate",
+      "Postgraduate"
+    ],
+    "courses_json": [
+      "All"
+    ],
+    "eligibility_json": {
+      "min_percentage": 55,
+      "categories": [
+        "All"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Tuition fees",
+        "General financial assistance"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Annual (Recurring)",
+      "source_url": "https://www.hdfcbank.com/personal/about-us/corporate-social-responsibility"
+    },
+    "family_income_limit": 250000,
+    "award_amount_min": 15000,
+    "award_amount_max": 75000,
+    "award_summary": "₹15,000 to ₹75,000 depending on course level (School/Diploma/UG/PG)",
+    "required_documents_json": [
+      "Previous Marksheet (55%+)",
+      "Income Proof (<= ₹2.5L)",
+      "Admission Proof",
+      "Crisis Proof if applicable"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://www.hdfcbank.com/personal/about-us/corporate-social-responsibility",
+    "source": "HDFC Bank Parivartan CSR Portal",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "Kotak Kanya Scholarship (Girl Students)",
+    "slug": "kotak-kanya-scholarship-girl-students",
+    "provider": "Kotak Education Foundation",
+    "description": "Supports meritorious girl students from low-income families pursuing professional graduation degrees (Engineering, MBBS, Architecture, Design, Law).",
+    "education_levels_json": [
+      "Undergraduate"
+    ],
+    "courses_json": [
+      "Engineering",
+      "Medical",
+      "Architecture",
+      "Design",
+      "Law",
+      "Pharmacy"
+    ],
+    "eligibility_json": {
+      "min_percentage": 75,
+      "categories": [
+        "All"
+      ],
+      "gender": "Female",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Tuition fees",
+        "Accommodation",
+        "General financial assistance"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Annual (Recurring)",
+      "source_url": "https://kotakeducation.org/"
+    },
+    "family_income_limit": 600000,
+    "award_amount_min": null,
+    "award_amount_max": 150000,
+    "award_summary": "Up to ₹1,50,000/year until completion of professional degree",
+    "required_documents_json": [
+      "Class 12 Marksheet (75%+)",
+      "Family Income Proof (<= ₹6L)",
+      "Admission Proof"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://kotakeducation.org/",
+    "source": "Kotak Education Foundation (https://kotakeducation.org/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "Sitaram Jindal Foundation Scholarship Scheme",
+    "slug": "sitaram-jindal-foundation-scholarship-scheme",
+    "provider": "Sitaram Jindal Foundation",
+    "description": "Merit-cum-means scholarship across Class 11–12, ITI, Polytechnic Diploma, Undergraduate, and Postgraduate students.",
+    "education_levels_json": [
+      "Class 11-12",
+      "Diploma / Polytechnic",
+      "Undergraduate",
+      "Postgraduate"
+    ],
+    "courses_json": [
+      "All"
+    ],
+    "eligibility_json": {
+      "min_percentage": 60,
+      "categories": [
+        "All"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Tuition fees",
+        "Maintenance",
+        "Books"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Rolling / Year-round",
+      "source_url": "https://www.sitaramjindalfoundation.org/"
+    },
+    "family_income_limit": 400000,
+    "award_amount_min": 6000,
+    "award_amount_max": 38400,
+    "award_summary": "Monthly stipend varying by course category (Class 11–12, Diploma, UG, PG)",
+    "required_documents_json": [
+      "Marksheet",
+      "Income Certificate",
+      "Principal Recommendation / Bonafide"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://www.sitaramjindalfoundation.org/",
+    "source": "Sitaram Jindal Foundation (https://www.sitaramjindalfoundation.org/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "Mahindra All India Talent Scholarship (MAITS) — Diploma",
+    "slug": "mahindra-all-india-talent-scholarship-maits-diploma",
+    "provider": "K.C. Mahindra Education Trust",
+    "description": "Supports economically disadvantaged students admitted to job-oriented 3-year Government or recognized Polytechnic Diploma courses.",
+    "education_levels_json": [
+      "Diploma / Polytechnic"
+    ],
+    "courses_json": [
+      "Engineering",
+      "Technology",
+      "Diploma"
+    ],
+    "eligibility_json": {
+      "min_percentage": 60,
+      "categories": [
+        "All"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Tuition fees",
+        "Books",
+        "General financial assistance"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Annual (Recurring)",
+      "source_url": "https://www.kcmet.org/"
+    },
+    "family_income_limit": null,
+    "award_amount_min": 10000,
+    "award_amount_max": 10000,
+    "award_summary": "₹10,000/annum for up to 3 years of Polytechnic Diploma study",
+    "required_documents_json": [
+      "Class 10/12 Marksheet",
+      "Polytechnic Admission Letter",
+      "Income Proof",
+      "Recommendation Letter"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://www.kcmet.org/",
+    "source": "K.C. Mahindra Education Trust (https://www.kcmet.org/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "Santoor Women's Scholarship (Telangana, AP, Karnataka, Chhattisgarh)",
+    "slug": "santoor-women-s-scholarship-telangana-ap-karnataka-chhattisgarh",
+    "provider": "Wipro Consumer Care & Wipro Cares",
+    "description": "Supports young women from disadvantaged backgrounds in Telangana, AP, Karnataka, and Chhattisgarh pursuing higher education after Class 12.",
+    "education_levels_json": [
+      "Undergraduate"
+    ],
+    "courses_json": [
+      "All"
+    ],
+    "eligibility_json": {
+      "min_percentage": 50,
+      "categories": [
+        "All"
+      ],
+      "gender": "Female",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Tuition fees",
+        "Books",
+        "General financial assistance"
+      ],
+      "states": [
+        "Telangana",
+        "Andhra Pradesh",
+        "Karnataka"
+      ],
+      "application_frequency": "Annual (Recurring)",
+      "source_url": "https://www.santoorscholarships.com/"
+    },
+    "family_income_limit": null,
+    "award_amount_min": 24000,
+    "award_amount_max": 24000,
+    "award_summary": "₹24,000/annum for 3–4 years of graduation",
+    "required_documents_json": [
+      "Class 10 & 12 Govt School Marksheets",
+      "UG Admission Proof",
+      "Bank Passbook"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://www.santoorscholarships.com/",
+    "source": "Santoor Scholarship Official Portal (https://www.santoorscholarships.com/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "ONGC Scholarship to Meritorious Students (SC / ST / OBC / General-EWS)",
+    "slug": "ongc-scholarship-to-meritorious-students-sc-st-obc-general-ews",
+    "provider": "Oil and Natural Gas Corporation (ONGC Foundation)",
+    "description": "Supports first-year students in Engineering, MBBS, MBA, and Master's in Geology/Geophysics from economically weaker backgrounds.",
+    "education_levels_json": [
+      "Undergraduate",
+      "Postgraduate"
+    ],
+    "courses_json": [
+      "Engineering",
+      "Medical",
+      "MBA",
+      "Science"
+    ],
+    "eligibility_json": {
+      "min_percentage": 60,
+      "categories": [
+        "SC",
+        "ST",
+        "OBC",
+        "EWS"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Tuition fees",
+        "Maintenance"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Annual (Recurring)",
+      "source_url": "https://ongcscholar.org/"
+    },
+    "family_income_limit": 450000,
+    "award_amount_min": 48000,
+    "award_amount_max": 48000,
+    "award_summary": "₹48,000/annum (₹4,000/month) across the course duration",
+    "required_documents_json": [
+      "Category & Income Certificate",
+      "Class 12/UG Marksheet (60%+)",
+      "Admission Proof"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://ongcscholar.org/",
+    "source": "ONGC Foundation Portal (https://ongcscholar.org/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "Tata Trusts Medical and Healthcare / Means Grants",
+    "slug": "tata-trusts-medical-and-healthcare-means-grants",
+    "provider": "Tata Trusts",
+    "description": "Supports students pursuing undergraduate and postgraduate degrees in Medical, Nursing, Allied Health, and Engineering/Sciences.",
+    "education_levels_json": [
+      "Undergraduate",
+      "Postgraduate"
+    ],
+    "courses_json": [
+      "Medical",
+      "Nursing",
+      "Science",
+      "Engineering"
+    ],
+    "eligibility_json": {
+      "min_percentage": 60,
+      "categories": [
+        "All"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Tuition fees",
+        "General financial assistance"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Annual (Cycle-based)",
+      "source_url": "https://www.tatatrusts.org/"
+    },
+    "family_income_limit": null,
+    "award_amount_min": null,
+    "award_amount_max": null,
+    "award_summary": "Partial tuition/fee grant based on verified need & merit",
+    "required_documents_json": [
+      "Academic Transcripts",
+      "College Fee Structure",
+      "Family Income Documents"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://www.tatatrusts.org/",
+    "source": "Tata Trusts Official Portal (https://www.tatatrusts.org/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "J.N. Tata Endowment Loan Scholarship for Higher Studies Abroad",
+    "slug": "j-n-tata-endowment-loan-scholarship-for-higher-studies-abroad",
+    "provider": "Tata Trusts (J.N. Tata Endowment)",
+    "description": "Merit loan scholarship (with potential gift scholarship conversion) for Indian graduates pursuing PG/PhD studies abroad.",
+    "education_levels_json": [
+      "Postgraduate",
+      "PhD / Research"
+    ],
+    "courses_json": [
+      "All"
+    ],
+    "eligibility_json": {
+      "min_percentage": 60,
+      "categories": [
+        "All"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Tuition fees",
+        "Maintenance"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Annual (Recurring)",
+      "source_url": "https://jntataendowment.org/"
+    },
+    "family_income_limit": null,
+    "award_amount_min": 100000,
+    "award_amount_max": 1000000,
+    "award_summary": "₹1,00,000 to ₹10,00,000 loan scholarship + potential travel/gift grant",
+    "required_documents_json": [
+      "UG/PG Transcripts",
+      "Foreign University Offer",
+      "Statement of Purpose"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://jntataendowment.org/",
+    "source": "J.N. Tata Endowment Official Portal (https://jntataendowment.org/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "L'Oréal India For Young Women in Science Scholarship",
+    "slug": "l-or-al-india-for-young-women-in-science-scholarship",
+    "provider": "L'Oréal India",
+    "description": "Supports academically meritorious Class 12 girl students from economically modest families pursuing UG degrees in pure sciences, medicine, or engineering.",
+    "education_levels_json": [
+      "Undergraduate"
+    ],
+    "courses_json": [
+      "Science",
+      "Engineering",
+      "Medical",
+      "B.Sc",
+      "B.Tech",
+      "MBBS"
+    ],
+    "eligibility_json": {
+      "min_percentage": 85,
+      "categories": [
+        "All"
+      ],
+      "gender": "Female",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Tuition fees",
+        "General financial assistance"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Annual (Recurring)",
+      "source_url": "https://www.forwomeninscience.com/"
+    },
+    "family_income_limit": 600000,
+    "award_amount_min": null,
+    "award_amount_max": 250000,
+    "award_summary": "Up to ₹2,50,000 towards college fees over graduation",
+    "required_documents_json": [
+      "Class 12 Science Marksheet (85%+)",
+      "Family Income Proof (<= ₹6L)",
+      "Admission Letter"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://www.forwomeninscience.com/",
+    "source": "L'Oréal India Official Programme",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "Swami Dayanand Education Foundation Merit-cum-Means Scholarship",
+    "slug": "swami-dayanand-education-foundation-merit-cum-means-scholarship",
+    "provider": "Swami Dayanand Education Foundation",
+    "description": "Supports meritorious students pursuing Engineering, Medical, Architecture, and other professional UG courses at recognized Indian colleges.",
+    "education_levels_json": [
+      "Undergraduate"
+    ],
+    "courses_json": [
+      "Engineering",
+      "Medical",
+      "Architecture",
+      "B.Tech",
+      "MBBS"
+    ],
+    "eligibility_json": {
+      "min_percentage": 75,
+      "categories": [
+        "All"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Tuition fees",
+        "General financial assistance"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Annual (Recurring)",
+      "source_url": "https://www.swamidayanand.org/"
+    },
+    "family_income_limit": 800000,
+    "award_amount_min": 10000,
+    "award_amount_max": 50000,
+    "award_summary": "₹10,000 to ₹50,000/annum depending on institutional rank & need",
+    "required_documents_json": [
+      "Class 12 / Semester Marksheets",
+      "Income Certificate",
+      "Fee Receipts"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://www.swamidayanand.org/",
+    "source": "Swami Dayanand Foundation (https://www.swamidayanand.org/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "Aditya Birla Scholarship Programme (IIT / IIM / BITS / Law)",
+    "slug": "aditya-birla-scholarship-programme-iit-iim-bits-law",
+    "provider": "Aditya Birla Group",
+    "description": "Merit scholarship awarded to top-ranked entrants at select partner IITs, IIMs, BITS Pilani, and premier National Law Universities.",
+    "education_levels_json": [
+      "Undergraduate",
+      "Postgraduate"
+    ],
+    "courses_json": [
+      "Engineering",
+      "MBA",
+      "Law"
+    ],
+    "eligibility_json": {
+      "min_percentage": null,
+      "categories": [
+        "All"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Tuition fees"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Annual (Recurring)",
+      "source_url": "https://www.adityabirlascholars.net/"
+    },
+    "family_income_limit": null,
+    "award_amount_min": 65000,
+    "award_amount_max": 180000,
+    "award_summary": "Covers substantial annual tuition at partner premier institutions",
+    "required_documents_json": [
+      "Institute Nomination (Top Rankers)",
+      "Essays",
+      "Interview"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://www.adityabirlascholars.net/",
+    "source": "Aditya Birla Scholars Portal (https://www.adityabirlascholars.net/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "Narotam Sekhsaria Foundation PG Scholarship",
+    "slug": "narotam-sekhsaria-foundation-pg-scholarship",
+    "provider": "Narotam Sekhsaria Foundation",
+    "description": "Interest-free merit loan scholarship for Indian graduates pursuing postgraduate degrees in India or abroad at top universities.",
+    "education_levels_json": [
+      "Postgraduate"
+    ],
+    "courses_json": [
+      "All"
+    ],
+    "eligibility_json": {
+      "min_percentage": 60,
+      "categories": [
+        "All"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Tuition fees"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Annual (Recurring)",
+      "source_url": "https://pg.nsfoundation.co.in/"
+    },
+    "family_income_limit": null,
+    "award_amount_min": null,
+    "award_amount_max": null,
+    "award_summary": "Interest-free loan scholarship up to ₹20,00,000 (selected cases)",
+    "required_documents_json": [
+      "UG Transcripts",
+      "University Admission Offer",
+      "References"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://pg.nsfoundation.co.in/",
+    "source": "Narotam Sekhsaria Foundation (https://pg.nsfoundation.co.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "Maharashtra MahaDBT Post-Matric Scholarship Schemes",
+    "slug": "maharashtra-mahadbt-post-matric-scholarship-schemes",
+    "provider": "Govt. of Maharashtra (MahaDBT Portal)",
+    "description": "Centralized state post-matric scholarships for SC, ST, OBC, VJNT, SBC, EBC (Rajarshi Shahu Maharaj), and Minority students in Maharashtra.",
+    "education_levels_json": [
+      "Class 11-12",
+      "Diploma / Polytechnic",
+      "Undergraduate",
+      "Postgraduate"
+    ],
+    "courses_json": [
+      "All"
+    ],
+    "eligibility_json": {
+      "min_percentage": null,
+      "categories": [
+        "SC",
+        "ST",
+        "OBC",
+        "EWS",
+        "Minority"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Tuition fees",
+        "Maintenance"
+      ],
+      "states": [
+        "Maharashtra"
+      ],
+      "application_frequency": "Annual (Recurring)",
+      "source_url": "https://mahadbt.maharashtra.gov.in/"
+    },
+    "family_income_limit": 800000,
+    "award_amount_min": null,
+    "award_amount_max": null,
+    "award_summary": "50%–100% tuition/exam fee reimbursement per Maharashtra MahaDBT scheme rules",
+    "required_documents_json": [
+      "Maharashtra Domicile",
+      "Income & Caste Certificate",
+      "CAP Allotment Letter"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://mahadbt.maharashtra.gov.in/",
+    "source": "MahaDBT Official Portal (https://mahadbt.maharashtra.gov.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "Karnataka SSP Post-Matric Scholarship Portal",
+    "slug": "karnataka-ssp-post-matric-scholarship-portal",
+    "provider": "Govt. of Karnataka (State Scholarship Portal)",
+    "description": "Unified post-matric fee reimbursement and Vidyasiri maintenance support for SC, ST, OBC, and Minority students in Karnataka.",
+    "education_levels_json": [
+      "Class 11-12",
+      "Diploma / Polytechnic",
+      "Undergraduate",
+      "Postgraduate"
+    ],
+    "courses_json": [
+      "All"
+    ],
+    "eligibility_json": {
+      "min_percentage": null,
+      "categories": [
+        "SC",
+        "ST",
+        "OBC",
+        "Minority"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Tuition fees",
+        "Maintenance",
+        "Accommodation"
+      ],
+      "states": [
+        "Karnataka"
+      ],
+      "application_frequency": "Annual (Recurring)",
+      "source_url": "https://ssp.postmatric.karnataka.gov.in/"
+    },
+    "family_income_limit": 250000,
+    "award_amount_min": null,
+    "award_amount_max": null,
+    "award_summary": "Tuition reimbursement & food/accommodation allowance per Karnataka SSP norms",
+    "required_documents_json": [
+      "SATS / Aadhaar",
+      "Caste & Income RD Number",
+      "College Fee Receipt"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://ssp.postmatric.karnataka.gov.in/",
+    "source": "Karnataka SSP Official Portal (https://ssp.postmatric.karnataka.gov.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "West Bengal Swami Vivekananda Merit-cum-Means Scholarship (SVMCM)",
+    "slug": "west-bengal-swami-vivekananda-merit-cum-means-scholarship-svmcm",
+    "provider": "Dept. of Higher Education, Govt. of West Bengal",
+    "description": "Merit-cum-means assistance for West Bengal domiciled students in Class 11–12, Polytechnic Diploma, UG, PG, and Medical/Engineering courses.",
+    "education_levels_json": [
+      "Class 11-12",
+      "Diploma / Polytechnic",
+      "Undergraduate",
+      "Postgraduate"
+    ],
+    "courses_json": [
+      "All"
+    ],
+    "eligibility_json": {
+      "min_percentage": 60,
+      "categories": [
+        "All"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Tuition fees",
+        "Maintenance"
+      ],
+      "states": [
+        "West Bengal"
+      ],
+      "application_frequency": "Annual (Recurring)",
+      "source_url": "https://svmcm.wbhed.gov.in/"
+    },
+    "family_income_limit": 250000,
+    "award_amount_min": 12000,
+    "award_amount_max": 96000,
+    "award_summary": "₹1,000/month (HS/UG Arts/Comm) up to ₹5,000–₹8,000/month (Engg/Med/PhD)",
+    "required_documents_json": [
+      "WB Domicile",
+      "Income Certificate (<= ₹2.5L)",
+      "Previous Marksheet (60%+)"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://svmcm.wbhed.gov.in/",
+    "source": "SVMCM Official Portal (https://svmcm.wbhed.gov.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "Kerala e-Grantz Post-Matric Scholarship",
+    "slug": "kerala-e-grantz-post-matric-scholarship",
+    "provider": "Scheduled Castes / ST / BC Development Depts., Govt. of Kerala",
+    "description": "Lump-sum grant, stipend, and tuition fee concession for SC, ST, OBC, and OEC students studying in Kerala.",
+    "education_levels_json": [
+      "Class 11-12",
+      "Diploma / Polytechnic",
+      "Undergraduate",
+      "Postgraduate"
+    ],
+    "courses_json": [
+      "All"
+    ],
+    "eligibility_json": {
+      "min_percentage": null,
+      "categories": [
+        "SC",
+        "ST",
+        "OBC"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Tuition fees",
+        "Maintenance",
+        "Books"
+      ],
+      "states": [
+        "Kerala"
+      ],
+      "application_frequency": "Annual (Recurring)",
+      "source_url": "https://egrantz.kerala.gov.in/"
+    },
+    "family_income_limit": 100000,
+    "award_amount_min": null,
+    "award_amount_max": null,
+    "award_summary": "Tuition fee exemption + monthly stipend + lump-sum grant per Kerala e-Grantz",
+    "required_documents_json": [
+      "Kerala Nativity/Caste Certificate",
+      "Income Certificate",
+      "Aadhaar"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://egrantz.kerala.gov.in/",
+    "source": "Kerala e-Grantz Official Portal (https://egrantz.kerala.gov.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "Andhra Pradesh Post-Matric Scholarship (Jnanabhumi Portal)",
+    "slug": "andhra-pradesh-post-matric-scholarship-jnanabhumi-portal",
+    "provider": "Social / Tribal / BC / EBC / Minority Welfare Depts., Govt. of Andhra Pradesh",
+    "description": "Post-matric tuition fee and maintenance support for eligible AP students in Intermediate, Polytechnic, ITI, Degree, and Professional courses.",
+    "education_levels_json": [
+      "Class 11-12",
+      "Diploma / Polytechnic",
+      "Undergraduate",
+      "Postgraduate"
+    ],
+    "courses_json": [
+      "All"
+    ],
+    "eligibility_json": {
+      "min_percentage": null,
+      "categories": [
+        "SC",
+        "ST",
+        "OBC",
+        "EWS",
+        "Minority"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Tuition fees",
+        "Maintenance"
+      ],
+      "states": [
+        "Andhra Pradesh"
+      ],
+      "application_frequency": "Annual (Recurring)",
+      "source_url": "https://jnanabhumi.ap.gov.in/"
+    },
+    "family_income_limit": 250000,
+    "award_amount_min": null,
+    "award_amount_max": null,
+    "award_summary": "Fee reimbursement & hostel/maintenance support per AP Jnanabhumi norms",
+    "required_documents_json": [
+      "Aadhaar",
+      "AP Income/Caste Certificate",
+      "SSC & Admission Proof"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://jnanabhumi.ap.gov.in/",
+    "source": "AP Jnanabhumi Official Portal (https://jnanabhumi.ap.gov.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "UP Scholarship & Fee Reimbursement (Pre & Post-Matric)",
+    "slug": "up-scholarship-fee-reimbursement-pre-post-matric",
+    "provider": "Social Welfare Dept., Govt. of Uttar Pradesh",
+    "description": "Supports UP domiciled students across Class 9–12, Diploma, UG, and PG across General, OBC, SC, ST, and Minority categories.",
+    "education_levels_json": [
+      "Class 10",
+      "Class 11-12",
+      "Diploma / Polytechnic",
+      "Undergraduate",
+      "Postgraduate"
+    ],
+    "courses_json": [
+      "All"
+    ],
+    "eligibility_json": {
+      "min_percentage": null,
+      "categories": [
+        "General",
+        "OBC",
+        "SC",
+        "ST",
+        "Minority"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Tuition fees",
+        "Maintenance"
+      ],
+      "states": [
+        "Uttar Pradesh"
+      ],
+      "application_frequency": "Annual (Recurring)",
+      "source_url": "https://scholarship.up.gov.in/"
+    },
+    "family_income_limit": 250000,
+    "award_amount_min": null,
+    "award_amount_max": null,
+    "award_summary": "Fee reimbursement + monthly scholarship per UP state slab",
+    "required_documents_json": [
+      "UP Domicile",
+      "Income & Caste Certificate",
+      "Aadhaar",
+      "Fee Receipt"
+    ],
+    "deadline": "Deadline not confirmed",
+    "official_application_url": "https://scholarship.up.gov.in/",
+    "source": "UP Scholarship Official Portal (https://scholarship.up.gov.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-05"
+  }
+]

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <meta name="description" content="{% block meta_description %}PATHMATE — Not all paths are written. Some are discovered. Explore career sectors, colleges, scholarships, and Orbit AI guidance.{% endblock %}">
+  <title>{% block title %}PATHMATE — Career Discovery & Educational Guidance{% endblock %}</title>
+  <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='pathmate-favicon.ico') }}">
+  <link rel="shortcut icon" type="image/x-icon" href="{{ url_for('static', filename='pathmate-favicon.ico') }}">
+  <link rel="icon" type="image/png" sizes="512x512" href="{{ url_for('static', filename='pathmate-favicon-512.png') }}">
+  <link rel="apple-touch-icon" sizes="512x512" href="{{ url_for('static', filename='pathmate-favicon-512.png') }}">
+  <script src="{{ url_for('static', filename='js/theme-init.js') }}"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css', v='20261206') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css', v='20261206') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css', v='20261206') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/pages.css', v='20261206') }}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+  {% block body_overlay %}{% endblock %}
+  {% block navbar %}
+    {% include "components/navbar.html" %}
+  {% endblock %}
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="container" style="padding-top: 1rem;">
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category if category in ['success', 'error', 'danger', 'info', 'warning'] else 'info' }}" role="alert">
+            {{ icon('info' if category not in ['success', 'error', 'danger', 'warning'] else ('check-circle-2' if category == 'success' else 'alert-circle'), 18) }}
+            <div style="flex: 1;">{{ message }}</div>
+            <button type="button" class="btn-ghost btn-sm" data-flash-dismiss aria-label="Dismiss message" style="min-height:28px;padding:0.2rem 0.45rem;">
+              {{ icon('x', 15) }}
+            </button>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <main id="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% block footer %}
+    {% include "components/footer.html" %}
+  {% endblock %}
+
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="{{ url_for('static', filename='js/core.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/animations.js') }}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

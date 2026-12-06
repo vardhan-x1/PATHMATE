@@ -1,0 +1,190 @@
+{% extends "base.html" %}
+{% set nav_mode = 'subpage' %}
+{% block title %}Orbit AI — PATHMATE{% endblock %}
+
+{% block content %}
+<section class="section-compact">
+  <div class="container">
+    <div class="orbit-topbar">
+      <div>
+        <span class="eyebrow">{{ icon('orbit', 14) }} Career &amp; Education Assistant</span>
+        <h1 class="section-title" style="margin-bottom:0.25rem;">Orbit AI</h1>
+        <p class="section-subtitle" style="max-width:62ch;">
+          Structured guidance on career roadmaps, educational pathways, colleges, skills, certifications, and scholarships.
+        </p>
+      </div>
+      <div class="orbit-mini-emblem" aria-hidden="true">
+        <span class="orbit-mini-ring"></span>
+        {{ icon('orbit', 20) }}
+      </div>
+    </div>
+
+    <div class="orbit-layout">
+      <!-- Conversations Sidebar -->
+      <aside id="orbit-sidebar" class="glass-panel orbit-sidebar" aria-label="Conversation history">
+        <div class="orbit-sidebar-actions">
+          <button type="button" id="orbit-new-btn" class="btn btn-primary btn-sm" style="flex:1;" data-new-url="{{ url_for('orbit_ai.new_conversation') }}">
+            {{ icon('plus', 15) }} New Chat
+          </button>
+          <button
+            type="button"
+            id="orbit-delete-all-btn"
+            class="btn btn-ghost btn-sm"
+            data-delete-all-url="{{ url_for('orbit_ai.delete_all_conversations') }}"
+            title="Delete all conversations"
+            aria-label="Delete all conversations"
+            {% if not conversations %}disabled{% endif %}
+          >
+            {{ icon('trash-2', 15) }} Delete All
+          </button>
+        </div>
+
+        <div class="orbit-sidebar-head">
+          <span class="orbit-sidebar-label">Recent Sessions</span>
+          <span id="orbit-session-count" class="orbit-session-count">{{ conversations|length }}</span>
+        </div>
+
+        <div id="orbit-thread-list" class="orbit-thread-list">
+          {% if conversations %}
+            {% for conv in conversations %}
+              <div class="orbit-thread-item {% if active_conversation and conv.id == active_conversation.id %}is-active{% endif %}" data-conv-id="{{ conv.id }}">
+                <button
+                  type="button"
+                  class="orbit-thread-btn"
+                  data-conv-id="{{ conv.id }}"
+                  data-load-url="{{ url_for('orbit_ai.get_conversation', conv_id=conv.id) }}"
+                  title="{{ conv.title }}"
+                >
+                  <span class="orbit-thread-title">{{ conv.title }}</span>
+                </button>
+                <button
+                  type="button"
+                  class="orbit-thread-delete"
+                  data-conv-id="{{ conv.id }}"
+                  data-delete-url="{{ url_for('orbit_ai.delete_conversation', conv_id=conv.id) }}"
+                  aria-label="Delete conversation {{ conv.title }}"
+                  title="Delete conversation"
+                >
+                  {{ icon('trash-2', 14) }}
+                </button>
+              </div>
+            {% endfor %}
+          {% else %}
+            <p id="orbit-no-threads" class="orbit-empty-threads">No saved sessions yet. Start a conversation below.</p>
+          {% endif %}
+        </div>
+      </aside>
+
+      <!-- Main Chat Area -->
+      <div class="glass-panel orbit-chat-panel">
+        <div class="orbit-chat-header">
+          <div class="orbit-chat-header-main">
+            <button type="button" id="orbit-sidebar-toggle" class="btn btn-secondary btn-sm orbit-mobile-sessions-btn" aria-expanded="false" aria-controls="orbit-sidebar" style="flex-shrink:0;">
+              {{ icon('list-check', 15) }} Sessions
+            </button>
+            <span class="card-icon" style="width:36px;height:36px;border-radius:50%;">{{ icon('orbit', 18) }}</span>
+            <div style="min-width:0;flex:1 1 auto;">
+              <strong id="orbit-active-title" class="orbit-active-title">{{ active_conversation.title if active_conversation else 'New Career Session' }}</strong>
+              <div class="orbit-chat-subtitle">Career &amp; Educational Guidance Only</div>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            id="orbit-clear-btn"
+            class="btn btn-ghost btn-sm"
+            style="flex-shrink:0;"
+            data-clear-url="{{ url_for('orbit_ai.clear_conversation') }}"
+            title="Clear messages in current conversation"
+          >
+            {{ icon('trash-2', 15) }} Clear Chat
+          </button>
+        </div>
+
+        <div id="orbit-messages" class="orbit-messages" aria-live="polite" data-active-conv-id="{{ active_conversation.id if active_conversation else '' }}">
+          {% if messages %}
+            {% for msg in messages %}
+              {% if msg.role == 'assistant' %}
+                <article class="chat-bubble chat-bubble--assistant markdown-body" data-raw-markdown="{{ msg.content }}">{{ msg.content | markdown }}</article>
+              {% else %}
+                <div class="chat-bubble chat-bubble--user">{{ msg.content }}</div>
+              {% endif %}
+            {% endfor %}
+          {% else %}
+            <div class="orbit-empty-state" id="orbit-welcome-msg">
+              <div class="orbit-empty-icon">{{ icon('orbit', 24) }}</div>
+              <h2 class="orbit-empty-title">How can Orbit AI help your path today?</h2>
+              <p class="orbit-empty-desc">
+                Ask about skills, career roadmaps, diploma vs degree options, scholarships, or interview preparation.
+              </p>
+              <div class="orbit-starter-grid">
+                <button type="button" class="orbit-starter-card js-orbit-starter" data-prompt="What skills and certifications do I need to become a Cloud Security Engineer?">
+                  <span class="orbit-starter-title">Cloud Security Roadmap {{ icon('arrow-right', 14) }}</span>
+                  <span class="orbit-starter-hint">Core skills, certifications, and entry steps</span>
+                </button>
+                <button type="button" class="orbit-starter-card js-orbit-starter" data-prompt="Compare Polytechnic Diploma vs Intermediate MPC for entering Computer Science engineering.">
+                  <span class="orbit-starter-title">Diploma vs Intermediate MPC {{ icon('arrow-right', 14) }}</span>
+                  <span class="orbit-starter-hint">Eligibility, lateral entry, and timeline tradeoffs</span>
+                </button>
+                <button type="button" class="orbit-starter-card js-orbit-starter" data-prompt="How should a Diploma CSE student prepare for internships and technical interviews?">
+                  <span class="orbit-starter-title">Internship &amp; Interview Prep {{ icon('arrow-right', 14) }}</span>
+                  <span class="orbit-starter-hint">Projects, CS fundamentals, and portfolio tips</span>
+                </button>
+              </div>
+            </div>
+          {% endif %}
+        </div>
+
+        <div id="orbit-error-banner" class="alert alert-error orbit-error-banner" style="display:none;" role="alert">
+          {{ icon('circle-alert', 17) }}
+          <span id="orbit-error-text" style="flex:1;"></span>
+          <button type="button" id="orbit-error-dismiss" class="btn-ghost btn-sm" aria-label="Dismiss error" style="min-height:26px;padding:0.15rem 0.35rem;">
+            {{ icon('x', 14) }}
+          </button>
+        </div>
+
+        <form id="orbit-form" class="orbit-composer" data-send-url="{{ url_for('orbit_ai.send_message') }}">
+          <div class="orbit-composer-box">
+            <label for="orbit-input" class="sr-only">Ask a career or education question</label>
+            <textarea
+              id="orbit-input"
+              class="orbit-composer-input"
+              rows="1"
+              maxlength="1500"
+              placeholder="Ask about career roadmaps, skills, colleges, or study plans..."
+              required
+            ></textarea>
+            <button type="submit" id="orbit-send-btn" class="btn btn-primary btn-sm orbit-send-btn" aria-label="Send message">
+              {{ icon('send', 15) }} <span>Send</span>
+            </button>
+          </div>
+          <div class="orbit-composer-hint">Press Enter to send &middot; Shift+Enter for a new line</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Confirmation Modal for Destructive Chat Actions -->
+<div id="orbit-confirm-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="orbit-confirm-title" aria-hidden="true">
+  <div class="modal-dialog" style="max-width:440px;">
+    <div class="modal-header">
+      <h2 id="orbit-confirm-title" style="margin:0;font-size:1.15rem;">Confirm Action</h2>
+      <button type="button" class="btn btn-ghost btn-icon" data-modal-close aria-label="Cancel">
+        {{ icon('x', 18) }}
+      </button>
+    </div>
+    <div class="modal-body">
+      <p id="orbit-confirm-message" style="margin:0;color:var(--text-secondary);"></p>
+    </div>
+    <div class="modal-footer" style="justify-content:flex-end;">
+      <button type="button" class="btn btn-secondary btn-sm" data-modal-close>Cancel</button>
+      <button type="button" class="btn btn-danger btn-sm" id="orbit-confirm-accept">Delete</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/orbit_ai.js', v='20261206c') }}"></script>
+{% endblock %}

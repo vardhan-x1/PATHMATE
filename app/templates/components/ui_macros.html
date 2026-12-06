@@ -1,0 +1,22 @@
+{% macro verification_badge(status) %}
+  {% if status == 'verified_portal' or status == 'portal_reference' %}
+    <span class="badge badge-success">{{ icon('badge-check', 13) }} Official Portal Reference</span>
+  {% elif status == 'institutional_reference' %}
+    <span class="badge badge-accent">{{ icon('badge-check', 13) }} Institutional Reference</span>
+  {% elif status == 'sample_development' %}
+    <span class="badge badge-warning">{{ icon('info', 13) }} Sample / Unverified Data</span>
+  {% else %}
+    <span class="badge badge-accent">{{ icon('info', 13) }} PATHMATE Estimate</span>
+  {% endif %}
+{% endmacro %}
+
+{% macro empty_state(title, message, icon_name='search', action_href='', action_label='') %}
+  <div class="empty-state">
+    <div class="empty-state-icon">{{ icon(icon_name, 24) }}</div>
+    <h3 style="margin-bottom:0.4rem;">{{ title }}</h3>
+    <p style="max-width:460px;margin:0 auto 1.1rem;">{{ message }}</p>
+    {% if action_href and action_label %}
+      <a href="{{ action_href }}" class="btn btn-primary btn-sm">{{ action_label }}</a>
+    {% endif %}
+  </div>
+{% endmacro %}

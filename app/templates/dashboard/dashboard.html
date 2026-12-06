@@ -1,0 +1,257 @@
+{% extends "base.html" %}
+{% set nav_mode = 'dashboard' %}
+{% block title %}Dashboard — PATHMATE{% endblock %}
+
+{% block body_overlay %}
+  {% include "components/opening_overlay.html" %}
+{% endblock %}
+
+{% block content %}
+<!-- 1. Home Section -->
+<section id="home" class="dashboard-section">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">{{ icon('house', 14) }} Welcome, {{ current_user.username }}</span>
+      <h1 class="hero-title" style="font-size:clamp(1.9rem, 3.5vw, 2.8rem);">
+        Not all paths are written. Some are discovered.
+      </h1>
+      <p class="hero-support">
+        Find careers that spark your curiosity, uncover the opportunities behind them and explore the steps that bring your ambitions closer.
+      </p>
+      <div class="hero-cta-group">
+        <a href="{{ url_for('interests.index') }}" class="btn btn-primary">
+          Find Your Path {{ icon('arrow-right', 17, 'icon-arrow') }}
+        </a>
+        <a href="{{ url_for('explore.index') }}" class="btn btn-secondary">
+          Explore All Sectors
+        </a>
+      </div>
+    </div>
+
+    <div class="journey-visual" aria-hidden="true">
+      <svg class="journey-svg" viewBox="0 0 420 350" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="journey-soft-glow" x="-25%" y="-25%" width="150%" height="150%">
+            <feGaussianBlur stdDeviation="2.2" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        <!-- Subtle Orbit Reference Rings -->
+        <circle class="journey-guide-ring" cx="210" cy="175" r="132" />
+        <circle class="journey-guide-ring journey-guide-ring--inner" cx="210" cy="175" r="82" />
+
+        <!-- Curved Career Discovery Paths (Center Student -> Career Nodes) -->
+        <g class="journey-paths">
+          <path class="journey-path-base" d="M 210 175 C 165 130, 130 82, 82 54" />
+          <path class="journey-path-trace journey-trace--1" d="M 210 175 C 165 130, 130 82, 82 54" />
+
+          <path class="journey-path-base" d="M 210 175 C 255 130, 290 82, 338 54" />
+          <path class="journey-path-trace journey-trace--2" d="M 210 175 C 255 130, 290 82, 338 54" />
+
+          <path class="journey-path-base" d="M 210 175 C 164 152, 118 196, 68 175" />
+          <path class="journey-path-trace journey-trace--3" d="M 210 175 C 164 152, 118 196, 68 175" />
+
+          <path class="journey-path-base" d="M 210 175 C 256 152, 302 196, 352 175" />
+          <path class="journey-path-trace journey-trace--4" d="M 210 175 C 256 152, 302 196, 352 175" />
+
+          <path class="journey-path-base" d="M 210 175 C 168 220, 132 266, 86 296" />
+          <path class="journey-path-trace journey-trace--5" d="M 210 175 C 168 220, 132 266, 86 296" />
+
+          <path class="journey-path-base" d="M 210 175 C 252 220, 288 266, 334 296" />
+          <path class="journey-path-trace journey-trace--6" d="M 210 175 C 252 220, 288 266, 334 296" />
+        </g>
+
+        <!-- Central Student / Profile Silhouette Hub -->
+        <g class="journey-center">
+          <circle class="journey-center-halo" cx="210" cy="175" r="48" />
+          <circle class="journey-center-ring" cx="210" cy="175" r="38" />
+          <circle class="journey-center-disc" cx="210" cy="175" r="30" />
+          <g class="journey-center-icon" transform="translate(197, 161)">
+            {{ icon('user-round', 26) }}
+          </g>
+          <rect class="journey-you-pill" x="187" y="211" width="46" height="18" rx="9" />
+          <text class="journey-you-text" x="210" y="223" text-anchor="middle">STUDENT</text>
+        </g>
+
+        <!-- Surrounding Career Destination Nodes (Each with a Unique SVG Icon) -->
+        <g class="journey-node journey-node--1">
+          <rect class="journey-pill" x="20" y="36" width="124" height="36" rx="18" />
+          <g class="journey-node-icon" transform="translate(32, 46)">{{ icon('code-xml', 16) }}</g>
+          <text class="journey-node-label" x="55" y="58">Technology</text>
+        </g>
+
+        <g class="journey-node journey-node--2">
+          <rect class="journey-pill" x="276" y="36" width="124" height="36" rx="18" />
+          <g class="journey-node-icon" transform="translate(289, 46)">{{ icon('stethoscope', 16) }}</g>
+          <text class="journey-node-label" x="313" y="58">Medicine</text>
+        </g>
+
+        <g class="journey-node journey-node--3">
+          <rect class="journey-pill" x="6" y="157" width="124" height="36" rx="18" />
+          <g class="journey-node-icon" transform="translate(18, 167)">{{ icon('cog', 16) }}</g>
+          <text class="journey-node-label" x="41" y="179">Engineering</text>
+        </g>
+
+        <g class="journey-node journey-node--4">
+          <rect class="journey-pill" x="290" y="157" width="124" height="36" rx="18" />
+          <g class="journey-node-icon" transform="translate(303, 167)">{{ icon('palette', 16) }}</g>
+          <text class="journey-node-label" x="327" y="179">Creativity</text>
+        </g>
+
+        <g class="journey-node journey-node--5">
+          <rect class="journey-pill" x="24" y="278" width="124" height="36" rx="18" />
+          <g class="journey-node-icon" transform="translate(38, 288)">{{ icon('flask-conical', 16) }}</g>
+          <text class="journey-node-label" x="62" y="300">Science</text>
+        </g>
+
+        <g class="journey-node journey-node--6">
+          <rect class="journey-pill" x="272" y="278" width="124" height="36" rx="18" />
+          <g class="journey-node-icon" transform="translate(286, 288)">{{ icon('briefcase-business', 16) }}</g>
+          <text class="journey-node-label" x="310" y="300">Business</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Interests Section -->
+<section id="interests" class="dashboard-section section--tinted">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">{{ icon('compass', 14) }} Interest Discovery</span>
+      <h2 class="section-title">Interests</h2>
+      <p class="section-subtitle">Jump straight into a popular career sector or take the structured questionnaire to discover what aligns with your preferences.</p>
+    </div>
+
+    <div class="grid grid-3 reveal">
+      {% for sector in interest_sectors %}
+        <a href="{{ url_for('explore.sector_detail', slug=sector.slug) }}" class="glass-panel glass-panel-interactive card" style="color:inherit;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;">
+            <div class="card-icon">{{ icon(sector.icon, 20) }}</div>
+            <span class="rating-pill">{{ icon('star', 14) }} {{ "%.1f"|format(sector.overall_rating) }}</span>
+          </div>
+          <h3 class="card-title">{{ sector.name }}</h3>
+          <p class="card-desc">{{ sector.short_description }}</p>
+          <div class="card-actions" style="border-top:none;padding-top:0.25rem;">
+            <span class="badge badge-accent">Explore Sector</span>
+            <span style="color:var(--accent-primary);display:inline-flex;align-items:center;gap:0.3rem;font-size:0.86rem;font-weight:600;">
+              View Paths {{ icon('arrow-right', 14, 'icon-arrow') }}
+            </span>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+
+    <div style="text-align:center;margin-top:2.25rem;" class="reveal">
+      <a href="{{ url_for('interests.index') }}" class="btn btn-primary btn-lg">
+        {{ icon('compass', 17) }} Find Your Path {{ icon('arrow-right', 17, 'icon-arrow') }}
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Explore Section -->
+<section id="explore" class="dashboard-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">{{ icon('trending-up', 14) }} Emerging &amp; High-Interest Roles</span>
+      <h2 class="section-title">Explore</h2>
+      <p class="section-subtitle">Click any career below to jump directly to its parent sector and inspect full requirements, salaries, and roadmaps.</p>
+    </div>
+
+    <div class="grid grid-3 reveal">
+      {% for career in featured_careers %}
+        <a href="{{ url_for('explore.sector_detail', slug=career.sector.slug, career=career.slug) }}#career-{{ career.slug }}" class="glass-panel glass-panel-interactive card" style="color:inherit;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
+            <span class="badge badge-accent">{{ career.sector.name }}</span>
+            <span class="rating-pill">{{ icon('star', 14) }} {{ "%.1f"|format(career.overall_rating) }}</span>
+          </div>
+          <h3 class="card-title">{{ career.title }}</h3>
+          <p class="card-desc">{{ career.description[:135] }}{% if career.description|length > 135 %}...{% endif %}</p>
+          <div class="card-meta" style="padding-top:0.6rem;border-top:1px solid var(--border-subtle);">
+            <span class="badge">Entry Salary: {{ career.entry_salary_min|lpa }} – {{ career.entry_salary_max|lpa }}</span>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+
+    <div style="text-align:center;margin-top:2.25rem;" class="reveal">
+      <a href="{{ url_for('explore.index') }}" class="btn btn-primary btn-lg">
+        {{ icon('binoculars', 17) }} Explore More {{ icon('arrow-right', 17, 'icon-arrow') }}
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Pathway Section -->
+<section id="pathway" class="dashboard-section section--tinted">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">{{ icon('route', 14) }} Education &amp; Funding</span>
+      <h2 class="section-title">Pathway</h2>
+      <p class="section-subtitle">Find colleges matched to your career goals and discover scholarships you may qualify for.</p>
+    </div>
+
+    <div class="grid grid-2 reveal">
+      <a href="{{ url_for('colleges.index') }}" class="glass-panel glass-panel-interactive card pathway-card" style="color:inherit;">
+        <div class="card-icon">{{ icon('school', 22) }}</div>
+        <h3 class="card-title" style="font-size:1.3rem;">Find College</h3>
+        <p class="card-desc">
+          Filter institutions across India by career path, preferred course, state, city, college type, annual fee budget, and rating.
+        </p>
+        <div class="card-actions">
+          <span class="badge">100+ Verified Colleges</span>
+          <span class="btn btn-primary btn-sm">Open College Finder {{ icon('arrow-right', 15, 'icon-arrow') }}</span>
+        </div>
+      </a>
+
+      <a href="{{ url_for('scholarships.index') }}" class="glass-panel glass-panel-interactive card pathway-card" style="color:inherit;">
+        <div class="card-icon">{{ icon('award', 22) }}</div>
+        <h3 class="card-title" style="font-size:1.3rem;">Scholarships</h3>
+        <p class="card-desc">
+          Complete a student eligibility profile to discover potentially matching scholarships with transparent rule explanations and required documents.
+        </p>
+        <div class="card-actions">
+          <span class="badge">Deterministic Eligibility Check</span>
+          <span class="btn btn-primary btn-sm">Open Scholarship Finder {{ icon('arrow-right', 15, 'icon-arrow') }}</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Orbit AI Section -->
+<section id="orbit-ai" class="dashboard-section">
+  <div class="container hero-grid reveal">
+    <div>
+      <span class="eyebrow">{{ icon('orbit', 14) }} Career &amp; Education Assistant</span>
+      <h2 class="section-title" style="font-size:clamp(1.75rem, 3vw, 2.4rem);">Orbit AI</h2>
+      <p class="hero-support">
+        Have questions about skill roadmaps, certifications, entrance preparation, or comparing career options? Orbit AI provides focused guidance grounded in PATHMATE's structured career and education database.
+      </p>
+      <a href="{{ url_for('orbit_ai.index') }}" class="btn btn-primary btn-lg">
+        Check Orbit AI {{ icon('arrow-right', 17, 'icon-arrow') }}
+      </a>
+    </div>
+
+    <div class="orbit-visual" aria-hidden="true" style="width:min(300px, 100%);">
+      <div class="orbit-ring orbit-ring-1"></div>
+      <div class="orbit-ring orbit-ring-2"></div>
+      <div class="orbit-core">
+        {{ icon('orbit', 38) }}
+      </div>
+      <div class="orbit-node orbit-node--1">{{ icon('route', 14) }} Roadmaps</div>
+      <div class="orbit-node orbit-node--2">{{ icon('book-open-check', 14) }} Study Plans</div>
+      <div class="orbit-node orbit-node--4">{{ icon('briefcase-business', 14) }} Interviews</div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

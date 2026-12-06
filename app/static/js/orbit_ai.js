@@ -1,0 +1,565 @@
+/* Orbit AI Chat JS: Sanitized Markdown Rendering, Individual/Bulk Conversation Deletion, Confirmation Modal */
+
+document.addEventListener("DOMContentLoaded", function () {
+  var form = document.getElementById("orbit-form");
+  var input = document.getElementById("orbit-input");
+  var sendBtn = document.getElementById("orbit-send-btn");
+  var messagesEl = document.getElementById("orbit-messages");
+  var errorBanner = document.getElementById("orbit-error-banner");
+  var errorTextEl = document.getElementById("orbit-error-text");
+  var errorDismissBtn = document.getElementById("orbit-error-dismiss");
+  var threadList = document.getElementById("orbit-thread-list");
+  var sessionCountEl = document.getElementById("orbit-session-count");
+  var newBtn = document.getElementById("orbit-new-btn");
+  var clearBtn = document.getElementById("orbit-clear-btn");
+  var deleteAllBtn = document.getElementById("orbit-delete-all-btn");
+  var activeTitleEl = document.getElementById("orbit-active-title");
+  var sidebar = document.getElementById("orbit-sidebar");
+  var sidebarToggle = document.getElementById("orbit-sidebar-toggle");
+  var confirmAcceptBtn = document.getElementById("orbit-confirm-accept");
+  var confirmTitleEl = document.getElementById("orbit-confirm-title");
+  var confirmMsgEl = document.getElementById("orbit-confirm-message");
+
+  if (!form || !messagesEl) return;
+
+  function showError(msg) {
+    if (!errorBanner) return;
+    if (errorTextEl) {
+      errorTextEl.textContent = msg;
+    } else {
+      errorBanner.textContent = msg;
+    }
+    errorBanner.style.display = "flex";
+  }
+
+  function hideError() {
+    if (errorBanner) errorBanner.style.display = "none";
+  }
+
+  if (errorDismissBtn) {
+    errorDismissBtn.addEventListener("click", hideError);
+  }
+
+  function autoResizeInput() {
+    if (!input) return;
+    input.style.height = "auto";
+    input.style.height = Math.min(input.scrollHeight, 136) + "px";
+  }
+
+  if (input) {
+    input.addEventListener("input", autoResizeInput);
+  }
+
+  var pendingConfirmAction = null;
+
+  function askConfirm(title, message, actionLabel, callback) {
+    if (!confirmAcceptBtn) {
+      callback();
+      return;
+    }
+    confirmTitleEl.textContent = title;
+    confirmMsgEl.textContent = message;
+    confirmAcceptBtn.textContent = actionLabel || "Delete";
+    pendingConfirmAction = callback;
+    window.PATHMATE.openModal("orbit-confirm-modal");
+  }
+
+  if (confirmAcceptBtn) {
+    confirmAcceptBtn.addEventListener("click", async function () {
+      var cb = pendingConfirmAction;
+      pendingConfirmAction = null;
+      window.PATHMATE.closeModal("orbit-confirm-modal");
+      if (cb) await cb();
+    });
+  }
+
+  function getActiveConvId() {
+    var val = messagesEl.getAttribute("data-active-conv-id");
+    return val ? Number(val) : null;
+  }
+
+  function setActiveConvId(id, title) {
+    messagesEl.setAttribute("data-active-conv-id", id ? String(id) : "");
+    if (activeTitleEl) {
+      activeTitleEl.textContent = title || "New Career Session";
+    }
+    if (threadList) {
+      threadList.querySelectorAll(".orbit-thread-item").forEach(function (item) {
+        item.classList.toggle("is-active", Boolean(id) && Number(item.getAttribute("data-conv-id")) === Number(id));
+      });
+    }
+  }
+
+  function syncDeleteAllState() {
+    if (!deleteAllBtn || !threadList) return;
+    var count = threadList.querySelectorAll(".orbit-thread-item").length;
+    var hasThreads = count > 0;
+    deleteAllBtn.disabled = !hasThreads;
+    if (sessionCountEl) {
+      sessionCountEl.textContent = String(count);
+    }
+    var emptyLabel = document.getElementById("orbit-no-threads");
+    if (!hasThreads && !emptyLabel) {
+      var p = document.createElement("p");
+      p.id = "orbit-no-threads";
+      p.className = "orbit-empty-threads";
+      p.textContent = "No saved sessions yet. Start a conversation below.";
+      threadList.appendChild(p);
+    } else if (hasThreads && emptyLabel) {
+      emptyLabel.remove();
+    }
+  }
+
+  function renderEmptyChatState(subtitle) {
+    var arrow = window.PATHMATE.svgIcon("arrow-right", 14);
+    messagesEl.innerHTML =
+      '<div class="orbit-empty-state" id="orbit-welcome-msg">' +
+      '<div class="orbit-empty-icon">' + window.PATHMATE.svgIcon("info", 22) + "</div>" +
+      '<h2 class="orbit-empty-title">How can Orbit AI help your path today?</h2>' +
+      '<p class="orbit-empty-desc">' +
+      window.PATHMATE.escapeHtml(subtitle || "Ask about skills, career roadmaps, diploma vs degree options, scholarships, or interview preparation.") +
+      "</p>" +
+      '<div class="orbit-starter-grid">' +
+      '<button type="button" class="orbit-starter-card js-orbit-starter" data-prompt="What skills and certifications do I need to become a Cloud Security Engineer?">' +
+      '<span class="orbit-starter-title">Cloud Security Roadmap ' + arrow + "</span>" +
+      '<span class="orbit-starter-hint">Core skills, certifications, and entry steps</span>' +
+      "</button>" +
+      '<button type="button" class="orbit-starter-card js-orbit-starter" data-prompt="Compare Polytechnic Diploma vs Intermediate MPC for entering Computer Science engineering.">' +
+      '<span class="orbit-starter-title">Diploma vs Intermediate MPC ' + arrow + "</span>" +
+      '<span class="orbit-starter-hint">Eligibility, lateral entry, and timeline tradeoffs</span>' +
+      "</button>" +
+      '<button type="button" class="orbit-starter-card js-orbit-starter" data-prompt="How should a Diploma CSE student prepare for internships and technical interviews?">' +
+      '<span class="orbit-starter-title">Internship &amp; Interview Prep ' + arrow + "</span>" +
+      '<span class="orbit-starter-hint">Projects, CS fundamentals, and portfolio tips</span>' +
+      "</button>" +
+      "</div>" +
+      "</div>";
+  }
+
+  function renderSafeMarkdown(markdownText) {
+    var raw = String(markdownText || "").replace(/\r\n?/g, "\n").trim();
+    if (!raw) return "";
+
+    var esc = window.PATHMATE.escapeHtml;
+    var codeBlocks = [];
+    var textWithPlaceholders = raw.replace(/```([a-zA-Z0-9_-]*)\n?([\s\S]*?)```/g, function (_, lang, code) {
+      var idx = codeBlocks.length;
+      var cls = lang ? ' class="language-' + esc(lang) + '"' : "";
+      codeBlocks.push("<pre><code" + cls + ">" + esc(code.replace(/\n$/, "")) + "</code></pre>");
+      return "\n@@CODE_BLOCK_" + idx + "@@\n";
+    });
+
+    function sanitizeHref(url) {
+      var trimmed = String(url || "").trim();
+      if (/^(https?:\/\/|mailto:)/i.test(trimmed)) {
+        return esc(trimmed);
+      }
+      return null;
+    }
+
+    function formatInline(rawInline) {
+      var inlineCodes = [];
+      var withInlinePlaceholders = String(rawInline || "").replace(/`([^`\n]+)`/g, function (_, code) {
+        var idx = inlineCodes.length;
+        inlineCodes.push("<code>" + esc(code) + "</code>");
+        return "@@INLINE_CODE_" + idx + "@@";
+      });
+
+      var safe = esc(withInlinePlaceholders);
+
+      safe = safe.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (_, label, url) {
+        var href = sanitizeHref(url);
+        if (!href) return label;
+        return '<a href="' + href + '" target="_blank" rel="noopener noreferrer">' + label + "</a>";
+      });
+
+      safe = safe.replace(/~~([^~\n]+?)~~/g, "<del>$1</del>");
+      safe = safe.replace(/\*\*\*([^*\n]+?)\*\*\*/g, "<strong><em>$1</em></strong>");
+      safe = safe.replace(/\*\*([^*\n]+?)\*\*/g, "<strong>$1</strong>");
+      safe = safe.replace(/__([^_\n]+?)__/g, "<strong>$1</strong>");
+      safe = safe.replace(/(^|[^\w*])\*([^*\n]+?)\*(?!\*)/g, "$1<em>$2</em>");
+      safe = safe.replace(/(^|[^\w_])_([^_\n]+?)_(?!_)/g, "$1<em>$2</em>");
+
+      safe = safe.replace(/@@INLINE_CODE_(\d+)@@/g, function (_, idx) {
+        return inlineCodes[Number(idx)] || "";
+      });
+      return safe;
+    }
+
+    var lines = textWithPlaceholders.split("\n");
+    var htmlParts = [];
+    var i = 0;
+
+    function isBlockBoundary(line) {
+      var s = line.trim();
+      if (!s) return true;
+      if (/^@@CODE_BLOCK_\d+@@$/.test(s)) return true;
+      if (/^[ \t]{0,4}(#{1,6})\s+/.test(line)) return true;
+      if (/^[ \t]*(?:-{3,}|\*{3,}|_{3,})[ \t]*$/.test(line)) return true;
+      if (/^[ \t]*>\s?/.test(line)) return true;
+      if (/^[ \t]*[-*+]\s+/.test(line)) return true;
+      if (/^[ \t]*\d+[.)]\s+/.test(line)) return true;
+      if (/^\|.+\|$/.test(s) && i + 1 < lines.length && /^\s*\|?[\s:-]+\|[\s|:-]*$/.test(lines[i + 1])) return true;
+      return false;
+    }
+
+    while (i < lines.length) {
+      var line = lines[i];
+      var trimmed = line.trim();
+
+      if (!trimmed) {
+        i += 1;
+        continue;
+      }
+
+      var blockMatch = trimmed.match(/^@@CODE_BLOCK_(\d+)@@$/);
+      if (blockMatch) {
+        htmlParts.push(codeBlocks[Number(blockMatch[1])] || "");
+        i += 1;
+        continue;
+      }
+
+      var headingMatch = line.match(/^[ \t]{0,4}(#{1,6})\s+(.+?)\s*#*$/);
+      if (headingMatch) {
+        var level = Math.min(6, headingMatch[1].length);
+        htmlParts.push("<h" + level + ">" + formatInline(headingMatch[2]) + "</h" + level + ">");
+        i += 1;
+        continue;
+      }
+
+      if (/^[ \t]*(?:-{3,}|\*{3,}|_{3,})[ \t]*$/.test(line)) {
+        htmlParts.push("<hr>");
+        i += 1;
+        continue;
+      }
+
+      if (/^[ \t]*>\s?/.test(line)) {
+        var quoteLines = [];
+        while (i < lines.length && /^[ \t]*>\s?/.test(lines[i])) {
+          quoteLines.push(lines[i].replace(/^[ \t]*>\s?/, ""));
+          i += 1;
+        }
+        htmlParts.push("<blockquote><p>" + quoteLines.map(formatInline).join("<br>") + "</p></blockquote>");
+        continue;
+      }
+
+      if (/^\|.+\|$/.test(trimmed) && i + 1 < lines.length && /^\s*\|?[\s:-]+\|[\s|:-]*$/.test(lines[i + 1])) {
+        var parseRow = function (rowStr) {
+          return rowStr.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(function (c) {
+            return c.trim();
+          });
+        };
+        var headers = parseRow(trimmed);
+        i += 2; // skip header and separator
+        var bodyRows = [];
+        while (i < lines.length && /^\|.+\|$/.test(lines[i].trim())) {
+          bodyRows.push(parseRow(lines[i].trim()));
+          i += 1;
+        }
+        var tableHtml = '<div class="md-table-wrap"><table><thead><tr>' +
+          headers.map(function (h) { return "<th>" + formatInline(h) + "</th>"; }).join("") +
+          "</tr></thead><tbody>" +
+          bodyRows.map(function (r) {
+            return "<tr>" + headers.map(function (_, idx) { return "<td>" + formatInline(r[idx] || "") + "</td>"; }).join("") + "</tr>";
+          }).join("") +
+          "</tbody></table></div>";
+        htmlParts.push(tableHtml);
+        continue;
+      }
+
+      if (/^[ \t]*([-*+]|\d+[.)])\s+/.test(line)) {
+        var isOrdered = /^[ \t]*\d+[.)]\s+/.test(line);
+        var tag = isOrdered ? "ol" : "ul";
+        var listItems = [];
+        var pattern = isOrdered ? /^[ \t]*\d+[.)]\s+(.+)$/ : /^[ \t]*[-*+]\s+(.+)$/;
+        while (i < lines.length && pattern.test(lines[i])) {
+          var itemMatch = lines[i].match(pattern);
+          listItems.push("<li>" + formatInline(itemMatch[1]) + "</li>");
+          i += 1;
+        }
+        htmlParts.push("<" + tag + ">" + listItems.join("") + "</" + tag + ">");
+        continue;
+      }
+
+      var paraLines = [trimmed];
+      i += 1;
+      while (i < lines.length && !isBlockBoundary(lines[i])) {
+        paraLines.push(lines[i].trim());
+        i += 1;
+      }
+      htmlParts.push("<p>" + paraLines.map(formatInline).join("<br>") + "</p>");
+    }
+
+    return htmlParts.join("\n");
+  }
+
+  function needsFrontendMarkdownFallback(rawText, sanitizedHtml) {
+    if (!sanitizedHtml) return true;
+    var text = String(rawText || "");
+    if (!text) return false;
+    return /(^|\n)\s{2,4}#{1,6}\s+/.test(text) || /(^|\n)\s*#{5,6}\s+/.test(text);
+  }
+
+  function setAssistantBubbleContent(bubble, text, sanitizedHtml) {
+    if (!bubble) return;
+    if (!needsFrontendMarkdownFallback(text, sanitizedHtml)) {
+      bubble.innerHTML = sanitizedHtml;
+    } else {
+      bubble.innerHTML = renderSafeMarkdown(text);
+    }
+  }
+
+  function appendBubble(role, text, sanitizedHtml) {
+    var welcome = document.getElementById("orbit-welcome-msg");
+    if (welcome && role === "user") welcome.remove();
+
+    var bubble = document.createElement(role === "assistant" ? "article" : "div");
+    if (role === "assistant") {
+      bubble.className = "chat-bubble chat-bubble--assistant markdown-body";
+      setAssistantBubbleContent(bubble, text, sanitizedHtml);
+    } else {
+      bubble.className = "chat-bubble chat-bubble--user";
+      bubble.textContent = text;
+    }
+
+    messagesEl.appendChild(bubble);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+    return bubble;
+  }
+
+  window.PATHMATE_ORBIT = {
+    renderSafeMarkdown: renderSafeMarkdown,
+    setAssistantBubbleContent: setAssistantBubbleContent,
+  };
+
+  messagesEl.querySelectorAll("article.chat-bubble--assistant[data-raw-markdown]").forEach(function (bubble) {
+    var rawMd = bubble.getAttribute("data-raw-markdown") || "";
+    if (needsFrontendMarkdownFallback(rawMd, bubble.innerHTML)) {
+      bubble.innerHTML = renderSafeMarkdown(rawMd);
+    }
+  });
+
+  function upsertSidebarThread(id, title) {
+    if (!threadList || !id) return;
+    var emptyLabel = document.getElementById("orbit-no-threads");
+    if (emptyLabel) emptyLabel.remove();
+
+    var existing = threadList.querySelector('.orbit-thread-item[data-conv-id="' + id + '"]');
+    if (existing) {
+      var titleSpan = existing.querySelector(".orbit-thread-title");
+      if (titleSpan) titleSpan.textContent = title;
+      syncDeleteAllState();
+      return;
+    }
+
+    var esc = window.PATHMATE.escapeHtml;
+    var item = document.createElement("div");
+    item.className = "orbit-thread-item is-active";
+    item.setAttribute("data-conv-id", String(id));
+    item.innerHTML =
+      '<button type="button" class="orbit-thread-btn" data-conv-id="' + id + '" data-load-url="/api/orbit-ai/conversations/' + id + '" title="' + esc(title) + '">' +
+      '<span class="orbit-thread-title">' + esc(title) + "</span>" +
+      "</button>" +
+      '<button type="button" class="orbit-thread-delete" data-conv-id="' + id + '" data-delete-url="/api/orbit-ai/conversations/' + id + '" aria-label="Delete conversation ' + esc(title) + '" title="Delete conversation">' +
+      '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>' +
+      "</button>";
+    threadList.prepend(item);
+    syncDeleteAllState();
+  }
+
+  async function loadConversation(convId) {
+    var res = await window.PATHMATE.apiFetch("/api/orbit-ai/conversations/" + convId);
+    messagesEl.innerHTML = "";
+    var msgs = res.messages || [];
+    if (!msgs.length) {
+      renderEmptyChatState("This session has no messages yet. Ask a career or education question below.");
+    } else {
+      msgs.forEach(function (m) {
+        appendBubble(m.role, m.content, m.content_html);
+      });
+    }
+    setActiveConvId(res.conversation.id, res.conversation.title);
+  }
+
+  async function submitPrompt(promptText) {
+    var prompt = (promptText || "").trim();
+    if (!prompt) return;
+
+    hideError();
+    appendBubble("user", prompt);
+    input.value = "";
+    autoResizeInput();
+    sendBtn.disabled = true;
+
+    var loadingBubble = document.createElement("div");
+    loadingBubble.className = "chat-bubble chat-bubble--assistant orbit-loading-bubble";
+    loadingBubble.innerHTML =
+      '<span class="orbit-typing-dots" aria-hidden="true"><span></span><span></span><span></span></span>' +
+      "<span>Orbit AI is thinking...</span>";
+    messagesEl.appendChild(loadingBubble);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+
+    try {
+      var res = await window.PATHMATE.apiFetch(form.getAttribute("data-send-url"), {
+        method: "POST",
+        body: JSON.stringify({
+          prompt: prompt,
+          conversation_id: getActiveConvId(),
+        }),
+      });
+      loadingBubble.remove();
+      appendBubble("assistant", res.reply, res.reply_html);
+      upsertSidebarThread(res.conversation_id, res.title);
+      setActiveConvId(res.conversation_id, res.title);
+    } catch (err) {
+      loadingBubble.remove();
+      showError(err.message || "Orbit AI could not respond right now.");
+    } finally {
+      sendBtn.disabled = false;
+      input.focus();
+    }
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    submitPrompt(input.value);
+  });
+
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      form.requestSubmit();
+    }
+  });
+
+  messagesEl.addEventListener("click", function (e) {
+    var starter = e.target.closest(".js-orbit-starter");
+    if (starter) {
+      submitPrompt(starter.getAttribute("data-prompt"));
+    }
+  });
+
+  if (sidebarToggle && sidebar) {
+    sidebarToggle.addEventListener("click", function () {
+      var open = sidebar.classList.toggle("is-mobile-open");
+      sidebarToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  }
+
+  if (threadList) {
+    threadList.addEventListener("click", async function (e) {
+      var delBtn = e.target.closest(".orbit-thread-delete");
+      if (delBtn) {
+        var delId = Number(delBtn.getAttribute("data-conv-id"));
+        var delUrl = delBtn.getAttribute("data-delete-url");
+        askConfirm(
+          "Delete Conversation",
+          "Delete this conversation and all its messages permanently?",
+          "Delete",
+          async function () {
+            try {
+              var res = await window.PATHMATE.apiFetch(delUrl, { method: "DELETE" });
+              var row = threadList.querySelector('.orbit-thread-item[data-conv-id="' + delId + '"]');
+              if (row) row.remove();
+              syncDeleteAllState();
+
+              if (getActiveConvId() === delId) {
+                if (res.next_conversation) {
+                  await loadConversation(res.next_conversation.id);
+                } else {
+                  setActiveConvId(null, "New Career Session");
+                  renderEmptyChatState();
+                }
+              }
+              window.PATHMATE.showToast("Conversation deleted.", "info");
+            } catch (err) {
+              window.PATHMATE.showToast(err.message || "Could not delete conversation.", "error");
+            }
+          }
+        );
+        return;
+      }
+
+      var btn = e.target.closest(".orbit-thread-btn");
+      if (!btn) return;
+      try {
+        await loadConversation(Number(btn.getAttribute("data-conv-id")));
+        if (sidebar && sidebar.classList.contains("is-mobile-open")) {
+          sidebar.classList.remove("is-mobile-open");
+          if (sidebarToggle) sidebarToggle.setAttribute("aria-expanded", "false");
+        }
+      } catch (err) {
+        window.PATHMATE.showToast(err.message || "Could not load conversation.", "error");
+      }
+    });
+  }
+
+  if (newBtn) {
+    newBtn.addEventListener("click", async function () {
+      try {
+        var res = await window.PATHMATE.apiFetch(newBtn.getAttribute("data-new-url"), {
+          method: "POST",
+        });
+        var conv = res.conversation;
+        renderEmptyChatState("New session started. Ask me about career paths, study plans, certifications, colleges, or scholarships!");
+        upsertSidebarThread(conv.id, conv.title);
+        setActiveConvId(conv.id, conv.title);
+      } catch (err) {
+        window.PATHMATE.showToast(err.message || "Could not start new session.", "error");
+      }
+    });
+  }
+
+  if (clearBtn) {
+    clearBtn.addEventListener("click", function () {
+      var convId = getActiveConvId();
+      if (!convId) {
+        renderEmptyChatState();
+        return;
+      }
+      askConfirm(
+        "Clear Conversation",
+        "Clear all messages from the current conversation?",
+        "Clear Chat",
+        async function () {
+          try {
+            await window.PATHMATE.apiFetch(clearBtn.getAttribute("data-clear-url"), {
+              method: "POST",
+              body: JSON.stringify({ conversation_id: convId }),
+            });
+            upsertSidebarThread(convId, "New Career Session");
+            setActiveConvId(convId, "New Career Session");
+            renderEmptyChatState("Conversation cleared. How can I help with your career or education goals?");
+            window.PATHMATE.showToast("Conversation cleared.", "info");
+          } catch (err) {
+            window.PATHMATE.showToast(err.message || "Could not clear conversation.", "error");
+          }
+        }
+      );
+    });
+  }
+
+  if (deleteAllBtn) {
+    deleteAllBtn.addEventListener("click", function () {
+      askConfirm(
+        "Delete All Conversations",
+        "Permanently delete all of your Orbit AI conversations and messages?",
+        "Delete All",
+        async function () {
+          try {
+            await window.PATHMATE.apiFetch(deleteAllBtn.getAttribute("data-delete-all-url"), {
+              method: "DELETE",
+            });
+            threadList.innerHTML = "";
+            syncDeleteAllState();
+            setActiveConvId(null, "New Career Session");
+            renderEmptyChatState();
+            window.PATHMATE.showToast("All conversations deleted.", "info");
+          } catch (err) {
+            window.PATHMATE.showToast(err.message || "Could not delete conversations.", "error");
+          }
+        }
+      );
+    });
+  }
+});

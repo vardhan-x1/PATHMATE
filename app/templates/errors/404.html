@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% set nav_mode = 'public' %}
+{% block title %}404 — Page Not Found | PATHMATE{% endblock %}
+{% block content %}
+<section class="auth-section">
+  <div class="glass-panel auth-card" style="text-align:center;">
+    <div class="empty-state-icon">{{ icon('waypoints', 26) }}</div>
+    <h1>Path Not Found (404)</h1>
+    <p>The page you are looking for does not exist or has moved.</p>
+    <a href="{{ url_for('dashboard.index') if current_user.is_authenticated else url_for('main.index') }}" class="btn btn-primary">Return Home</a>
+  </div>
+</section>
+{% endblock %}

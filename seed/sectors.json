@@ -1,0 +1,548 @@
+[
+  {
+    "name": "Computer Science & IT",
+    "slug": "computer-science-it",
+    "icon": "code-xml",
+    "short_description": "Software engineering, artificial intelligence, cloud infrastructure, data platforms, and cybersecurity.",
+    "description": "Computer Science & IT powers digital products, enterprise infrastructure, cloud platforms, data analytics, and security systems across every modern industry.",
+    "future_opportunities": "Strong demand estimates across AI systems, cloud security, platform reliability, and full-stack software engineering, with remote and hybrid flexibility.",
+    "skills_overview_json": [
+      "Python / Java / JS",
+      "Data Structures",
+      "SQL & Databases",
+      "Cloud Computing",
+      "Git & CI/CD",
+      "System Design",
+      "Cybersecurity Basics"
+    ],
+    "matching_profile_json": {
+      "interests": [
+        "Computers",
+        "Technology",
+        "Mathematics",
+        "Research"
+      ],
+      "subjects": [
+        "Computer Science",
+        "Mathematics",
+        "Physics"
+      ],
+      "work_hours": [
+        "8 hours",
+        "Flexible hours"
+      ],
+      "stress_levels": [
+        "Moderate",
+        "High"
+      ],
+      "work_environments": [
+        "Office",
+        "Remote",
+        "Flexible"
+      ],
+      "salary_tiers": [
+        "₹6–10 LPA (Growth Preference)",
+        "₹10–18 LPA (High Growth Preference)",
+        "₹18+ LPA (Long-Term Target Preference)"
+      ]
+    },
+    "future_demand_rating": 4.9,
+    "automation_exposure_rating": 3.1,
+    "opportunities_rating": 4.8,
+    "stability_rating": 4.2,
+    "overall_rating": 4.7,
+    "source": "PATHMATE Structured Sector Rubric (Estimate)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-01"
+  },
+  {
+    "name": "Healthcare & Medicine",
+    "slug": "healthcare-medicine",
+    "icon": "stethoscope",
+    "short_description": "Clinical medicine, surgery, nursing, pharmacy, diagnostics, physiotherapy, and public health.",
+    "description": "Healthcare & Medicine encompasses diagnosing, treating, preventing illness, and advancing patient care across hospitals, clinics, laboratories, and community health systems.",
+    "future_opportunities": "Consistently high societal need in India across primary care, diagnostics, telehealth, allied health, and specialized clinical practice.",
+    "skills_overview_json": [
+      "Anatomy & Physiology",
+      "Clinical Assessment",
+      "Patient Empathy",
+      "Medical Ethics",
+      "Diagnostic Reasoning",
+      "Emergency Care"
+    ],
+    "matching_profile_json": {
+      "interests": [
+        "Saving people",
+        "Science",
+        "Research"
+      ],
+      "subjects": [
+        "Biology",
+        "Chemistry",
+        "Physics"
+      ],
+      "work_hours": [
+        "12 hours",
+        "Emergency/on-call work acceptable",
+        "8 hours"
+      ],
+      "stress_levels": [
+        "High",
+        "Moderate"
+      ],
+      "work_environments": [
+        "Hospital",
+        "Laboratory"
+      ],
+      "salary_tiers": [
+        "₹6–10 LPA (Growth Preference)",
+        "₹10–18 LPA (High Growth Preference)",
+        "₹18+ LPA (Long-Term Target Preference)"
+      ]
+    },
+    "future_demand_rating": 4.9,
+    "automation_exposure_rating": 1.6,
+    "opportunities_rating": 4.7,
+    "stability_rating": 4.9,
+    "overall_rating": 4.8,
+    "source": "PATHMATE Structured Sector Rubric (Estimate)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-01"
+  },
+  {
+    "name": "Civil Engineering & Construction",
+    "slug": "civil-engineering-construction",
+    "icon": "hard-hat",
+    "short_description": "Structural design, highways, urban transit, water resources, surveying, and sustainable buildings.",
+    "description": "Civil Engineering & Construction plans, designs, builds, and maintains physical infrastructure including bridges, metros, housing, dams, and smart cities.",
+    "future_opportunities": "Steady infrastructure expansion across highways, metro rail, green buildings, urban water systems, and BIM-enabled construction management.",
+    "skills_overview_json": [
+      "AutoCAD & BIM (Revit)",
+      "Structural Analysis",
+      "Surveying",
+      "Quantity Estimation",
+      "Project Scheduling",
+      "Concrete Technology"
+    ],
+    "matching_profile_json": {
+      "interests": [
+        "Building structures",
+        "Technology",
+        "Mathematics"
+      ],
+      "subjects": [
+        "Physics",
+        "Mathematics",
+        "Chemistry"
+      ],
+      "work_hours": [
+        "8 hours",
+        "12 hours"
+      ],
+      "stress_levels": [
+        "Moderate",
+        "High"
+      ],
+      "work_environments": [
+        "Construction site",
+        "Outdoor",
+        "Office"
+      ],
+      "salary_tiers": [
+        "₹3–6 LPA (Entry Preference)",
+        "₹6–10 LPA (Growth Preference)",
+        "₹10–18 LPA (High Growth Preference)"
+      ]
+    },
+    "future_demand_rating": 4.3,
+    "automation_exposure_rating": 2.1,
+    "opportunities_rating": 4.2,
+    "stability_rating": 4.4,
+    "overall_rating": 4.3,
+    "source": "PATHMATE Structured Sector Rubric (Estimate)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-01"
+  },
+  {
+    "name": "Mechanical Engineering",
+    "slug": "mechanical-engineering",
+    "icon": "cog",
+    "short_description": "Automotive systems, EV powertrains, robotics, CAD/CAM, thermal systems, and manufacturing.",
+    "description": "Mechanical Engineering designs, analyzes, and manufactures machines, thermal engines, robotics, aerospace components, and industrial automation equipment.",
+    "future_opportunities": "Growing opportunities in electric vehicles, robotics, mechatronics, industrial automation, aerospace manufacturing, and HVAC systems.",
+    "skills_overview_json": [
+      "SolidWorks / CATIA",
+      "Thermodynamics",
+      "FEA & Simulation",
+      "Manufacturing Processes",
+      "GD&T",
+      "Mechatronics"
+    ],
+    "matching_profile_json": {
+      "interests": [
+        "Building structures",
+        "Technology",
+        "Science",
+        "Mathematics"
+      ],
+      "subjects": [
+        "Physics",
+        "Mathematics",
+        "Chemistry"
+      ],
+      "work_hours": [
+        "8 hours",
+        "12 hours"
+      ],
+      "stress_levels": [
+        "Moderate",
+        "Low"
+      ],
+      "work_environments": [
+        "Office",
+        "Laboratory",
+        "Outdoor"
+      ],
+      "salary_tiers": [
+        "₹3–6 LPA (Entry Preference)",
+        "₹6–10 LPA (Growth Preference)",
+        "₹10–18 LPA (High Growth Preference)"
+      ]
+    },
+    "future_demand_rating": 4.2,
+    "automation_exposure_rating": 2.6,
+    "opportunities_rating": 4.1,
+    "stability_rating": 4.3,
+    "overall_rating": 4.2,
+    "source": "PATHMATE Structured Sector Rubric (Estimate)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-01"
+  },
+  {
+    "name": "Electrical & Electronics Engineering",
+    "slug": "electrical-electronics-engineering",
+    "icon": "zap",
+    "short_description": "VLSI chip design, embedded systems, power grids, renewable energy, IoT, and control systems.",
+    "description": "Electrical & Electronics Engineering covers semiconductor design, embedded hardware, power generation, smart grids, telecommunications, and industrial control.",
+    "future_opportunities": "Expanding demand estimates in India's semiconductor ecosystem, EV power electronics, renewable solar/wind grids, and embedded IoT devices.",
+    "skills_overview_json": [
+      "Circuit Design",
+      "Verilog / VHDL",
+      "Embedded C",
+      "Power Systems",
+      "MATLAB / Simulink",
+      "PLC / SCADA"
+    ],
+    "matching_profile_json": {
+      "interests": [
+        "Technology",
+        "Computers",
+        "Mathematics",
+        "Science"
+      ],
+      "subjects": [
+        "Physics",
+        "Mathematics",
+        "Computer Science"
+      ],
+      "work_hours": [
+        "8 hours",
+        "Flexible hours"
+      ],
+      "stress_levels": [
+        "Moderate",
+        "High"
+      ],
+      "work_environments": [
+        "Laboratory",
+        "Office",
+        "Outdoor"
+      ],
+      "salary_tiers": [
+        "₹3–6 LPA (Entry Preference)",
+        "₹6–10 LPA (Growth Preference)",
+        "₹10–18 LPA (High Growth Preference)"
+      ]
+    },
+    "future_demand_rating": 4.6,
+    "automation_exposure_rating": 2.4,
+    "opportunities_rating": 4.5,
+    "stability_rating": 4.4,
+    "overall_rating": 4.5,
+    "source": "PATHMATE Structured Sector Rubric (Estimate)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-01"
+  },
+  {
+    "name": "Business & Management",
+    "slug": "business-management",
+    "icon": "briefcase-business",
+    "short_description": "Product management, finance, consulting, marketing, supply chain, HR, and entrepreneurship.",
+    "description": "Business & Management drives strategy, financial planning, operations, product delivery, customer growth, and organizational leadership across industries.",
+    "future_opportunities": "Broad demand across fintech, digital commerce, management consulting, product strategy, analytics-driven marketing, and operations.",
+    "skills_overview_json": [
+      "Financial Modeling",
+      "Communication",
+      "Strategic Thinking",
+      "Excel & BI",
+      "Market Research",
+      "Leadership"
+    ],
+    "matching_profile_json": {
+      "interests": [
+        "Business",
+        "Mathematics",
+        "Others"
+      ],
+      "subjects": [
+        "Economics & Commerce",
+        "Business Studies",
+        "Mathematics"
+      ],
+      "work_hours": [
+        "8 hours",
+        "12 hours",
+        "Flexible hours"
+      ],
+      "stress_levels": [
+        "Moderate",
+        "High"
+      ],
+      "work_environments": [
+        "Office",
+        "Remote",
+        "Flexible"
+      ],
+      "salary_tiers": [
+        "₹6–10 LPA (Growth Preference)",
+        "₹10–18 LPA (High Growth Preference)",
+        "₹18+ LPA (Long-Term Target Preference)"
+      ]
+    },
+    "future_demand_rating": 4.5,
+    "automation_exposure_rating": 2.9,
+    "opportunities_rating": 4.6,
+    "stability_rating": 4.1,
+    "overall_rating": 4.4,
+    "source": "PATHMATE Structured Sector Rubric (Estimate)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-01"
+  },
+  {
+    "name": "Art & Design",
+    "slug": "art-design",
+    "icon": "palette",
+    "short_description": "UI/UX product design, graphic communication, 3D animation, fashion, interior, and industrial design.",
+    "description": "Art & Design transforms ideas into intuitive digital interfaces, visual brand identities, spatial experiences, animation, and physical products.",
+    "future_opportunities": "Growing digital product ecosystems, interactive media, brand storytelling, and sustainable architecture/interior design create strong creative demand.",
+    "skills_overview_json": [
+      "Figma & Prototyping",
+      "Visual Hierarchy",
+      "Typography",
+      "User Research",
+      "Adobe Creative Suite",
+      "3D Modeling"
+    ],
+    "matching_profile_json": {
+      "interests": [
+        "Art",
+        "Computers",
+        "Technology",
+        "Others"
+      ],
+      "subjects": [
+        "Fine Arts & Design",
+        "Computer Science"
+      ],
+      "work_hours": [
+        "8 hours",
+        "Flexible hours"
+      ],
+      "stress_levels": [
+        "Low",
+        "Moderate"
+      ],
+      "work_environments": [
+        "Remote",
+        "Office",
+        "Flexible"
+      ],
+      "salary_tiers": [
+        "₹3–6 LPA (Entry Preference)",
+        "₹6–10 LPA (Growth Preference)",
+        "₹10–18 LPA (High Growth Preference)"
+      ]
+    },
+    "future_demand_rating": 4.2,
+    "automation_exposure_rating": 2.8,
+    "opportunities_rating": 4.1,
+    "stability_rating": 3.8,
+    "overall_rating": 4.1,
+    "source": "PATHMATE Structured Sector Rubric (Estimate)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-01"
+  },
+  {
+    "name": "Science & Research",
+    "slug": "science-research",
+    "icon": "flask-conical",
+    "short_description": "Biotechnology, physics, chemistry, space science, genomics, climate science, and academic R&D.",
+    "description": "Science & Research investigates fundamental natural laws, develops new materials and therapies, and fuels scientific discovery across labs and universities.",
+    "future_opportunities": "Steady R&D expansion in biotech, pharmaceuticals, space tech, clean energy materials, and computational science.",
+    "skills_overview_json": [
+      "Experimental Design",
+      "Scientific Writing",
+      "Statistical Analysis",
+      "Lab Instrumentation",
+      "Python / R",
+      "Literature Review"
+    ],
+    "matching_profile_json": {
+      "interests": [
+        "Research",
+        "Science",
+        "Mathematics"
+      ],
+      "subjects": [
+        "Physics",
+        "Chemistry",
+        "Biology",
+        "Mathematics"
+      ],
+      "work_hours": [
+        "8 hours",
+        "Flexible hours"
+      ],
+      "stress_levels": [
+        "Low",
+        "Moderate"
+      ],
+      "work_environments": [
+        "Laboratory",
+        "Office"
+      ],
+      "salary_tiers": [
+        "₹3–6 LPA (Entry Preference)",
+        "₹6–10 LPA (Growth Preference)",
+        "₹10–18 LPA (High Growth Preference)"
+      ]
+    },
+    "future_demand_rating": 4.3,
+    "automation_exposure_rating": 1.8,
+    "opportunities_rating": 4.0,
+    "stability_rating": 4.3,
+    "overall_rating": 4.2,
+    "source": "PATHMATE Structured Sector Rubric (Estimate)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-01"
+  },
+  {
+    "name": "Law & Public Services",
+    "slug": "law-public-services",
+    "icon": "scale",
+    "short_description": "Corporate law, litigation, judiciary, civil services (IAS/IPS), policy analysis, and compliance.",
+    "description": "Law & Public Services upholds justice, constitutional governance, regulatory compliance, public administration, and legal advisory for citizens and institutions.",
+    "future_opportunities": "Consistent opportunities in technology & privacy law, corporate compliance, public policy research, civil services, and dispute resolution.",
+    "skills_overview_json": [
+      "Legal Research",
+      "Constitutional Law",
+      "Drafting & Advocacy",
+      "Policy Analysis",
+      "Critical Reasoning",
+      "Public Administration"
+    ],
+    "matching_profile_json": {
+      "interests": [
+        "Saving people",
+        "Business",
+        "Research",
+        "Others"
+      ],
+      "subjects": [
+        "Civics, History & Law",
+        "Economics & Commerce"
+      ],
+      "work_hours": [
+        "8 hours",
+        "12 hours",
+        "Emergency/on-call work acceptable"
+      ],
+      "stress_levels": [
+        "High",
+        "Moderate"
+      ],
+      "work_environments": [
+        "Office",
+        "Flexible"
+      ],
+      "salary_tiers": [
+        "₹3–6 LPA (Entry Preference)",
+        "₹6–10 LPA (Growth Preference)",
+        "₹10–18 LPA (High Growth Preference)",
+        "₹18+ LPA (Long-Term Target Preference)"
+      ]
+    },
+    "future_demand_rating": 4.2,
+    "automation_exposure_rating": 2.2,
+    "opportunities_rating": 4.1,
+    "stability_rating": 4.6,
+    "overall_rating": 4.3,
+    "source": "PATHMATE Structured Sector Rubric (Estimate)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-01"
+  },
+  {
+    "name": "Agriculture & Environmental Sciences",
+    "slug": "agriculture-environmental-sciences",
+    "icon": "sprout",
+    "short_description": "Agritech, soil science, food technology, forestry, sustainability consulting, and environmental engineering.",
+    "description": "Agriculture & Environmental Sciences advances sustainable food production, climate resilience, precision farming, water conservation, and ecological stewardship.",
+    "future_opportunities": "Growing need for precision agritech, ESG sustainability specialists, food safety engineers, and climate adaptation planners.",
+    "skills_overview_json": [
+      "Agronomy",
+      "GIS & Remote Sensing",
+      "Soil & Water Testing",
+      "Environmental Impact Assessment",
+      "Supply Chain",
+      "Sustainability Metrics"
+    ],
+    "matching_profile_json": {
+      "interests": [
+        "Science",
+        "Research",
+        "Building structures",
+        "Others"
+      ],
+      "subjects": [
+        "Environmental Science & Agriculture",
+        "Biology",
+        "Chemistry"
+      ],
+      "work_hours": [
+        "8 hours",
+        "Flexible hours"
+      ],
+      "stress_levels": [
+        "Low",
+        "Moderate"
+      ],
+      "work_environments": [
+        "Outdoor",
+        "Laboratory",
+        "Office"
+      ],
+      "salary_tiers": [
+        "₹3–6 LPA (Entry Preference)",
+        "₹6–10 LPA (Growth Preference)"
+      ]
+    },
+    "future_demand_rating": 4.3,
+    "automation_exposure_rating": 1.9,
+    "opportunities_rating": 4.0,
+    "stability_rating": 4.3,
+    "overall_rating": 4.2,
+    "source": "PATHMATE Structured Sector Rubric (Estimate)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-01"
+  }
+]

@@ -1,0 +1,277 @@
+{% extends "base.html" %}
+{% from "components/ui_macros.html" import empty_state %}
+{% set nav_mode = 'profile' %}
+{% block title %}Profile — PATHMATE{% endblock %}
+
+{% block content %}
+<section class="section-compact">
+  <div class="container">
+    <!-- Profile Header Card -->
+    <div class="glass-panel" style="padding:1.65rem;margin-bottom:1.65rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.25rem;">
+      <div style="display:flex;align-items:center;gap:1.1rem;">
+        <div class="avatar-btn avatar-lg" aria-hidden="true">{{ current_user.avatar_letter }}</div>
+        <div>
+          <h1 style="font-size:1.55rem;margin-bottom:0.2rem;">{{ current_user.username }}</h1>
+          <p style="margin:0;font-size:0.92rem;color:var(--text-secondary);display:flex;flex-wrap:wrap;align-items:center;gap:0.45rem;">
+            <span>{{ current_user.email }}</span>
+            <span class="badge badge-success">{{ icon('badge-check', 12) }} Verified</span>
+          </p>
+          {% if profile and (profile.education_level or profile.current_course) %}
+            <p style="margin:0.35rem 0 0;font-size:0.85rem;color:var(--text-muted);">
+              {{ profile.education_level or '' }}{% if profile.education_level and profile.current_course %} &middot; {% endif %}{{ profile.current_course or '' }}
+            </p>
+          {% endif %}
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
+        <a href="{{ url_for('dashboard.index') }}" class="btn btn-secondary btn-sm">{{ icon('house', 15) }} Dashboard Home</a>
+        <form method="POST" action="{{ url_for('auth.logout') }}" style="display:inline;">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="btn btn-danger btn-sm">{{ icon('log-out', 15) }} Logout</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Profile Tabs -->
+    <div class="profile-tabs" role="tablist" aria-label="Profile sections">
+      <button type="button" class="btn btn-secondary btn-sm profile-tab-btn is-active" data-profile-tab="overview">{{ icon('contact-round', 15) }} Overview &amp; Preferences</button>
+      <button type="button" class="btn btn-secondary btn-sm profile-tab-btn" data-profile-tab="saved-careers">{{ icon('bookmark', 15) }} Saved Careers ({{ saved_careers|length }})</button>
+      <button type="button" class="btn btn-secondary btn-sm profile-tab-btn" data-profile-tab="saved-colleges">{{ icon('school', 15) }} Saved Colleges ({{ saved_colleges|length }})</button>
+      <button type="button" class="btn btn-secondary btn-sm profile-tab-btn" data-profile-tab="saved-scholarships">{{ icon('award', 15) }} Saved Scholarships ({{ saved_scholarships|length }})</button>
+      <button type="button" class="btn btn-secondary btn-sm profile-tab-btn" data-profile-tab="security">{{ icon('shield-check', 15) }} Account Security</button>
+    </div>
+
+    <!-- Tab 1: Overview & Profile Editing -->
+    <div class="profile-pane is-active" data-profile-pane="overview">
+      <div class="grid grid-2">
+        <form method="POST" action="{{ url_for('profile.update_profile') }}" class="glass-panel" style="padding:1.6rem;">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <h2 style="font-size:1.2rem;margin-bottom:1.1rem;display:flex;align-items:center;gap:0.5rem;">
+            {{ icon('contact-round', 18) }} Edit Profile &amp; Education
+          </h2>
+
+          <div class="form-group">
+            <label class="form-label" for="prof-username">{{ icon('user-round', 14) }} Username</label>
+            <input type="text" id="prof-username" name="username" class="form-control" value="{{ current_user.username }}" minlength="2" maxlength="64" required>
+          </div>
+
+          <div class="grid grid-2">
+            <div class="form-group">
+              <label class="form-label" for="prof-edu-level">{{ icon('book-open-check', 14) }} Education Level</label>
+              <select id="prof-edu-level" name="education_level" class="form-select">
+                <option value="">Select level...</option>
+                {% for lvl in education_levels %}
+                  <option value="{{ lvl }}" {% if profile and profile.education_level == lvl %}selected{% endif %}>{{ lvl }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="prof-course">{{ icon('graduation-cap', 14) }} Current Course / Stream</label>
+              <input type="text" id="prof-course" name="current_course" class="form-control" value="{{ profile.current_course or '' if profile else '' }}" placeholder="e.g., Diploma in CSE">
+            </div>
+          </div>
+
+          <div class="grid grid-2">
+            <div class="form-group">
+              <label class="form-label" for="prof-state">{{ icon('map-pin', 14) }} State</label>
+              <input type="text" id="prof-state" name="state" class="form-control" value="{{ profile.state or '' if profile else '' }}" placeholder="e.g., Telangana">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="prof-city">{{ icon('building-2', 14) }} City</label>
+              <input type="text" id="prof-city" name="city" class="form-control" value="{{ profile.city or '' if profile else '' }}" placeholder="e.g., Hyderabad">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <span class="form-label">{{ icon('compass', 14) }} Interests</span>
+            <div class="option-grid" style="grid-template-columns:repeat(auto-fill, minmax(155px, 1fr));">
+              {% set user_interests = (profile.interests_json if profile and profile.interests_json else []) %}
+              {% for item in interest_options %}
+                <label class="option-card" style="padding:0.6rem 0.75rem;font-size:0.86rem;">
+                  <input type="checkbox" name="interests" value="{{ item }}" {% if item in user_interests %}checked{% endif %}>
+                  {{ icon(interest_option_icons.get(item, 'shapes'), 15) }}
+                  <span>{{ item }}</span>
+                </label>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="prof-bio">Career Goal / Bio</label>
+            <textarea id="prof-bio" name="bio" class="form-textarea" maxlength="500" placeholder="Briefly describe what you want to achieve...">{{ profile.bio or '' if profile else '' }}</textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Save Profile Changes</button>
+        </form>
+
+        <!-- Questionnaire Preferences Summary -->
+        <div class="glass-panel" style="padding:1.6rem;display:flex;flex-direction:column;gap:1rem;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;">
+            <h2 style="font-size:1.2rem;margin:0;display:flex;align-items:center;gap:0.5rem;">
+              {{ icon('list-check', 18) }} Questionnaire Preferences
+            </h2>
+            <a href="{{ url_for('interests.index') }}" class="btn btn-secondary btn-sm">Update Preferences</a>
+          </div>
+
+          {% if latest_questionnaire %}
+            {% set resp = latest_questionnaire.responses_json or {} %}
+            <div style="display:flex;flex-direction:column;gap:0.65rem;font-size:0.9rem;">
+              <div><strong>Qualification:</strong> {{ resp.get('current_qualification', 'Not set') }}</div>
+              <div><strong>Subjects:</strong> {{ (resp.get('preferred_subjects') or [])|join(', ') or 'None' }}</div>
+              <div><strong>Interests:</strong> {{ (resp.get('interests') or [])|join(', ') or 'None' }}</div>
+              <div><strong>Work Hours:</strong> {{ (resp.get('work_hours') or [])|join(', ') or 'None' }}</div>
+              <div><strong>Stress Tolerance:</strong> {{ resp.get('stress_tolerance', 'Not set') }}</div>
+              <div><strong>Work Environments:</strong> {{ (resp.get('work_environments') or [])|join(', ') or 'None' }}</div>
+              <div><strong>Salary Preferences:</strong> {{ (resp.get('salary_expectations') or [])|join(', ') or 'None' }}</div>
+            </div>
+
+            {% if latest_questionnaire.results_json %}
+              <div style="padding-top:1rem;border-top:1px solid var(--border-subtle);">
+                <strong style="display:block;margin-bottom:0.5rem;">Top Matched Sectors:</strong>
+                <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+                  {% for r in latest_questionnaire.results_json[:4] %}
+                    <a href="{{ url_for('explore.sector_detail', slug=r.sector_slug) }}" class="badge badge-accent">
+                      {{ r.sector_name }} ({{ r.score }}%)
+                    </a>
+                  {% endfor %}
+                </div>
+              </div>
+            {% endif %}
+          {% else %}
+            {{ empty_state('No Questionnaire Completed Yet', 'Take the deterministic interest questionnaire to save your preferences and view matched career sectors here.', 'compass', url_for('interests.index'), 'Take Questionnaire') }}
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 2: Saved Careers -->
+    <div class="profile-pane" data-profile-pane="saved-careers">
+      {% if saved_careers %}
+        <div class="grid grid-3">
+          {% for sc in saved_careers %}
+            <article class="glass-panel card" data-saved-card>
+              <span class="badge badge-accent" style="align-self:flex-start;">{{ sc.career.sector.name }}</span>
+              <h3 class="card-title">{{ sc.career.title }}</h3>
+              <p class="card-desc">Entry Salary: {{ sc.career.entry_salary_min|lpa }} – {{ sc.career.entry_salary_max|lpa }}</p>
+              <div class="card-actions">
+                <a href="{{ url_for('explore.sector_detail', slug=sc.career.sector.slug, career=sc.career.slug) }}#career-{{ sc.career.slug }}" class="btn btn-secondary btn-sm">Open</a>
+                <button type="button" class="btn btn-danger btn-sm js-remove-saved" data-remove-url="{{ url_for('profile.remove_saved_career', career_id=sc.career.id) }}">
+                  {{ icon('trash-2', 14) }} Remove
+                </button>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      {% else %}
+        {{ empty_state('No Saved Careers', 'Bookmark careers from any sector page to review them quickly here.', 'bookmark', url_for('explore.index'), 'Explore Sectors') }}
+      {% endif %}
+    </div>
+
+    <!-- Tab 3: Saved Colleges -->
+    <div class="profile-pane" data-profile-pane="saved-colleges">
+      {% if saved_colleges %}
+        <div class="grid grid-3">
+          {% for col_item in saved_colleges %}
+            <article class="glass-panel card" data-saved-card>
+              <span class="badge" style="align-self:flex-start;">{{ col_item.college.college_type }}</span>
+              <h3 class="card-title">{{ col_item.college.name }}</h3>
+              <p class="card-desc">{{ col_item.college.location }} &middot; Approx {{ col_item.college.annual_fee_min|inr }} – {{ col_item.college.annual_fee_max|inr }}/yr</p>
+              <div class="card-actions">
+                <a href="{{ col_item.college.official_website }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Website {{ icon('external-link', 13) }}</a>
+                <button type="button" class="btn btn-danger btn-sm js-remove-saved" data-remove-url="{{ url_for('profile.remove_saved_college', college_id=col_item.college.id) }}">
+                  {{ icon('trash-2', 14) }} Remove
+                </button>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      {% else %}
+        {{ empty_state('No Saved Colleges', 'Save colleges in Find College to compare them later.', 'school', url_for('colleges.index'), 'Find Colleges') }}
+      {% endif %}
+    </div>
+
+    <!-- Tab 4: Saved Scholarships -->
+    <div class="profile-pane" data-profile-pane="saved-scholarships">
+      {% if saved_scholarships %}
+        <div class="grid grid-2">
+          {% for sch_item in saved_scholarships %}
+            <article class="glass-panel card" data-saved-card>
+              <span class="badge badge-accent" style="align-self:flex-start;">{{ sch_item.scholarship.provider }}</span>
+              <h3 class="card-title">{{ sch_item.scholarship.name }}</h3>
+              <p class="card-desc">{{ sch_item.scholarship.award_summary }}</p>
+              <div class="card-actions">
+                <a href="{{ sch_item.scholarship.official_application_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Official Portal {{ icon('external-link', 13) }}</a>
+                <button type="button" class="btn btn-danger btn-sm js-remove-saved" data-remove-url="{{ url_for('profile.remove_saved_scholarship', scholarship_id=sch_item.scholarship.id) }}">
+                  {{ icon('trash-2', 14) }} Remove
+                </button>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      {% else %}
+        {{ empty_state('No Saved Scholarships', 'Bookmark scholarships in Scholarship Finder to keep track of required documents and deadlines.', 'award', url_for('scholarships.index'), 'Find Scholarships') }}
+      {% endif %}
+    </div>
+
+    <!-- Tab 5: Account Security (Password Change & Email Change OTP) -->
+    <div class="profile-pane" data-profile-pane="security">
+      <div class="grid grid-2">
+        <form method="POST" action="{{ url_for('profile.change_password') }}" class="glass-panel" style="padding:1.6rem;">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <h2 style="font-size:1.2rem;margin-bottom:1rem;display:flex;align-items:center;gap:0.5rem;">
+            {{ icon('lock-keyhole', 18) }} Change Password
+          </h2>
+
+          <div class="form-group">
+            <label class="form-label" for="sec-current-pw">Current Password</label>
+            <input type="password" id="sec-current-pw" name="current_password" class="form-control" required autocomplete="current-password">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="sec-new-pw">New Password</label>
+            <input type="password" id="sec-new-pw" name="new_password" class="form-control" minlength="8" required autocomplete="new-password">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="sec-confirm-pw">Confirm New Password</label>
+            <input type="password" id="sec-confirm-pw" name="confirm_password" class="form-control" minlength="8" required autocomplete="new-password">
+          </div>
+
+          <button type="submit" class="btn btn-primary">Update Password</button>
+        </form>
+
+        <div class="glass-panel" style="padding:1.6rem;">
+          <h2 style="font-size:1.2rem;margin-bottom:0.4rem;display:flex;align-items:center;gap:0.5rem;">
+            {{ icon('mail', 18) }} Change Verified Email
+          </h2>
+          <p style="font-size:0.88rem;margin-bottom:1.1rem;">
+            Your email is your verified account identifier. Updating it requires an OTP sent to the new address.
+          </p>
+
+          <form id="email-change-form" data-send-url="{{ url_for('profile.send_email_change_otp') }}" data-verify-url="{{ url_for('profile.verify_email_change') }}">
+            <div class="form-group">
+              <label class="form-label" for="sec-new-email">New Email Address</label>
+              <div class="input-row">
+                <input type="email" id="sec-new-email" class="form-control" placeholder="new-email@gmail.com" required>
+                <button type="button" id="sec-send-email-otp" class="btn btn-secondary">Send OTP</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="sec-email-otp">6-Digit OTP</label>
+              <input type="text" id="sec-email-otp" class="form-control" placeholder="Enter OTP sent to new email" maxlength="6" inputmode="numeric" required>
+            </div>
+
+            <button type="submit" id="sec-verify-email-btn" class="btn btn-primary">Verify &amp; Update Email</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/profile.js') }}"></script>
+{% endblock %}

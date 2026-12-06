@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% set nav_mode = 'subpage' if current_user.is_authenticated else 'public' %}
+{% block title %}FAQ — PATHMATE{% endblock %}
+
+{% block content %}
+<section class="section-compact">
+  <div class="container" style="max-width:860px;">
+    <div class="section-header centered">
+      <span class="eyebrow">{{ icon('circle-help', 14) }} Frequently Asked Questions</span>
+      <h1 class="section-title">How Can We Help?</h1>
+      <p class="section-subtitle">
+        Answers to common questions about career matching, salary estimates, colleges, scholarships, Orbit AI, and account security.
+      </p>
+    </div>
+
+    <div class="accordion">
+      {% for item in faqs %}
+        <article class="glass-panel accordion-item {% if loop.first %}is-open{% endif %}">
+          <button type="button" class="accordion-trigger" aria-expanded="{{ 'true' if loop.first else 'false' }}">
+            <span>{{ item.question }}</span>
+            {{ icon('chevron-down', 18) }}
+          </button>
+          <div class="accordion-panel">
+            <p style="margin:0;">{{ item.answer }}</p>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+
+    <div class="glass-panel" style="padding:1.5rem;margin-top:2rem;text-align:center;">
+      <h2 style="font-size:1.15rem;margin-bottom:0.35rem;">Still have questions?</h2>
+      <p style="margin-bottom:0.9rem;">Reach out to the PATHMATE team anytime.</p>
+      <a href="mailto:{{ support_email }}" class="btn btn-primary btn-sm">
+        {{ icon('message-circle', 15) }} {{ support_email }}
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/faq.js') }}"></script>
+{% endblock %}

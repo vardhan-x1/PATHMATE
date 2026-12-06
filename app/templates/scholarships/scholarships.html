@@ -1,0 +1,231 @@
+{% extends "base.html" %}
+{% from "components/disclaimer.html" import render_disclaimer %}
+{% from "components/ui_macros.html" import verification_badge %}
+{% set nav_mode = 'subpage' %}
+{% block title %}Scholarship Finder — PATHMATE{% endblock %}
+
+{% block content %}
+<section class="section-compact">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">{{ icon('award', 14) }} Deterministic Eligibility Matching</span>
+      <h1 class="section-title">Scholarship Finder</h1>
+      <p class="section-subtitle">
+        Fill in your academic and financial details to identify scholarships you may potentially qualify for. Matching is 100% rule-based and explains both matched and missing criteria.
+      </p>
+    </div>
+
+    <form id="scholarship-form" class="glass-panel filter-panel" data-match-url="{{ url_for('scholarships.match_api') }}" novalidate>
+      <h2 style="font-size:1.15rem;margin-bottom:1rem;">Student Eligibility Profile</h2>
+
+      <div class="filter-grid">
+        <div class="form-group">
+          <label class="form-label" for="sf-level">{{ icon('book-open-check', 14) }} Current Education Level</label>
+          <select id="sf-level" name="education_level" class="form-select" required>
+            <option value="">Select level...</option>
+            {% for lvl in options.education_levels %}
+              <option value="{{ lvl }}">{{ lvl }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="sf-course">{{ icon('graduation-cap', 14) }} Current Course / Stream</label>
+          <input type="text" id="sf-course" name="current_course" class="form-control" placeholder="e.g., Diploma CSE, B.Tech, MBBS, Class 12 Science" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="sf-year">{{ icon('calendar', 14) }} Current Year of Study</label>
+          <select id="sf-year" name="year_of_study" class="form-select">
+            <option value="">Select year...</option>
+            <option value="1">1st Year / Class 11</option>
+            <option value="2">2nd Year / Class 12</option>
+            <option value="3">3rd Year</option>
+            <option value="4">4th Year+</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="sf-state">{{ icon('map-pin', 14) }} State / UT</label>
+          <select id="sf-state" name="state" class="form-select">
+            <option value="">Select state...</option>
+            {% for st in options.states %}
+              <option value="{{ st }}">{{ st }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="sf-college-type">{{ icon('landmark', 14) }} College / Institution Type</label>
+          <select id="sf-college-type" name="college_type" class="form-select">
+            <option value="">Any / Not Decided</option>
+            <option value="Government">Government</option>
+            <option value="Autonomous">Autonomous</option>
+            <option value="Private">Private</option>
+            <option value="Deemed">Deemed</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="sf-percentage">{{ icon('percent', 14) }} Previous Exam Percentage (%)</label>
+          <input type="number" id="sf-percentage" name="percentage" class="form-control" min="0" max="100" step="0.1" placeholder="e.g., 82.5" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="sf-academic-year">{{ icon('calendar', 14) }} Academic Year</label>
+          <input type="text" id="sf-academic-year" name="academic_year" class="form-control" value="2026-27" placeholder="2026-27">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="sf-income">{{ icon('indian-rupee', 14) }} Annual Family Income (INR)</label>
+          <select id="sf-income" name="income_range" class="form-select" required>
+            <option value="">Select income range...</option>
+            <option value="100000">Below ₹1,00,000</option>
+            <option value="250000">₹1,00,000 – ₹2,50,000</option>
+            <option value="450000">₹2,50,000 – ₹4,50,000</option>
+            <option value="600000">₹4,50,000 – ₹6,00,000</option>
+            <option value="800000">₹6,00,000 – ₹8,00,000</option>
+            <option value="1200000">Above ₹8,00,000</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-2" style="margin-top:0.5rem;">
+        <div class="form-group">
+          <span class="form-label">{{ icon('hand-coins', 14) }} Type of Assistance Needed</span>
+          <div class="option-grid">
+            {% for ast in options.assistance_types %}
+              <label class="option-card">
+                <input type="checkbox" name="assistance_types" value="{{ ast }}">
+                <span>{{ ast }}</span>
+              </label>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div>
+          <span class="form-label" style="margin-bottom:0.45rem;">{{ icon('list-check', 14) }} Optional Scheme-Specific Criteria</span>
+          <p class="form-hint" style="margin-bottom:0.65rem;">Only provide these optional details if you want to include category, gender, or disability-specific government schemes.</p>
+          <div class="grid grid-2">
+            <div class="form-group">
+              <label class="form-label" for="sf-category">Category (Optional)</label>
+              <select id="sf-category" name="category" class="form-select">
+                <option value="">Prefer not to specify</option>
+                <option value="General">General</option>
+                <option value="OBC">OBC</option>
+                <option value="SC">SC</option>
+                <option value="ST">ST</option>
+                <option value="EWS">EWS</option>
+                <option value="Minority">Minority</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="sf-gender">Gender (Optional)</label>
+              <select id="sf-gender" name="gender" class="form-select">
+                <option value="">Prefer not to specify</option>
+                <option value="Female">Female</option>
+                <option value="Male">Male</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+          <label class="option-card" style="margin-top:0.25rem;">
+            <input type="checkbox" id="sf-disability" name="has_disability" value="true">
+            {{ icon('accessibility', 16) }}
+            <span>Include disability-specific scholarship schemes (PwD)</span>
+          </label>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0.75rem;margin-top:1.25rem;">
+        <button type="button" id="sf-show-all-btn" class="btn btn-secondary">Show All Schemes</button>
+        <button type="submit" id="sf-submit-btn" class="btn btn-primary">
+          {{ icon('list-check', 16) }} Check Potential Eligibility
+        </button>
+      </div>
+    </form>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.1rem;">
+      <h2 style="font-size:1.25rem;margin:0;">Scholarships (<span id="scholarship-count">{{ scholarships|length }}</span>)</h2>
+    </div>
+
+    <div id="scholarships-grid" class="grid grid-2">
+      {% for item in scholarships %}
+        {% set is_saved = item.id in saved_scholarship_ids %}
+        <article class="glass-panel glass-panel-interactive card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
+            {{ verification_badge(item.verification_status) }}
+            <button
+              type="button"
+              class="btn btn-ghost btn-sm js-save-scholarship"
+              data-scholarship-id="{{ item.id }}"
+              data-save-url="{{ url_for('scholarships.toggle_save_scholarship', scholarship_id=item.id) }}"
+              aria-pressed="{{ 'true' if is_saved else 'false' }}"
+            >
+              {{ icon('bookmark-check' if is_saved else 'bookmark', 16) }}
+              <span>{{ 'Saved' if is_saved else 'Save' }}</span>
+            </button>
+          </div>
+
+          <h3 class="card-title">{{ item.name }}</h3>
+          <p style="font-size:0.86rem;color:var(--text-muted);margin:0;">Provider: {{ item.provider }}</p>
+          <p class="card-desc">{{ item.description }}</p>
+
+          <div class="card-meta">
+            <span class="badge badge-accent">Award: {{ item.award_summary }}</span>
+            <span class="badge">Frequency: {{ (item.eligibility_json or {}).get('application_frequency', 'Annual') }}</span>
+            <span class="badge">Deadline: {{ item.deadline }}</span>
+          </div>
+
+          <div class="card-actions">
+            <a href="{{ item.official_application_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+              Official Portal {{ icon('external-link', 14) }}
+            </a>
+            <button
+              type="button"
+              class="btn btn-primary btn-sm js-open-scholarship-modal"
+              data-detail-url="{{ url_for('scholarships.detail_api', slug=item.slug) }}"
+            >
+              View Details
+            </button>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+
+    <div style="margin-top:2.25rem;">
+      {{ render_disclaimer("PATHMATE identifies potential eligibility based on general scheme criteria and does not award scholarships or confirm final eligibility. Always verify official guidelines, income ceilings, and deadlines on the official portal.") }}
+    </div>
+  </div>
+</section>
+
+<!-- Scholarship Details Modal -->
+<div id="scholarship-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="scholarship-modal-title" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <div>
+        <span class="badge badge-accent" id="scholarship-modal-provider" style="margin-bottom:0.4rem;"></span>
+        <h2 id="scholarship-modal-title" style="margin:0;font-size:1.35rem;">Scholarship Details</h2>
+      </div>
+      <button type="button" class="btn btn-ghost btn-icon" data-modal-close aria-label="Close modal">
+        {{ icon('x', 19) }}
+      </button>
+    </div>
+    <div class="modal-body" id="scholarship-modal-body"></div>
+    <div class="modal-footer">
+      <span style="font-size:0.8rem;color:var(--text-muted);" id="scholarship-modal-source"></span>
+      <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" id="scholarship-modal-portal">
+          Visit Official Portal {{ icon('external-link', 14) }}
+        </a>
+        <button type="button" class="btn btn-primary btn-sm" id="scholarship-modal-save-btn">Save Scholarship</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-modal-close>Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/scholarships.js') }}"></script>
+{% endblock %}

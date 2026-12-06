@@ -1,0 +1,12 @@
+{% macro render_disclaimer(extra_note="") %}
+<aside class="disclaimer-box" role="note" aria-label="Guidance Disclaimer">
+  {{ icon('triangle-alert', 18) }}
+  <div>
+    <strong>Informational Guidance Notice:</strong>
+    PATHMATE provides educational and career guidance for informational purposes only. Career demand, salary ranges, ratings, stress levels, work timings, college fees, and scholarship information are estimates or reference records and may change over time. These figures are not guaranteed. Students should independently verify information through official institutions and providers. PATHMATE does not guarantee employment, admission, scholarship eligibility, or financial awards.
+    {% if extra_note %}
+      <span>{{ extra_note }}</span>
+    {% endif %}
+  </div>
+</aside>
+{% endmacro %}

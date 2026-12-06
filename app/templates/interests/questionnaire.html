@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+{% from "components/disclaimer.html" import render_disclaimer %}
+{% set nav_mode = 'subpage' %}
+{% block title %}Interest Questionnaire — PATHMATE{% endblock %}
+
+{% block content %}
+<section class="section-compact">
+  <div class="container" style="max-width:920px;">
+    <div class="section-header">
+      <span class="eyebrow">{{ icon('compass', 14) }} Deterministic Sector Matching</span>
+      <h1 class="section-title">Find Your Path</h1>
+      <p class="section-subtitle">
+        Answer four quick steps about your education, interests, work preferences, and salary preferences. Our deterministic scoring engine evaluates how each career sector aligns with your selections.
+      </p>
+    </div>
+
+    <div class="glass-panel" style="padding:1.75rem;">
+      <div class="stepper" role="list" aria-label="Questionnaire steps">
+        <div class="step-pill is-active" data-step-indicator="1">{{ icon('book-open-check', 15) }} 1. Education</div>
+        <div class="step-pill" data-step-indicator="2">{{ icon('compass', 15) }} 2. Interests</div>
+        <div class="step-pill" data-step-indicator="3">{{ icon('gauge', 15) }} 3. Work Style</div>
+        <div class="step-pill" data-step-indicator="4">{{ icon('wallet', 15) }} 4. Salary</div>
+      </div>
+
+      <form id="interest-form" data-submit-url="{{ url_for('interests.evaluate') }}" novalidate>
+        <!-- Step 1 -->
+        <div class="step-pane is-active" data-step-pane="1">
+          <h2 style="font-size:1.25rem;margin-bottom:1rem;">Personal &amp; Educational Background</h2>
+          <div class="grid grid-2">
+            <div class="form-group">
+              <label class="form-label" for="iq-education-level">{{ icon('book-open-check', 15) }} Current Education Level</label>
+              <select id="iq-education-level" name="education_level" class="form-select" required>
+                <option value="">Select level...</option>
+                {% for lvl in options.education_levels %}
+                  <option value="{{ lvl }}" {% if saved_responses.get('education_level') == lvl %}selected{% endif %}>{{ lvl }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="iq-qualification">{{ icon('graduation-cap', 15) }} Current Qualification / Stream</label>
+              <input type="text" id="iq-qualification" name="current_qualification" class="form-control" placeholder="e.g., Diploma in CSE, Class 12 MPC, B.Sc" value="{{ saved_responses.get('current_qualification', '') }}" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <span class="form-label">{{ icon('notebook-tabs', 15) }} Preferred Subjects (select one or more)</span>
+            <div class="option-grid">
+              {% for subj in options.subjects %}
+                <label class="option-card">
+                  <input type="checkbox" name="preferred_subjects" value="{{ subj }}" {% if subj in saved_responses.get('preferred_subjects', []) %}checked{% endif %}>
+                  <span>{{ subj }}</span>
+                </label>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="iq-favorite-subject">{{ icon('library', 15) }} Strongest / Favorite Subject (Optional)</label>
+            <select id="iq-favorite-subject" name="favorite_subject" class="form-select">
+              <option value="">Select favorite subject...</option>
+              {% for subj in options.subjects %}
+                <option value="{{ subj }}" {% if saved_responses.get('favorite_subject') == subj %}selected{% endif %}>{{ subj }}</option>
+              {% endfor %}
+            </select>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step-pane" data-step-pane="2">
+          <h2 style="font-size:1.25rem;margin-bottom:0.35rem;display:flex;align-items:center;gap:0.5rem;">
+            {{ icon('compass', 19) }} What Are You Interested In?
+          </h2>
+          <p style="font-size:0.9rem;margin-bottom:1rem;">Select all areas that genuinely spark your curiosity.</p>
+          <div class="option-grid">
+            {% for item in options.interests %}
+              <label class="option-card">
+                <input type="checkbox" name="interests" value="{{ item }}" {% if item in saved_responses.get('interests', []) %}checked{% endif %}>
+                {{ icon(interest_option_icons.get(item, 'shapes'), 16) }}
+                <span>{{ item }}</span>
+              </label>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step-pane" data-step-pane="3">
+          <h2 style="font-size:1.25rem;margin-bottom:1rem;">Work Preferences</h2>
+
+          <div class="form-group">
+            <span class="form-label">{{ icon('clock', 15) }} Preferred Working Hours</span>
+            <div class="option-grid">
+              {% for hr in options.work_hours %}
+                <label class="option-card">
+                  <input type="checkbox" name="work_hours" value="{{ hr }}" {% if hr in saved_responses.get('work_hours', []) %}checked{% endif %}>
+                  <span>{{ hr }}</span>
+                </label>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="form-group">
+            <span class="form-label">{{ icon('gauge', 15) }} Stress Tolerance</span>
+            <div class="option-grid">
+              {% for lvl in options.stress_levels %}
+                <label class="option-card">
+                  <input type="radio" name="stress_tolerance" value="{{ lvl }}" {% if saved_responses.get('stress_tolerance') == lvl %}checked{% endif %}>
+                  <span>{{ lvl }}</span>
+                </label>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="form-group">
+            <span class="form-label">{{ icon('building-2', 15) }} Preferred Work Environment (select one or more)</span>
+            <div class="option-grid">
+              {% for env in options.work_environments %}
+                <label class="option-card">
+                  <input type="checkbox" name="work_environments" value="{{ env }}" {% if env in saved_responses.get('work_environments', []) %}checked{% endif %}>
+                  <span>{{ env }}</span>
+                </label>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="step-pane" data-step-pane="4">
+          <h2 style="font-size:1.25rem;margin-bottom:0.35rem;display:flex;align-items:center;gap:0.5rem;">
+            {{ icon('wallet', 19) }} Salary Expectations (Preferences Only)
+          </h2>
+          <p style="font-size:0.9rem;margin-bottom:1rem;">
+            Select the compensation ranges you are aiming for. All salary figures are interpreted strictly as preferences and indicative estimates, not guaranteed income.
+          </p>
+          <div class="option-grid">
+            {% for sal in options.salary_ranges %}
+              <label class="option-card">
+                <input type="checkbox" name="salary_expectations" value="{{ sal }}" {% if sal in saved_responses.get('salary_expectations', []) %}checked{% endif %}>
+                <span>{{ sal }}</span>
+              </label>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:1.75rem;padding-top:1.25rem;border-top:1px solid var(--border-subtle);">
+          <button type="button" id="iq-prev-btn" class="btn btn-secondary" disabled>
+            {{ icon('arrow-left', 16) }} Back
+          </button>
+          <div style="display:flex;gap:0.75rem;">
+            <button type="button" id="iq-next-btn" class="btn btn-primary">
+              Next {{ icon('arrow-right', 16, 'icon-arrow') }}
+            </button>
+            <button type="submit" id="iq-submit-btn" class="btn btn-primary" style="display:none;">
+              {{ icon('list-check', 16) }} Calculate Matches
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Results Container -->
+    <div id="interest-results-section" style="margin-top:2.25rem;{% if not saved_results %}display:none;{% endif %}">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.25rem;">
+        <div>
+          <h2 style="margin-bottom:0.25rem;">Recommended Career Sectors</h2>
+          <p style="margin:0;font-size:0.92rem;">Ranked deterministically from your inputs. These matches guide exploration and do not determine a single "perfect" career.</p>
+        </div>
+      </div>
+
+      <div id="interest-results-list" class="grid grid-2">
+        {% for res in saved_results %}
+          <article class="glass-panel glass-panel-interactive card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;">
+              <h3 class="card-title">{{ res.sector_name }}</h3>
+              <span class="badge badge-accent">{{ res.score }}% Match</span>
+            </div>
+            <div class="meter-track"><div class="meter-fill" style="width:{{ res.score }}%;"></div></div>
+            <p class="card-desc" style="font-size:0.9rem;">{{ res.short_description }}</p>
+            <ul style="margin:0;padding-left:1.15rem;color:var(--text-secondary);font-size:0.86rem;">
+              {% for reason in res.reasons %}
+                <li>{{ reason }}</li>
+              {% endfor %}
+            </ul>
+            <div class="card-actions">
+              <a href="{{ url_for('explore.sector_detail', slug=res.sector_slug) }}" class="btn btn-primary btn-sm">
+                Explore Sector {{ icon('arrow-right', 14, 'icon-arrow') }}
+              </a>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+
+      <div style="margin-top:1.5rem;">
+        {{ render_disclaimer("Interest matching scores reflect weighted alignment with your stated preferences, not aptitude testing or guaranteed career success.") }}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/interests.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,184 @@
+{% extends "base.html" %}
+{% from "components/disclaimer.html" import render_disclaimer %}
+{% set nav_mode = 'subpage' %}
+{% block title %}{{ sector.name }} — PATHMATE{% endblock %}
+
+{% block content %}
+<section class="section-compact">
+  <div class="container">
+    <div style="margin-bottom:1.15rem;">
+      <a href="{{ url_for('explore.index') }}" class="btn btn-ghost btn-sm">
+        {{ icon('arrow-left', 15) }} Back to All Sectors
+      </a>
+    </div>
+
+    <!-- Sector Overview Header -->
+    <div class="glass-panel" style="padding:1.85rem;margin-bottom:1.85rem;">
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:1.25rem;">
+        <div style="max-width:740px;">
+          <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.85rem;">
+            <div class="card-icon">{{ icon(sector.icon, 22) }}</div>
+            <div>
+              <span class="badge badge-accent">PATHMATE Estimated Rating: {{ "%.1f"|format(sector.overall_rating) }} / 5</span>
+            </div>
+          </div>
+          <h1 class="section-title">{{ sector.name }}</h1>
+          <p style="font-size:1rem;">{{ sector.description }}</p>
+        </div>
+
+        <div class="glass-panel" style="padding:1.1rem 1.25rem;min-width:245px;background:var(--bg-subtle);">
+          <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:0.65rem;font-weight:700;letter-spacing:0.04em;">SECTOR ESTIMATES</div>
+          <div style="display:flex;flex-direction:column;gap:0.45rem;font-size:0.88rem;">
+            <div style="display:flex;justify-content:space-between;gap:1rem;">
+              <span>Future Demand</span><strong>{{ "%.1f"|format(sector.future_demand_rating) }} / 5</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;gap:1rem;">
+              <span>Automation Exposure</span><strong>{{ "%.1f"|format(sector.automation_exposure_rating) }} / 5</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;gap:1rem;">
+              <span>Opportunities</span><strong>{{ "%.1f"|format(sector.opportunities_rating) }} / 5</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;gap:1rem;">
+              <span>Stability</span><strong>{{ "%.1f"|format(sector.stability_rating) }} / 5</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-2" style="margin-top:1.35rem;padding-top:1.25rem;border-top:1px solid var(--border-subtle);">
+        <div>
+          <h2 style="font-size:1rem;margin-bottom:0.4rem;">Future Opportunities (Estimated)</h2>
+          <p style="font-size:0.92rem;margin:0;">{{ sector.future_opportunities }}</p>
+        </div>
+        <div>
+          <h2 style="font-size:1rem;margin-bottom:0.5rem;">Core Skills Overview</h2>
+          <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+            {% for skill in sector.skills_overview_json or [] %}
+              <span class="badge badge-accent">{{ skill }}</span>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search & Filter Controls -->
+    <div class="glass-panel filter-panel">
+      <div class="grid grid-3" style="align-items:end;">
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label" for="career-search-input">{{ icon('search', 14) }} Search Careers in {{ sector.name }}</label>
+          <input type="search" id="career-search-input" class="form-control" placeholder="Search by title, skill, or qualification...">
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label" for="career-stress-filter">{{ icon('sliders-horizontal', 14) }} Estimated Stress Level</label>
+          <select id="career-stress-filter" class="form-select">
+            <option value="">All Stress Levels</option>
+            <option value="Low">Low</option>
+            <option value="Moderate">Moderate</option>
+            <option value="High">High</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label" for="career-env-filter">{{ icon('building-2', 14) }} Work Environment</label>
+          <select id="career-env-filter" class="form-select">
+            <option value="">All Environments</option>
+            {% for env in environments %}
+              <option value="{{ env }}">{{ env }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Career Cards Grid -->
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.1rem;">
+      <h2 style="font-size:1.25rem;margin:0;">Career Paths (<span id="career-visible-count">{{ careers|length }}</span>)</h2>
+    </div>
+
+    <div id="careers-grid" class="grid grid-3">
+      {% for career in careers %}
+        {% set is_saved = career.id in saved_career_ids %}
+        <article
+          id="career-{{ career.slug }}"
+          class="glass-panel glass-panel-interactive card career-card{% if highlight_slug == career.slug %} career-card--highlighted{% endif %}"
+          data-career-slug="{{ career.slug }}"
+          data-career-title="{{ career.title|lower }}"
+          data-career-skills="{{ (career.skills_json or [])|join(' ')|lower }} {{ career.education_requirements|lower }}"
+          data-career-stress="{{ career.stress_level }}"
+          data-career-env="{{ career.work_environment }}"
+        >
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
+            <span class="rating-pill">{{ icon('star', 14) }} {{ "%.1f"|format(career.overall_rating) }} / 5</span>
+            <button
+              type="button"
+              class="btn btn-ghost btn-sm js-save-career"
+              data-career-id="{{ career.id }}"
+              data-save-url="{{ url_for('explore.toggle_save_career', career_id=career.id) }}"
+              aria-pressed="{{ 'true' if is_saved else 'false' }}"
+              title="{{ 'Remove from saved careers' if is_saved else 'Save career' }}"
+            >
+              {{ icon('bookmark-check' if is_saved else 'bookmark', 16) }}
+              <span>{{ 'Saved' if is_saved else 'Save' }}</span>
+            </button>
+          </div>
+
+          <h3 class="card-title">{{ career.title }}</h3>
+          <p class="card-desc">{{ career.description[:130] }}{% if career.description|length > 130 %}...{% endif %}</p>
+
+          <div class="card-meta">
+            <span class="badge">Entry Salary: {{ career.entry_salary_min|lpa }} – {{ career.entry_salary_max|lpa }}</span>
+            <span class="badge">Stress Test: {{ career.stress_level }}</span>
+          </div>
+
+          <div class="card-actions">
+            <span style="font-size:0.8rem;color:var(--text-muted);">{{ career.work_environment }}</span>
+            <button
+              type="button"
+              class="btn btn-primary btn-sm js-open-career-modal"
+              data-detail-url="{{ url_for('explore.career_detail_api', slug=career.slug) }}"
+            >
+              View Details
+            </button>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+
+    <div id="careers-empty-filter" class="empty-state" style="display:none;margin-top:1.5rem;">
+      <div class="empty-state-icon">{{ icon('search', 22) }}</div>
+      <h3>No Matching Careers</h3>
+      <p>Try clearing your search query or adjusting the stress/environment filters.</p>
+    </div>
+
+    <div style="margin-top:2.25rem;">
+      {{ render_disclaimer("All salary ranges in India, stress levels, work timings, and 5-star ratings are PATHMATE estimates.") }}
+    </div>
+  </div>
+</section>
+
+<!-- Career Details Modal -->
+<div id="career-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="career-modal-title" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <div>
+        <span class="badge badge-accent" id="career-modal-sector" style="margin-bottom:0.4rem;"></span>
+        <h2 id="career-modal-title" style="margin:0;font-size:1.35rem;">Career Details</h2>
+      </div>
+      <button type="button" class="btn btn-ghost btn-icon" data-modal-close aria-label="Close modal">
+        {{ icon('x', 19) }}
+      </button>
+    </div>
+    <div class="modal-body" id="career-modal-body"></div>
+    <div class="modal-footer">
+      <span style="font-size:0.8rem;color:var(--text-muted);" id="career-modal-provenance"></span>
+      <div style="display:flex;gap:0.6rem;">
+        <button type="button" class="btn btn-primary btn-sm" id="career-modal-save-btn">Save Career</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-modal-close>Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/sectors.js') }}"></script>
+{% endblock %}

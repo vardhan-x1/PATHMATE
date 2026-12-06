@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% set nav_mode = 'public' %}
+{% block title %}Login — PATHMATE{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+  <div class="glass-panel auth-card">
+    <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+      <a href="{{ url_for('auth.login') }}" class="auth-tab is-active" aria-current="page">{{ icon('log-in', 15) }} Login</a>
+      <a href="{{ url_for('auth.register') }}" class="auth-tab">{{ icon('user-plus', 15) }} Register</a>
+    </div>
+
+    <h1 style="font-size:1.55rem;margin-bottom:0.3rem;">Welcome back</h1>
+    <p style="font-size:0.93rem;margin-bottom:1.45rem;">Sign in with your verified email to continue your career discovery.</p>
+
+    <form method="POST" action="{{ url_for('auth.login') }}" id="login-form" novalidate>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      {% if next_url %}
+        <input type="hidden" name="next" value="{{ next_url }}">
+      {% endif %}
+
+      <div class="form-group">
+        <label class="form-label" for="login-email">{{ icon('mail', 15) }} Email Address</label>
+        <input type="email" id="login-email" name="email" class="form-control" placeholder="student@gmail.com" value="{{ email | default('') }}" required autocomplete="email">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="login-password">{{ icon('lock-keyhole', 15) }} Password</label>
+        <div class="password-wrap">
+          <input type="password" id="login-password" name="password" class="form-control" placeholder="Enter your password" required autocomplete="current-password">
+          <button type="button" class="password-toggle" data-password-toggle="login-password" aria-label="Show password">
+            {{ icon('eye', 18) }}
+          </button>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="width:100%;margin-top:0.5rem;" id="login-submit-btn">
+        Login {{ icon('arrow-right', 17, 'icon-arrow') }}
+      </button>
+    </form>
+
+    <p style="text-align:center;margin:1.3rem 0 0;font-size:0.9rem;">
+      New to PATHMATE?
+      <a href="{{ url_for('auth.register') }}">Create an account</a>
+    </p>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+{% endblock %}

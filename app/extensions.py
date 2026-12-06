@@ -1,0 +1,126 @@
+"""Flask extensions and lightweight sliding-window rate limiter."""
+
+from __future__ import annotations
+
+import threading
+import time
+from collections import defaultdict, deque
+from functools import wraps
+from typing import Callable
+
+from flask import current_app, jsonify, render_template, request
+from flask_login import LoginManager, current_user
+from flask_migrate import Migrate
+from flask_sqlalchemy import SQLAlchemy
+from flask_wtf.csrf import CSRFProtect
+from sqlalchemy import MetaData, event
+from sqlalchemy.engine import Engine
+
+NAMING_CONVENTION = {
+    "ix": "ix_%(column_0_label)s",
+    "uq": "uq_%(table_name)s_%(column_0_name)s",
+    "ck": "ck_%(table_name)s_%(constraint_name)s",
+    "fk": "fk_%(table_name)s_%(column_0_name)s_%(referred_table_name)s",
+    "pk": "pk_%(table_name)s",
+}
+
+db = SQLAlchemy(metadata=MetaData(naming_convention=NAMING_CONVENTION))
+migrate = Migrate()
+login_manager = LoginManager()
+csrf = CSRFProtect()
+
+
+@event.listens_for(Engine, "connect")
+def _enable_sqlite_foreign_keys(dbapi_connection, connection_record) -> None:
+    """Ensure SQLite connections enforce foreign keys and ON DELETE CASCADE."""
+    if type(dbapi_connection).__module__.startswith("sqlite3"):
+        cursor = dbapi_connection.cursor()
+        cursor.execute("PRAGMA foreign_keys=ON")
+        cursor.close()
+
+login_manager.login_view = "auth.login"
+login_manager.login_message = "Please sign in to access this page."
+login_manager.login_message_category = "info"
+
+
+class SlidingWindowLimiter:
+    """Thread-safe in-memory sliding-window rate limiter."""
+
+    def __init__(self) -> None:
+        self._lock = threading.Lock()
+        self._buckets: dict[str, deque[float]] = defaultdict(deque)
+
+    def reset(self) -> None:
+        """Clear all recorded rate-limit buckets (useful in tests)."""
+        with self._lock:
+            self._buckets.clear()
+
+    def is_allowed(self, key: str, max_requests: int, window_seconds: int) -> tuple[bool, int]:
+        """Check and record a hit. Returns (allowed, retry_after_seconds)."""
+        now = time.monotonic()
+        cutoff = now - window_seconds
+        with self._lock:
+            bucket = self._buckets[key]
+            while bucket and bucket[0] <= cutoff:
+                bucket.popleft()
+            if len(bucket) >= max_requests:
+                retry_after = max(1, int(window_seconds - (now - bucket[0])) + 1)
+                return False, retry_after
+            bucket.append(now)
+            return True, 0
+
+    def limit(
+        self,
+        max_requests: int,
+        window_seconds: int,
+        key_prefix: str = "global",
+    ) -> Callable:
+        """Decorator enforcing per-user/IP rate limits on a Flask route."""
+
+        def decorator(func: Callable) -> Callable:
+            @wraps(func)
+            def wrapper(*args, **kwargs):
+                if not current_app.config.get("RATELIMIT_ENABLED", True):
+                    return func(*args, **kwargs)
+
+                identity = (
+                    f"user:{current_user.get_id()}"
+                    if current_user.is_authenticated
+                    else f"ip:{request.remote_addr or 'unknown'}"
+                )
+                bucket_key = f"{key_prefix}:{identity}"
+                allowed, retry_after = self.is_allowed(
+                    bucket_key, max_requests, window_seconds
+                )
+                if not allowed:
+                    wants_json = (
+                        request.is_json
+                        or request.path.startswith("/api/")
+                        or "application/json" in request.headers.get("Accept", "")
+                    )
+                    if wants_json:
+                        response = jsonify(
+                            {
+                                "ok": False,
+                                "error": f"Too many requests. Please wait {retry_after} seconds and try again.",
+                                "retry_after": retry_after,
+                            }
+                        )
+                        response.status_code = 429
+                        response.headers["Retry-After"] = str(retry_after)
+                        return response
+                    return (
+                        render_template(
+                            "errors/429.html",
+                            retry_after=retry_after,
+                        ),
+                        429,
+                    )
+                return func(*args, **kwargs)
+
+            return wrapper
+
+        return decorator
+
+
+limiter = SlidingWindowLimiter()

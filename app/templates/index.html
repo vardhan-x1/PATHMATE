@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% set nav_mode = 'public' %}
+{% block title %}PATHMATE — Not all paths are written. Some are discovered.{% endblock %}
+
+{% block body_overlay %}
+  {% include "components/opening_overlay.html" %}
+{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">{{ icon('telescope', 14) }} Career Discovery &amp; Educational Guidance</span>
+      <h1 class="hero-title">PATHMATE</h1>
+      <p class="hero-tagline">Not all paths are written. Some are discovered.</p>
+      <p class="hero-support">
+        Find careers that spark your curiosity, uncover the opportunities behind them and explore the steps that bring your ambitions closer.
+      </p>
+      <div class="hero-cta-group">
+        <a href="{{ url_for('auth.login') }}" class="btn btn-primary btn-lg">
+          Get Started {{ icon('arrow-right', 17, 'icon-arrow') }}
+        </a>
+        <a href="#how-it-works" class="btn btn-secondary btn-lg">
+          How It Works
+        </a>
+      </div>
+    </div>
+
+    <div class="orbit-visual" aria-hidden="true">
+      <div class="orbit-ring orbit-ring-1"></div>
+      <div class="orbit-ring orbit-ring-2"></div>
+      <div class="orbit-core">
+        {{ icon('waypoints', 38) }}
+      </div>
+      <div class="orbit-node orbit-node--1">{{ icon('code-xml', 14) }} Tech &amp; AI</div>
+      <div class="orbit-node orbit-node--2">{{ icon('stethoscope', 14) }} Healthcare</div>
+      <div class="orbit-node orbit-node--3">{{ icon('school', 14) }} Colleges</div>
+      <div class="orbit-node orbit-node--4">{{ icon('award', 14) }} Scholarships</div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tinted" id="what-is-pathmate">
+  <div class="container">
+    <div class="section-header centered reveal">
+      <span class="eyebrow">{{ icon('layers', 14) }} Built For Students</span>
+      <h2 class="section-title">Everything You Need to Plan Your Future</h2>
+      <p class="section-subtitle">
+        PATHMATE brings together deterministic career matching, 150+ structured career paths, college discovery, scholarship eligibility checks, and Orbit AI guidance in one calm workspace.
+      </p>
+    </div>
+
+    <div class="grid grid-3 reveal">
+      <article class="glass-panel glass-panel-interactive card">
+        <div class="card-icon">{{ icon('compass', 20) }}</div>
+        <h3 class="card-title">Discover Matching Sectors</h3>
+        <p class="card-desc">
+          Answer a structured multi-step questionnaire covering your education, favorite subjects, work hours, stress tolerance, and preferences to uncover well-suited career sectors with clear explanations.
+        </p>
+      </article>
+
+      <article class="glass-panel glass-panel-interactive card">
+        <div class="card-icon">{{ icon('telescope', 20) }}</div>
+        <h3 class="card-title">Explore 10 Sectors &amp; 150+ Careers</h3>
+        <p class="card-desc">
+          Inspect estimated Indian salary ranges, required qualifications, core skills, certifications, step-by-step roadmaps, and estimated demand and automation assessments.
+        </p>
+      </article>
+
+      <article class="glass-panel glass-panel-interactive card">
+        <div class="card-icon">{{ icon('school', 20) }}</div>
+        <h3 class="card-title">Colleges &amp; Scholarships</h3>
+        <p class="card-desc">
+          Filter institutions by career path, state, budget, and college type, check potential scholarship eligibility using transparent rules, and consult Orbit AI for study plans.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="how-it-works">
+  <div class="container">
+    <div class="section-header centered reveal">
+      <span class="eyebrow">{{ icon('route', 14) }} Platform Workflow</span>
+      <h2 class="section-title">How PATHMATE Works</h2>
+      <p class="section-subtitle">
+        Four clear steps from curiosity to an actionable academic and career plan.
+      </p>
+    </div>
+
+    <div class="grid grid-4 reveal">
+      <div class="glass-panel card">
+        <span class="workflow-step-num">STEP 01</span>
+        <h3 class="card-title">Verify &amp; Personalize</h3>
+        <p class="card-desc">
+          Create an OTP-verified student account and set your current education stage and interests.
+        </p>
+      </div>
+
+      <div class="glass-panel card">
+        <span class="workflow-step-num">STEP 02</span>
+        <h3 class="card-title">Match Your Interests</h3>
+        <p class="card-desc">
+          Run the deterministic interest questionnaire to see ranked career sectors and why each fits your inputs.
+        </p>
+      </div>
+
+      <div class="glass-panel card">
+        <span class="workflow-step-num">STEP 03</span>
+        <h3 class="card-title">Compare Paths &amp; Colleges</h3>
+        <p class="card-desc">
+          Review career roadmaps, bookmark top roles, search colleges within your budget, and evaluate scholarships.
+        </p>
+      </div>
+
+      <div class="glass-panel card">
+        <span class="workflow-step-num">STEP 04</span>
+        <h3 class="card-title">Ask Orbit AI</h3>
+        <p class="card-desc">
+          Get focused career, skill-building, certification, and interview guidance grounded in PATHMATE data.
+        </p>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:2.75rem;" class="reveal">
+      <a href="{{ url_for('auth.login') }}" class="btn btn-primary btn-lg">
+        {{ icon('log-in', 17) }} Login to Start Exploring {{ icon('arrow-right', 17, 'icon-arrow') }}
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}
