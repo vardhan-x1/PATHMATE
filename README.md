@@ -255,7 +255,7 @@ PATHMATE is intended to be released under the **MIT License**. See `LICENSE` for
 
 **Vardhan**
 
-[GitHub Profile](https://github.com/vardhanx1-lgtm)
+[GitHub Profile](https://github.com/vardhan-x1)
 
 ---
 
