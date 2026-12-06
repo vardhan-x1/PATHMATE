@@ -63,7 +63,12 @@
         </div>
 
         <div class="form-group" style="margin-bottom:0;">
-          <label class="form-label" for="cf-city">{{ icon('building-2', 14) }} City / Location</label>
+          <div class="cf-city-label-row">
+            <label class="form-label" for="cf-city">{{ icon('building-2', 14) }} City / Location</label>
+            <button type="button" id="cf-open-district-btn" class="cf-district-trigger" style="display:none;">
+              {{ icon('map-pin', 12) }} Select District
+            </button>
+          </div>
           <input type="text" id="cf-city" name="city" class="form-control" placeholder="e.g., Bengaluru, Hyderabad, Delhi">
         </div>
 
@@ -108,24 +113,53 @@
       </div>
     </form>
 
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.1rem;">
-      <h2 style="font-size:1.25rem;margin:0;">Colleges (<span id="college-count">{{ colleges|length }}</span>)</h2>
+    <div class="directory-toolbar">
+      <h2 class="directory-title">Colleges (<span id="college-count">{{ colleges|length }}</span>)</h2>
+      <div class="directory-search-wrap">
+        <label for="college-search-input" class="sr-only">Search colleges</label>
+        {{ icon('search', 17) }}
+        <input
+          type="search"
+          id="college-search-input"
+          class="form-control directory-search-input"
+          placeholder="Search colleges, cities, courses..."
+          autocomplete="off"
+        >
+        <button
+          type="button"
+          id="college-search-clear"
+          class="btn btn-ghost btn-sm directory-search-clear"
+          aria-label="Clear search"
+          style="display:none;"
+        >
+          {{ icon('x', 15) }}
+        </button>
+      </div>
     </div>
 
     <div id="colleges-grid" class="grid grid-3">
       {% for college in colleges %}
         {% set is_saved = college.id in saved_college_ids %}
-        <article class="glass-panel glass-panel-interactive card">
+        {% set college_search_blob = [
+          college.name,
+          college.city,
+          college.state,
+          college.location,
+          college.college_type,
+          (college.courses_json or [])|join(' ')
+        ]|join(' ')|lower %}
+        <article class="glass-panel glass-panel-interactive card" data-college-search="{{ college_search_blob }}">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
             <span class="rating-pill">{{ icon('star', 14) }} {{ "%.1f"|format(college.rating) }}</span>
             <button
               type="button"
-              class="btn btn-ghost btn-sm js-save-college"
+              class="btn btn-ghost btn-sm btn-save js-save-college"
               data-college-id="{{ college.id }}"
               data-save-url="{{ url_for('colleges.toggle_save_college', college_id=college.id) }}"
               aria-pressed="{{ 'true' if is_saved else 'false' }}"
+              aria-label="{{ 'Remove college from saved items' if is_saved else 'Save college' }}"
             >
-              {{ icon('bookmark-check' if is_saved else 'bookmark', 16) }}
+              {{ icon('bookmark-filled' if is_saved else 'bookmark', 16) }}
               <span>{{ 'Saved' if is_saved else 'Save' }}</span>
             </button>
           </div>
@@ -160,8 +194,8 @@
 
     <div id="colleges-empty" class="empty-state" style="display:none;margin-top:1.5rem;">
       <div class="empty-state-icon">{{ icon('school', 24) }}</div>
-      <h3>No Colleges Found</h3>
-      <p>No colleges matched your active filters. Try widening your budget or selecting another state.</p>
+      <h3>No colleges found</h3>
+      <p id="colleges-empty-text">No colleges matched your active filters. Try widening your budget or selecting another state.</p>
     </div>
 
     <div style="margin-top:2.25rem;">
@@ -191,6 +225,69 @@
         </a>
         <button type="button" class="btn btn-primary btn-sm" id="college-modal-save-btn">Save College</button>
         <button type="button" class="btn btn-ghost btn-sm" data-modal-close>Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- State -> District Selection Modal -->
+<div
+  id="district-modal"
+  class="modal-overlay"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="district-modal-title"
+  aria-describedby="district-modal-subtitle"
+  aria-hidden="true"
+  data-districts-url="{{ url_for('static', filename='data/india_districts.json') }}"
+>
+  <div class="modal-dialog district-modal-dialog">
+    <div class="modal-header">
+      <div>
+        <h2 id="district-modal-title" style="margin:0;font-size:1.3rem;">Select District</h2>
+        <p id="district-modal-subtitle" class="district-modal-subtitle">
+          Choose a district in <span id="district-modal-state-name">your selected state</span>
+        </p>
+      </div>
+      <button type="button" class="btn btn-ghost btn-icon" data-modal-close aria-label="Close district selector">
+        {{ icon('x', 19) }}
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <div class="district-modal-controls">
+        <div class="district-search-wrap">
+          <label for="district-search-input" class="sr-only">Search districts</label>
+          {{ icon('search', 16) }}
+          <input
+            type="search"
+            id="district-search-input"
+            class="form-control district-search-input"
+            placeholder="Search districts..."
+            autocomplete="off"
+          >
+          <button
+            type="button"
+            id="district-search-clear"
+            class="btn btn-ghost btn-sm directory-search-clear"
+            aria-label="Clear district search"
+            style="display:none;"
+          >
+            {{ icon('x', 14) }}
+          </button>
+        </div>
+        <span id="district-count-badge" class="badge badge-accent">0 districts</span>
+      </div>
+
+      <div id="district-grid" class="district-grid" role="listbox" aria-label="Districts"></div>
+      <div id="district-empty" class="district-empty" style="display:none;">No districts found matching your search.</div>
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" class="btn btn-ghost btn-sm" id="district-clear-btn">Clear Selection</button>
+      <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
+        <button type="button" class="btn btn-secondary btn-sm" id="district-cancel-btn" data-modal-close>Cancel</button>
+        <button type="button" class="btn btn-primary btn-sm" id="district-apply-btn">Apply</button>
       </div>
     </div>
   </div>

@@ -10,6 +10,13 @@ def test_scholarship_matching_explains_matches_and_missing_info(app, client):
         create_user()
     csrf = login_user_client(client)
 
+    page = client.get("/scholarships")
+    assert page.status_code == 200
+    assert b'id="scholarship-search-input"' in page.data
+    assert b'id="scholarship-search-clear"' in page.data
+    assert b'id="scholarships-empty"' in page.data
+    assert b'data-scholarship-search="' in page.data
+
     # Female Diploma CSE student with 82% and 250,000 income
     resp = client.post(
         "/api/scholarships/match",

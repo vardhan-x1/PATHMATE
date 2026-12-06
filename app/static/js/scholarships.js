@@ -4,9 +4,72 @@ document.addEventListener("DOMContentLoaded", function () {
   var form = document.getElementById("scholarship-form");
   var grid = document.getElementById("scholarships-grid");
   var countEl = document.getElementById("scholarship-count");
+  var emptyEl = document.getElementById("scholarships-empty");
+  var emptyTitleEl = document.getElementById("scholarships-empty-title");
+  var emptyTextEl = document.getElementById("scholarships-empty-text");
+  var searchInput = document.getElementById("scholarship-search-input");
+  var searchClearBtn = document.getElementById("scholarship-search-clear");
   var showAllBtn = document.getElementById("sf-show-all-btn");
   var modalSaveBtn = document.getElementById("scholarship-modal-save-btn");
   var activeScholarship = null;
+  var isMatchedMode = false;
+
+  var directorySearch = window.PATHMATE.bindDirectorySearch({
+    input: searchInput,
+    clearBtn: searchClearBtn,
+    grid: grid,
+    countEl: countEl,
+    searchAttr: "data-scholarship-search",
+    onUpdate: function (state) {
+      if (!emptyEl) return;
+      if (state.visibleCount > 0) {
+        emptyEl.style.display = "none";
+        return;
+      }
+      if (state.totalCards === 0 && isMatchedMode) {
+        if (emptyTitleEl) emptyTitleEl.textContent = "No Potential Matches Found";
+        if (emptyTextEl) {
+          emptyTextEl.textContent =
+            "No schemes matched your exact combination of criteria. Click Show All Schemes to browse every listed portal reference.";
+        }
+      } else {
+        if (emptyTitleEl) emptyTitleEl.textContent = "No scholarships found";
+        if (emptyTextEl) {
+          emptyTextEl.textContent = state.rawQuery
+            ? 'No scholarships matched "' + state.rawQuery + '". Try another scholarship name, provider, category, or eligibility keyword.'
+            : "No scholarships available.";
+        }
+      }
+      emptyEl.style.display = "block";
+    },
+  });
+
+  function buildScholarshipSearchText(s) {
+    var elig = s.eligibility || {};
+    var parts = [
+      s.name || "",
+      s.provider || "",
+      s.description || "",
+      s.award_summary || "",
+      s.deadline || "",
+      (s.education_levels || []).join(" "),
+      (s.courses || []).join(" "),
+      (elig.categories || []).join(" "),
+      (elig.states || []).join(" "),
+      (elig.college_types || []).join(" "),
+      (elig.assistance_types || []).join(" "),
+      elig.gender || "",
+      s.application_frequency || elig.application_frequency || "",
+      elig.disability_required ? "pwd disability differently abled" : "",
+      elig.min_percentage !== null && elig.min_percentage !== undefined
+        ? "min " + elig.min_percentage + "% percentage merit"
+        : "",
+      s.family_income_limit ? "income limit " + s.family_income_limit : "",
+      (s.matched_reasons || []).join(" "),
+      (s.missing_info || []).join(" "),
+    ];
+    return parts.join(" ").toLowerCase();
+  }
 
   function statusBadge(status) {
     var svg = window.PATHMATE.svgIcon;
@@ -19,14 +82,11 @@ document.addEventListener("DOMContentLoaded", function () {
   function renderScholarships(items, matchedMode) {
     var esc = window.PATHMATE.escapeHtml;
     var svg = window.PATHMATE.svgIcon;
-    if (countEl) countEl.textContent = String(items.length);
+    isMatchedMode = Boolean(matchedMode);
 
     if (!items.length) {
-      grid.innerHTML =
-        '<div class="empty-state" style="grid-column:1 / -1;">' +
-        "<h3>No Potential Matches Found</h3>" +
-        "<p>No schemes matched your exact combination of criteria. Click Show All Schemes to browse every listed portal reference.</p>" +
-        "</div>";
+      grid.innerHTML = "";
+      directorySearch.filter();
       return;
     }
 
@@ -52,12 +112,13 @@ document.addEventListener("DOMContentLoaded", function () {
             "</div>";
         }
 
+        var searchBlob = esc(buildScholarshipSearchText(s));
         return (
-          '<article class="glass-panel glass-panel-interactive card">' +
+          '<article class="glass-panel glass-panel-interactive card" data-scholarship-search="' + searchBlob + '">' +
           '<div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">' +
           statusBadge(s.verification_status) +
-          '<button type="button" class="btn btn-ghost btn-sm js-save-scholarship" data-scholarship-id="' + s.id + '" data-save-url="/api/scholarships/' + s.id + '/save" aria-pressed="' + (s.is_saved ? "true" : "false") + '">' +
-          svg(s.is_saved ? "bookmark-check" : "bookmark", 16) +
+          '<button type="button" class="btn btn-ghost btn-sm btn-save js-save-scholarship" data-scholarship-id="' + s.id + '" data-save-url="/api/scholarships/' + s.id + '/save" aria-pressed="' + (s.is_saved ? "true" : "false") + '" aria-label="' + (s.is_saved ? "Remove scholarship from saved items" : "Save scholarship") + '">' +
+          svg(s.is_saved ? "bookmark-filled" : "bookmark", 16) +
           "<span>" + (s.is_saved ? "Saved" : "Save") + "</span></button>" +
           "</div>" +
           '<h3 class="card-title">' + esc(s.name) + "</h3>" +
@@ -77,22 +138,16 @@ document.addEventListener("DOMContentLoaded", function () {
         );
       })
       .join("");
+    directorySearch.filter();
   }
 
-  async function toggleScholarshipSave(id, url) {
-    try {
-      var res = await window.PATHMATE.apiFetch(url, { method: "POST" });
-      document.querySelectorAll('.js-save-scholarship[data-scholarship-id="' + id + '"]').forEach(function (btn) {
-        btn.setAttribute("aria-pressed", res.saved ? "true" : "false");
-        btn.innerHTML = window.PATHMATE.svgIcon(res.saved ? "bookmark-check" : "bookmark", 16) +
-          "<span>" + (res.saved ? "Saved" : "Save") + "</span>";
-      });
-      window.PATHMATE.showToast(res.message || "Updated saved scholarships.", "success");
-      return Boolean(res.saved);
-    } catch (err) {
-      window.PATHMATE.showToast(err.message || "Could not update bookmark.", "error");
-      return null;
-    }
+  function toggleScholarshipSave(id, url) {
+    return window.PATHMATE.toggleBookmark({
+      url: url,
+      buttonSelector: '.js-save-scholarship[data-scholarship-id="' + id + '"]',
+      itemLabel: "scholarship",
+      savedMessage: "Scholarship saved successfully",
+    });
   }
 
   async function openScholarshipModal(detailUrl) {
@@ -106,7 +161,7 @@ document.addEventListener("DOMContentLoaded", function () {
       document.getElementById("scholarship-modal-title").textContent = s.name;
       document.getElementById("scholarship-modal-source").textContent = "Source: " + s.source + " · Verified: " + s.last_verified_at;
       document.getElementById("scholarship-modal-portal").href = s.official_application_url;
-      if (modalSaveBtn) modalSaveBtn.textContent = s.is_saved ? "Saved to Profile" : "Save Scholarship";
+      window.PATHMATE.syncModalSaveButton(modalSaveBtn, Boolean(s.is_saved), "Scholarship");
 
       var docsHtml = (s.required_documents || [])
         .map(function (doc) { return "<li>" + esc(doc) + "</li>"; })
@@ -145,7 +200,9 @@ document.addEventListener("DOMContentLoaded", function () {
     modalSaveBtn.addEventListener("click", async function () {
       if (!activeScholarship) return;
       var saved = await toggleScholarshipSave(activeScholarship.id, "/api/scholarships/" + activeScholarship.id + "/save");
-      if (saved !== null) modalSaveBtn.textContent = saved ? "Saved to Profile" : "Save Scholarship";
+      if (saved !== null) {
+        window.PATHMATE.syncModalSaveButton(modalSaveBtn, saved, "Scholarship");
+      }
     });
   }
 
@@ -186,6 +243,7 @@ document.addEventListener("DOMContentLoaded", function () {
     showAllBtn.addEventListener("click", async function () {
       try {
         var res = await window.PATHMATE.apiFetch("/api/scholarships/all");
+        directorySearch.reset(false);
         renderScholarships(res.scholarships || [], false);
       } catch (err) {
         window.PATHMATE.showToast(err.message || "Could not fetch scholarships.", "error");

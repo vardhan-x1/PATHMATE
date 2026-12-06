@@ -50,24 +50,13 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  function syncCardBookmarkButton(careerId, saved) {
-    document.querySelectorAll('.js-save-career[data-career-id="' + careerId + '"]').forEach(function (btn) {
-      btn.setAttribute("aria-pressed", saved ? "true" : "false");
-      btn.innerHTML = window.PATHMATE.svgIcon(saved ? "bookmark-check" : "bookmark", 16) +
-        "<span>" + (saved ? "Saved" : "Save") + "</span>";
+  function toggleCareerSave(careerId, url) {
+    return window.PATHMATE.toggleBookmark({
+      url: url,
+      buttonSelector: '.js-save-career[data-career-id="' + careerId + '"]',
+      itemLabel: "career",
+      savedMessage: "Career saved successfully",
     });
-  }
-
-  async function toggleCareerSave(careerId, url) {
-    try {
-      var res = await window.PATHMATE.apiFetch(url, { method: "POST" });
-      syncCardBookmarkButton(careerId, Boolean(res.saved));
-      window.PATHMATE.showToast(res.message || "Updated saved careers.", "success");
-      return Boolean(res.saved);
-    } catch (err) {
-      window.PATHMATE.showToast(err.message || "Could not update bookmark.", "error");
-      return null;
-    }
   }
 
   document.querySelectorAll(".js-save-career").forEach(function (btn) {
@@ -90,7 +79,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "/api/careers/" + activeCareerForModal.id + "/save"
       );
       if (saved !== null) {
-        modalSaveBtn.textContent = saved ? "Saved to Profile" : "Save Career";
+        window.PATHMATE.syncModalSaveButton(modalSaveBtn, saved, "Career");
       }
     });
   }
@@ -109,9 +98,7 @@ document.addEventListener("DOMContentLoaded", function () {
         document.getElementById("career-modal-title").textContent = c.title;
         document.getElementById("career-modal-provenance").textContent =
           "Source: " + c.source + " · Updated: " + c.last_verified_at;
-        if (modalSaveBtn) {
-          modalSaveBtn.textContent = c.is_saved ? "Saved to Profile" : "Save Career";
-        }
+        window.PATHMATE.syncModalSaveButton(modalSaveBtn, Boolean(c.is_saved), "Career");
 
         var skillsBadges = (c.skills || [])
           .map(function (s) { return '<span class="badge badge-accent">' + esc(s) + "</span>"; })

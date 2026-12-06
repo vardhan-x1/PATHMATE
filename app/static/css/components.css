@@ -731,3 +731,46 @@ input[type="radio"]:disabled {
     font-size: 0.86rem;
   }
 }
+
+/* Colorized Save / Bookmark State */
+.btn-save {
+  border: 1px solid transparent;
+  transition: color var(--transition-fast), background-color var(--transition-fast),
+    border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.btn-save .icon {
+  color: var(--text-muted);
+  transition: color var(--transition-fast), transform var(--transition-fast);
+}
+
+.btn-save:hover .icon {
+  color: var(--text-primary);
+}
+
+.btn-save[aria-pressed="true"] {
+  color: var(--accent-primary);
+  background: var(--bg-pill);
+  border-color: var(--border-accent);
+  font-weight: 600;
+}
+
+.btn-save[aria-pressed="true"]:hover {
+  background: var(--checkbox-bg-hover);
+  color: var(--accent-primary-hover);
+}
+
+.btn-save[aria-pressed="true"] .icon,
+.btn-save[aria-pressed="true"]:hover .icon {
+  color: var(--accent-primary);
+}
+
+.btn-save.just-saved .icon {
+  animation: bookmarkPop 240ms var(--ease-calm);
+}
+
+@keyframes bookmarkPop {
+  0% { transform: scale(0.85); }
+  60% { transform: scale(1.16); }
+  100% { transform: scale(1); }
+}

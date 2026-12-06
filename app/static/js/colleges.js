@@ -5,9 +5,87 @@ document.addEventListener("DOMContentLoaded", function () {
   var grid = document.getElementById("colleges-grid");
   var countEl = document.getElementById("college-count");
   var emptyEl = document.getElementById("colleges-empty");
+  var emptyTextEl = document.getElementById("colleges-empty-text");
+  var searchInput = document.getElementById("college-search-input");
+  var searchClearBtn = document.getElementById("college-search-clear");
   var resetBtn = document.getElementById("cf-reset-btn");
   var modalSaveBtn = document.getElementById("college-modal-save-btn");
+  var stateSelect = document.getElementById("cf-state");
+  var cityInput = document.getElementById("cf-city");
+  var openDistrictBtn = document.getElementById("cf-open-district-btn");
+  var districtModal = document.getElementById("district-modal");
+  var districtStateNameEl = document.getElementById("district-modal-state-name");
+  var districtSearchInput = document.getElementById("district-search-input");
+  var districtSearchClear = document.getElementById("district-search-clear");
+  var districtCountBadge = document.getElementById("district-count-badge");
+  var districtGrid = document.getElementById("district-grid");
+  var districtEmpty = document.getElementById("district-empty");
+  var districtClearBtn = document.getElementById("district-clear-btn");
+  var districtApplyBtn = document.getElementById("district-apply-btn");
   var activeCollege = null;
+  var districtsDataCache = null;
+  var pendingDistrict = "";
+
+  var directorySearch = window.PATHMATE.bindDirectorySearch({
+    input: searchInput,
+    clearBtn: searchClearBtn,
+    grid: grid,
+    countEl: countEl,
+    searchAttr: "data-college-search",
+    onUpdate: function (state) {
+      if (!emptyEl) return;
+      if (state.visibleCount > 0) {
+        emptyEl.style.display = "none";
+        return;
+      }
+      if (emptyTextEl) {
+        emptyTextEl.textContent =
+          state.rawQuery && state.totalCards > 0
+            ? 'No colleges matched "' + state.rawQuery + '". Try another college name, city, state, or course.'
+            : "No colleges matched your active filters. Try widening your budget or selecting another state.";
+      }
+      emptyEl.style.display = "block";
+    },
+  });
+
+  function deriveAcronym(name) {
+    var stop = { of: 1, and: 1, for: 1, the: 1, in: 1, at: 1, on: 1, to: 1 };
+    var words = String(name || "")
+      .replace(/[(),.&-]/g, " ")
+      .trim()
+      .split(/\s+/);
+    var letters = "";
+    for (var i = 0; i < words.length; i += 1) {
+      var w = words[i].toLowerCase();
+      if (w && !stop[w]) letters += w.charAt(0);
+    }
+    return letters;
+  }
+
+  function buildCollegeSearchText(c) {
+    return [
+      c.name || "",
+      deriveAcronym(c.name),
+      c.city || "",
+      c.state || "",
+      c.location || "",
+      c.college_type || "",
+      (c.courses || []).join(" "),
+    ]
+      .join(" ")
+      .toLowerCase();
+  }
+
+  if (grid) {
+    grid.querySelectorAll("article.card").forEach(function (card) {
+      var titleEl = card.querySelector(".card-title");
+      var existing = card.getAttribute("data-college-search") || "";
+      var acronym = deriveAcronym(titleEl ? titleEl.textContent : "");
+      if (acronym && existing.indexOf(acronym) === -1) {
+        card.setAttribute("data-college-search", existing + " " + acronym);
+      }
+    });
+  }
 
   function badgeHtml(status) {
     var svg = window.PATHMATE.svgIcon;
@@ -22,23 +100,22 @@ document.addEventListener("DOMContentLoaded", function () {
     var inr = window.PATHMATE.formatINR;
     var svg = window.PATHMATE.svgIcon;
 
-    if (countEl) countEl.textContent = String(colleges.length);
     if (!colleges.length) {
       grid.innerHTML = "";
-      emptyEl.style.display = "block";
+      directorySearch.filter();
       return;
     }
-    emptyEl.style.display = "none";
 
     grid.innerHTML = colleges
       .map(function (c) {
         var coursesPreview = (c.courses || []).slice(0, 3).join(", ");
+        var searchBlob = esc(buildCollegeSearchText(c));
         return (
-          '<article class="glass-panel glass-panel-interactive card">' +
+          '<article class="glass-panel glass-panel-interactive card" data-college-search="' + searchBlob + '">' +
           '<div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">' +
           '<span class="rating-pill">' + svg("star", 14) + " " + Number(c.rating).toFixed(1) + "</span>" +
-          '<button type="button" class="btn btn-ghost btn-sm js-save-college" data-college-id="' + c.id + '" data-save-url="/api/colleges/' + c.id + '/save" aria-pressed="' + (c.is_saved ? "true" : "false") + '">' +
-          svg(c.is_saved ? "bookmark-check" : "bookmark", 16) +
+          '<button type="button" class="btn btn-ghost btn-sm btn-save js-save-college" data-college-id="' + c.id + '" data-save-url="/api/colleges/' + c.id + '/save" aria-pressed="' + (c.is_saved ? "true" : "false") + '" aria-label="' + (c.is_saved ? "Remove college from saved items" : "Save college") + '">' +
+          svg(c.is_saved ? "bookmark-filled" : "bookmark", 16) +
           "<span>" + (c.is_saved ? "Saved" : "Save") + "</span></button>" +
           "</div>" +
           '<h3 class="card-title">' + esc(c.name) + "</h3>" +
@@ -56,22 +133,16 @@ document.addEventListener("DOMContentLoaded", function () {
         );
       })
       .join("");
+    directorySearch.filter();
   }
 
-  async function toggleCollegeSave(collegeId, url) {
-    try {
-      var res = await window.PATHMATE.apiFetch(url, { method: "POST" });
-      document.querySelectorAll('.js-save-college[data-college-id="' + collegeId + '"]').forEach(function (btn) {
-        btn.setAttribute("aria-pressed", res.saved ? "true" : "false");
-        btn.innerHTML = window.PATHMATE.svgIcon(res.saved ? "bookmark-check" : "bookmark", 16) +
-          "<span>" + (res.saved ? "Saved" : "Save") + "</span>";
-      });
-      window.PATHMATE.showToast(res.message || "Updated saved colleges.", "success");
-      return Boolean(res.saved);
-    } catch (err) {
-      window.PATHMATE.showToast(err.message || "Could not update saved college.", "error");
-      return null;
-    }
+  function toggleCollegeSave(collegeId, url) {
+    return window.PATHMATE.toggleBookmark({
+      url: url,
+      buttonSelector: '.js-save-college[data-college-id="' + collegeId + '"]',
+      itemLabel: "college",
+      savedMessage: "College saved successfully",
+    });
   }
 
   async function openCollegeDetail(detailUrl) {
@@ -86,7 +157,7 @@ document.addEventListener("DOMContentLoaded", function () {
       document.getElementById("college-modal-title").textContent = c.name;
       document.getElementById("college-modal-source").textContent = "Source: " + c.source + " · Verified: " + c.last_verified_at;
       document.getElementById("college-modal-website").href = c.official_website;
-      if (modalSaveBtn) modalSaveBtn.textContent = c.is_saved ? "Saved to Profile" : "Save College";
+      window.PATHMATE.syncModalSaveButton(modalSaveBtn, Boolean(c.is_saved), "College");
 
       var coursesHtml = (c.courses || [])
         .map(function (course) { return '<span class="badge badge-accent">' + esc(course) + "</span>"; })
@@ -128,7 +199,220 @@ document.addEventListener("DOMContentLoaded", function () {
     modalSaveBtn.addEventListener("click", async function () {
       if (!activeCollege) return;
       var saved = await toggleCollegeSave(activeCollege.id, "/api/colleges/" + activeCollege.id + "/save");
-      if (saved !== null) modalSaveBtn.textContent = saved ? "Saved to Profile" : "Save College";
+      if (saved !== null) {
+        window.PATHMATE.syncModalSaveButton(modalSaveBtn, saved, "College");
+      }
+    });
+  }
+
+  async function loadDistrictsData() {
+    if (districtsDataCache) return districtsDataCache;
+    if (!districtModal) return {};
+    var url = districtModal.getAttribute("data-districts-url");
+    if (!url) return {};
+    districtsDataCache = await window.PATHMATE.apiFetch(url);
+    return districtsDataCache;
+  }
+
+  function getDistrictsForState(data, stateName) {
+    if (!data || !stateName) return [];
+    if (Array.isArray(data[stateName])) return data[stateName];
+    var lower = stateName.toLowerCase();
+    var keys = Object.keys(data);
+    for (var i = 0; i < keys.length; i += 1) {
+      if (keys[i].toLowerCase() === lower) return data[keys[i]];
+    }
+    return [];
+  }
+
+  function findCompatibleDistrict(value, districts) {
+    var trimmed = (value || "").trim().toLowerCase();
+    if (!trimmed) return "";
+    for (var i = 0; i < districts.length; i += 1) {
+      if (districts[i].toLowerCase() === trimmed) return districts[i];
+    }
+    return "";
+  }
+
+  function syncDistrictTriggerVisibility() {
+    if (!openDistrictBtn || !stateSelect) return;
+    openDistrictBtn.style.display = stateSelect.value ? "inline-flex" : "none";
+  }
+
+  function updateDistrictSelectionUI() {
+    if (!districtGrid) return;
+    districtGrid.querySelectorAll(".district-option").forEach(function (opt) {
+      var isSelected = opt.getAttribute("data-district") === pendingDistrict;
+      opt.classList.toggle("is-selected", isSelected);
+      opt.setAttribute("aria-selected", isSelected ? "true" : "false");
+    });
+  }
+
+  function filterDistrictOptions() {
+    if (!districtGrid || !districtSearchInput) return;
+    var raw = districtSearchInput.value.trim();
+    var q = raw.toLowerCase().replace(/\s+/g, " ");
+    if (districtSearchClear) {
+      districtSearchClear.style.display = raw.length ? "grid" : "none";
+    }
+    var visible = 0;
+    districtGrid.querySelectorAll(".district-option").forEach(function (opt) {
+      var name = (opt.getAttribute("data-district") || "").toLowerCase();
+      var match = window.PATHMATE.matchesSearchQuery(name, q);
+      opt.style.display = match ? "" : "none";
+      if (match) visible += 1;
+    });
+    if (districtCountBadge) {
+      districtCountBadge.textContent = visible + (visible === 1 ? " district" : " districts");
+    }
+    if (districtEmpty) {
+      districtEmpty.style.display = visible === 0 ? "block" : "none";
+    }
+  }
+
+  async function openDistrictModal(stateName) {
+    if (!districtModal || !stateName) return;
+    try {
+      var data = await loadDistrictsData();
+      var districts = getDistrictsForState(data, stateName);
+      if (districtStateNameEl) districtStateNameEl.textContent = stateName;
+      pendingDistrict = cityInput ? findCompatibleDistrict(cityInput.value, districts) : "";
+
+      if (districtSearchInput) districtSearchInput.value = "";
+      var esc = window.PATHMATE.escapeHtml;
+      districtGrid.innerHTML = districts
+        .map(function (d) {
+          var selected = d === pendingDistrict;
+          return (
+            '<button type="button" role="option" class="district-option' +
+            (selected ? " is-selected" : "") +
+            '" data-district="' + esc(d) + '" aria-selected="' + (selected ? "true" : "false") + '">' +
+            '<span class="district-option-name">' + esc(d) + "</span>" +
+            '<span class="district-option-dot" aria-hidden="true"></span>' +
+            "</button>"
+          );
+        })
+        .join("");
+
+      filterDistrictOptions();
+      window.PATHMATE.openModal("district-modal");
+      if (districtSearchInput) {
+        setTimeout(function () {
+          districtSearchInput.focus();
+        }, 60);
+      }
+    } catch (err) {
+      window.PATHMATE.showToast("Could not load district list for " + stateName + ".", "error");
+    }
+  }
+
+  if (districtGrid) {
+    districtGrid.addEventListener("click", function (e) {
+      var opt = e.target.closest(".district-option");
+      if (!opt) return;
+      pendingDistrict = opt.getAttribute("data-district") || "";
+      updateDistrictSelectionUI();
+    });
+
+    districtGrid.addEventListener("dblclick", function (e) {
+      var opt = e.target.closest(".district-option");
+      if (!opt) return;
+      pendingDistrict = opt.getAttribute("data-district") || "";
+      updateDistrictSelectionUI();
+      if (cityInput) cityInput.value = pendingDistrict;
+      window.PATHMATE.closeModal("district-modal");
+      runSearch();
+    });
+
+    districtGrid.addEventListener("keydown", function (e) {
+      var visible = Array.from(districtGrid.querySelectorAll(".district-option")).filter(function (el) {
+        return el.style.display !== "none";
+      });
+      if (!visible.length) return;
+      var idx = visible.indexOf(document.activeElement);
+      if (idx === -1) return;
+      var nextIdx = -1;
+      if (e.key === "ArrowDown" || e.key === "ArrowRight") nextIdx = Math.min(visible.length - 1, idx + 1);
+      else if (e.key === "ArrowUp" || e.key === "ArrowLeft") nextIdx = Math.max(0, idx - 1);
+      else if (e.key === "Home") nextIdx = 0;
+      else if (e.key === "End") nextIdx = visible.length - 1;
+      if (nextIdx !== -1) {
+        e.preventDefault();
+        visible[nextIdx].focus();
+      }
+    });
+  }
+
+  if (districtSearchInput) {
+    districtSearchInput.addEventListener("input", filterDistrictOptions);
+    districtSearchInput.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && districtSearchInput.value.trim()) {
+        e.stopPropagation();
+        districtSearchInput.value = "";
+        filterDistrictOptions();
+      }
+    });
+  }
+
+  if (districtSearchClear && districtSearchInput) {
+    districtSearchClear.addEventListener("click", function () {
+      districtSearchInput.value = "";
+      filterDistrictOptions();
+      districtSearchInput.focus();
+    });
+  }
+
+  if (districtClearBtn) {
+    districtClearBtn.addEventListener("click", function () {
+      pendingDistrict = "";
+      updateDistrictSelectionUI();
+    });
+  }
+
+  if (districtApplyBtn) {
+    districtApplyBtn.addEventListener("click", function () {
+      if (cityInput) {
+        cityInput.value = pendingDistrict;
+      }
+      window.PATHMATE.closeModal("district-modal");
+      runSearch();
+    });
+  }
+
+  if (openDistrictBtn && stateSelect) {
+    openDistrictBtn.addEventListener("click", function () {
+      if (stateSelect.value) {
+        openDistrictModal(stateSelect.value);
+      }
+    });
+  }
+
+  if (stateSelect) {
+    syncDistrictTriggerVisibility();
+    stateSelect.addEventListener("change", async function () {
+      var nextState = stateSelect.value;
+      syncDistrictTriggerVisibility();
+
+      if (!nextState) {
+        if (cityInput) cityInput.value = "";
+        runSearch();
+        return;
+      }
+
+      try {
+        var data = await loadDistrictsData();
+        var nextDistricts = getDistrictsForState(data, nextState);
+        if (cityInput && cityInput.value.trim()) {
+          if (!findCompatibleDistrict(cityInput.value, nextDistricts)) {
+            cityInput.value = "";
+          }
+        }
+      } catch (err) {
+        if (cityInput) cityInput.value = "";
+      }
+
+      await runSearch();
+      openDistrictModal(nextState);
     });
   }
 
@@ -158,6 +442,8 @@ document.addEventListener("DOMContentLoaded", function () {
   if (resetBtn) {
     resetBtn.addEventListener("click", function () {
       form.reset();
+      syncDistrictTriggerVisibility();
+      directorySearch.reset(false);
       runSearch();
     });
   }

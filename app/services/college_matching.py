@@ -34,6 +34,54 @@ def get_college_filter_options() -> dict:
     }
 
 
+DISTRICT_CITY_ALIASES: dict[str, tuple[str, ...]] = {
+    "bengaluru urban": ("bengaluru", "bangalore"),
+    "dakshina kannada": ("mangaluru", "mangalore"),
+    "udupi": ("manipal", "udupi"),
+    "ntr": ("vijayawada",),
+    "visakhapatnam": ("visakhapatnam", "vizag"),
+    "mumbai city": ("mumbai",),
+    "mumbai suburban": ("mumbai",),
+    "new delhi": ("new delhi", "delhi"),
+    "central delhi": ("new delhi", "delhi"),
+    "south delhi": ("new delhi", "delhi"),
+    "south west delhi": ("new delhi", "dwarka"),
+    "east delhi": ("new delhi", "delhi"),
+    "north delhi": ("new delhi", "delhi"),
+    "west delhi": ("new delhi", "delhi"),
+    "rangareddy": ("ranga reddy", "ibrahimpatnam", "shamshabad"),
+    "medchal-malkajgiri": ("ghatkesar", "medchal", "malkajgiri"),
+    "yadadri bhuvanagiri": ("bibinagar", "bhuvanagiri"),
+    "hanumakonda": ("warangal", "hanumakonda", "kazipet"),
+    "kanpur nagar": ("kanpur",),
+    "paschim medinipur": ("kharagpur", "medinipur"),
+    "nadia": ("mohanpur", "kalyani", "nadia"),
+    "haridwar": ("roorkee", "haridwar"),
+    "udham singh nagar": ("pantnagar", "rudrapur"),
+    "jhunjhunu": ("pilani", "jhunjhunu"),
+    "gautam buddh nagar": ("noida", "greater noida"),
+    "khordha": ("bhubaneswar",),
+    "kamrup metropolitan": ("guwahati",),
+    "thiruvallur": ("chennai", "avadi", "tiruvallur"),
+    "chengalpattu": ("chennai", "chengalpattu", "kattankulathur"),
+    "imphal east": ("imphal",),
+    "imphal west": ("imphal",),
+    "ahilyanagar (ahmednagar)": ("ahmednagar", "ahilyanagar"),
+    "chhatrapati sambhajinagar": ("aurangabad", "chhatrapati sambhajinagar"),
+}
+
+
+def _city_matches_college(city_q: str, college: College) -> bool:
+    city_text = college.city.lower()
+    loc_text = college.location.lower()
+    if city_q in city_text or city_q in loc_text:
+        return True
+    for term in DISTRICT_CITY_ALIASES.get(city_q, ()):
+        if term in city_text or term in loc_text:
+            return True
+    return False
+
+
 def _parse_budget(budget_str: str) -> tuple[int | None, int | None]:
     raw = (budget_str or "").strip()
     if not raw:
@@ -80,7 +128,7 @@ def search_colleges(filters: dict) -> list[dict]:
     for college in colleges:
         if state_q and college.state.lower() != state_q:
             continue
-        if city_q and city_q not in college.city.lower() and city_q not in college.location.lower():
+        if city_q and not _city_matches_college(city_q, college):
             continue
         if type_q and college.college_type.lower() != type_q:
             continue

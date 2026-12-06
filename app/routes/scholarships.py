@@ -86,8 +86,8 @@ def toggle_save_scholarship(scholarship_id: int):
     if existing:
         db.session.delete(existing)
         db.session.commit()
-        return jsonify({"ok": True, "saved": False, "message": "Removed from saved scholarships."})
+        return jsonify({"ok": True, "saved": False, "message": "Removed from saved items"})
 
     db.session.add(SavedScholarship(user_id=current_user.id, scholarship_id=sch.id))
     db.session.commit()
-    return jsonify({"ok": True, "saved": True, "message": "Scholarship saved to your profile."})
+    return jsonify({"ok": True, "saved": True, "message": "Scholarship saved successfully"})

@@ -73,8 +73,8 @@ def toggle_save_college(college_id: int):
     if existing:
         db.session.delete(existing)
         db.session.commit()
-        return jsonify({"ok": True, "saved": False, "message": "Removed from saved colleges."})
+        return jsonify({"ok": True, "saved": False, "message": "Removed from saved items"})
 
     db.session.add(SavedCollege(user_id=current_user.id, college_id=college.id))
     db.session.commit()
-    return jsonify({"ok": True, "saved": True, "message": "College saved to your profile."})
+    return jsonify({"ok": True, "saved": True, "message": "College saved successfully"})

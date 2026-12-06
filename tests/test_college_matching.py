@@ -12,6 +12,29 @@ def test_college_page_and_deterministic_filters(app, client):
 
     page = client.get("/colleges")
     assert page.status_code == 200
+    assert b'id="college-search-input"' in page.data
+    assert b'id="college-search-clear"' in page.data
+    assert b'id="colleges-empty"' in page.data
+    assert b'data-college-search="' in page.data
+    assert b'id="district-modal"' in page.data
+    assert b'Select District' in page.data
+
+    # Single authoritative India districts JSON covers every college state cleanly
+    dist_resp = client.get("/static/data/india_districts.json")
+    assert dist_resp.status_code == 200
+    dist_data = dist_resp.get_json()
+    assert len(dist_data["Telangana"]) == 33
+    assert "Hyderabad" in dist_data["Telangana"] and "Warangal" in dist_data["Telangana"]
+    assert len(dist_data["Karnataka"]) == 31
+    assert "Bengaluru Urban" in dist_data["Karnataka"]
+
+    # District alias matching works when applying official district names
+    blr_res = client.get("/api/colleges/search?state=Karnataka&city=Bengaluru%20Urban")
+    assert blr_res.status_code == 200
+    assert len(blr_res.get_json()["colleges"]) >= 1
+    war_res = client.get("/api/colleges/search?state=Telangana&city=Warangal")
+    assert war_res.status_code == 200
+    assert len(war_res.get_json()["colleges"]) >= 1
 
     # Filter by state & government type
     res = client.get("/api/colleges/search?state=Telangana&college_type=Government")

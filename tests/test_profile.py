@@ -109,15 +109,24 @@ def test_save_and_remove_bookmarks(app, client):
 
     csrf = login_user_client(client)
 
-    assert client.post(f"/api/careers/{career_id}/save", headers={"X-CSRFToken": csrf}).get_json()["saved"] is True
-    assert client.post(f"/api/colleges/{college_id}/save", headers={"X-CSRFToken": csrf}).get_json()["saved"] is True
-    assert client.post(f"/api/scholarships/{scholarship_id}/save", headers={"X-CSRFToken": csrf}).get_json()["saved"] is True
+    career_save = client.post(f"/api/careers/{career_id}/save", headers={"X-CSRFToken": csrf}).get_json()
+    college_save = client.post(f"/api/colleges/{college_id}/save", headers={"X-CSRFToken": csrf}).get_json()
+    sch_save = client.post(f"/api/scholarships/{scholarship_id}/save", headers={"X-CSRFToken": csrf}).get_json()
+    assert career_save["saved"] is True and career_save["message"] == "Career saved successfully"
+    assert college_save["saved"] is True and college_save["message"] == "College saved successfully"
+    assert sch_save["saved"] is True and sch_save["message"] == "Scholarship saved successfully"
 
     prof = client.get("/profile")
     assert prof.status_code == 200
     assert b"Saved Careers (1)" in prof.data
     assert b"Saved Colleges (1)" in prof.data
     assert b"Saved Scholarships (1)" in prof.data
+
+    # Toggle unsave via bookmark endpoints returns unified message
+    col_unsave = client.post(f"/api/colleges/{college_id}/save", headers={"X-CSRFToken": csrf}).get_json()
+    assert col_unsave["saved"] is False and col_unsave["message"] == "Removed from saved items"
+    # Re-save for profile delete check
+    assert client.post(f"/api/colleges/{college_id}/save", headers={"X-CSRFToken": csrf}).get_json()["saved"] is True
 
     assert client.delete(f"/api/profile/saved/career/{career_id}", headers={"X-CSRFToken": csrf}).status_code == 200
     assert client.delete(f"/api/profile/saved/college/{college_id}", headers={"X-CSRFToken": csrf}).status_code == 200

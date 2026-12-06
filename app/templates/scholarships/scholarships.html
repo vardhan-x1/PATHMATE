@@ -145,24 +145,64 @@
       </div>
     </form>
 
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.1rem;">
-      <h2 style="font-size:1.25rem;margin:0;">Scholarships (<span id="scholarship-count">{{ scholarships|length }}</span>)</h2>
+    <div class="directory-toolbar">
+      <h2 class="directory-title">Scholarships (<span id="scholarship-count">{{ scholarships|length }}</span>)</h2>
+      <div class="directory-search-wrap">
+        <label for="scholarship-search-input" class="sr-only">Search scholarships</label>
+        {{ icon('search', 17) }}
+        <input
+          type="search"
+          id="scholarship-search-input"
+          class="form-control directory-search-input"
+          placeholder="Search scholarships, providers, eligibility..."
+          autocomplete="off"
+        >
+        <button
+          type="button"
+          id="scholarship-search-clear"
+          class="btn btn-ghost btn-sm directory-search-clear"
+          aria-label="Clear search"
+          style="display:none;"
+        >
+          {{ icon('x', 15) }}
+        </button>
+      </div>
     </div>
 
     <div id="scholarships-grid" class="grid grid-2">
       {% for item in scholarships %}
         {% set is_saved = item.id in saved_scholarship_ids %}
-        <article class="glass-panel glass-panel-interactive card">
+        {% set elig = item.eligibility_json or {} %}
+        {% set sch_search_blob = [
+          item.name,
+          item.provider,
+          item.description,
+          item.award_summary,
+          item.deadline,
+          (item.education_levels_json or [])|join(' '),
+          (item.courses_json or [])|join(' '),
+          (elig.get('categories') or [])|join(' '),
+          (elig.get('states') or [])|join(' '),
+          (elig.get('college_types') or [])|join(' '),
+          (elig.get('assistance_types') or [])|join(' '),
+          elig.get('gender') or '',
+          elig.get('application_frequency') or '',
+          'pwd disability differently abled' if elig.get('disability_required') else '',
+          ('min ' ~ elig.get('min_percentage') ~ '% percentage merit') if elig.get('min_percentage') is not none else '',
+          ('income limit ' ~ item.family_income_limit) if item.family_income_limit is not none else ''
+        ]|join(' ')|lower %}
+        <article class="glass-panel glass-panel-interactive card" data-scholarship-search="{{ sch_search_blob }}">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
             {{ verification_badge(item.verification_status) }}
             <button
               type="button"
-              class="btn btn-ghost btn-sm js-save-scholarship"
+              class="btn btn-ghost btn-sm btn-save js-save-scholarship"
               data-scholarship-id="{{ item.id }}"
               data-save-url="{{ url_for('scholarships.toggle_save_scholarship', scholarship_id=item.id) }}"
               aria-pressed="{{ 'true' if is_saved else 'false' }}"
+              aria-label="{{ 'Remove scholarship from saved items' if is_saved else 'Save scholarship' }}"
             >
-              {{ icon('bookmark-check' if is_saved else 'bookmark', 16) }}
+              {{ icon('bookmark-filled' if is_saved else 'bookmark', 16) }}
               <span>{{ 'Saved' if is_saved else 'Save' }}</span>
             </button>
           </div>
@@ -191,6 +231,12 @@
           </div>
         </article>
       {% endfor %}
+    </div>
+
+    <div id="scholarships-empty" class="empty-state" style="display:none;margin-top:1.5rem;">
+      <div class="empty-state-icon">{{ icon('award', 24) }}</div>
+      <h3 id="scholarships-empty-title">No scholarships found</h3>
+      <p id="scholarships-empty-text">No scholarships matched your search. Try another scholarship name, provider, category, or eligibility keyword.</p>
     </div>
 
     <div style="margin-top:2.25rem;">

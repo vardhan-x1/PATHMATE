@@ -110,13 +110,13 @@
             <span class="rating-pill">{{ icon('star', 14) }} {{ "%.1f"|format(career.overall_rating) }} / 5</span>
             <button
               type="button"
-              class="btn btn-ghost btn-sm js-save-career"
+              class="btn btn-ghost btn-sm btn-save js-save-career"
               data-career-id="{{ career.id }}"
               data-save-url="{{ url_for('explore.toggle_save_career', career_id=career.id) }}"
               aria-pressed="{{ 'true' if is_saved else 'false' }}"
-              title="{{ 'Remove from saved careers' if is_saved else 'Save career' }}"
+              aria-label="{{ 'Remove career from saved items' if is_saved else 'Save career' }}"
             >
-              {{ icon('bookmark-check' if is_saved else 'bookmark', 16) }}
+              {{ icon('bookmark-filled' if is_saved else 'bookmark', 16) }}
               <span>{{ 'Saved' if is_saved else 'Save' }}</span>
             </button>
           </div>

@@ -77,8 +77,8 @@ def toggle_save_career(career_id: int):
     if existing:
         db.session.delete(existing)
         db.session.commit()
-        return jsonify({"ok": True, "saved": False, "message": "Removed from saved careers."})
+        return jsonify({"ok": True, "saved": False, "message": "Removed from saved items"})
 
     db.session.add(SavedCareer(user_id=current_user.id, career_id=career.id))
     db.session.commit()
-    return jsonify({"ok": True, "saved": True, "message": "Career saved to your profile."})
+    return jsonify({"ok": True, "saved": True, "message": "Career saved successfully"})

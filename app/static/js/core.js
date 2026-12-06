@@ -35,7 +35,9 @@ window.PATHMATE = (function () {
     x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
     star: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
     bookmark: '<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>',
+    "bookmark-filled": '<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" fill="currentColor"/>',
     "bookmark-check": '<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z"/><path d="m9 10 2 2 4-4"/>',
+    "alert-circle": '<circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/>',
     "arrow-right": '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
     "external-link": '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
     "map-pin": '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
@@ -54,28 +56,107 @@ window.PATHMATE = (function () {
     );
   }
 
-  function showToast(message, type) {
+  function dismissToast(toast) {
+    if (!toast || toast.dataset.dismissing) return;
+    toast.dataset.dismissing = "1";
+    if (toast._timer) clearTimeout(toast._timer);
+    toast.classList.add("is-leaving");
+    setTimeout(function () {
+      if (toast.parentNode) toast.remove();
+    }, 180);
+  }
+
+  function showToast(message, type, opts) {
     var container = document.getElementById("toast-container");
     if (!container) return;
+    var options = opts || {};
     var variant = type || "info";
+    var dedupeKey = options.dedupeKey || (variant + ":" + message);
+
+    // Prevent duplicate stacked popups
+    container.querySelectorAll(".toast").forEach(function (existing) {
+      if (existing.getAttribute("data-toast-key") === dedupeKey) {
+        if (existing._timer) clearTimeout(existing._timer);
+        existing.remove();
+      }
+    });
+    while (container.children.length >= 3) {
+      var oldest = container.firstElementChild;
+      if (oldest._timer) clearTimeout(oldest._timer);
+      oldest.remove();
+    }
+
+    var iconName = options.icon || (variant === "error" ? "alert-circle" : variant === "success" ? "badge-check" : "info");
     var toast = document.createElement("div");
     toast.className = "toast toast-" + variant;
     toast.setAttribute("role", "status");
+    toast.setAttribute("data-toast-key", dedupeKey);
     toast.innerHTML =
-      '<div style="flex:1">' +
-      escapeHtml(message) +
-      "</div>" +
+      '<span class="toast-icon" aria-hidden="true">' + svgIcon(iconName, 17) + "</span>" +
+      '<div style="flex:1">' + escapeHtml(message) + "</div>" +
       '<button type="button" class="btn-ghost btn-sm" aria-label="Dismiss notification" style="min-height:28px;padding:0.2rem 0.4rem;">' +
       svgIcon("x", 15) +
       "</button>";
+
     var closeBtn = toast.querySelector("button");
     closeBtn.addEventListener("click", function () {
-      toast.remove();
+      dismissToast(toast);
     });
     container.appendChild(toast);
-    setTimeout(function () {
-      if (toast.parentNode) toast.remove();
-    }, 4500);
+    var duration = typeof options.duration === "number" ? options.duration : 3600;
+    toast._timer = setTimeout(function () {
+      dismissToast(toast);
+    }, duration);
+  }
+
+  function syncBookmarkButtons(selector, saved, itemLabel) {
+    document.querySelectorAll(selector).forEach(function (btn) {
+      btn.setAttribute("aria-pressed", saved ? "true" : "false");
+      btn.setAttribute(
+        "aria-label",
+        saved ? "Remove " + itemLabel + " from saved items" : "Save " + itemLabel
+      );
+      btn.removeAttribute("title");
+      btn.innerHTML =
+        svgIcon(saved ? "bookmark-filled" : "bookmark", 16) +
+        "<span>" + (saved ? "Saved" : "Save") + "</span>";
+      if (saved) {
+        btn.classList.remove("just-saved");
+        void btn.offsetWidth;
+        btn.classList.add("just-saved");
+      } else {
+        btn.classList.remove("just-saved");
+      }
+    });
+  }
+
+  function syncModalSaveButton(btn, saved, capitalizedLabel) {
+    if (!btn) return;
+    btn.setAttribute("aria-pressed", saved ? "true" : "false");
+    btn.innerHTML =
+      svgIcon(saved ? "bookmark-filled" : "bookmark", 15) +
+      "<span>" + (saved ? "Saved to Profile" : "Save " + capitalizedLabel) + "</span>";
+  }
+
+  async function toggleBookmark(opts) {
+    try {
+      var res = await apiFetch(opts.url, { method: "POST" });
+      var saved = Boolean(res.saved);
+      syncBookmarkButtons(opts.buttonSelector, saved, opts.itemLabel);
+      var msg = res.message || (saved ? opts.savedMessage : "Removed from saved items");
+      showToast(msg, saved ? "success" : "info", {
+        icon: saved ? "bookmark-filled" : "bookmark",
+        dedupeKey: "save-feedback",
+      });
+      return saved;
+    } catch (err) {
+      showToast(
+        (err && err.message) || ("Could not update saved " + opts.itemLabel + "."),
+        "error",
+        { dedupeKey: "save-feedback-error" }
+      );
+      return null;
+    }
   }
 
   async function apiFetch(url, options) {
@@ -255,6 +336,72 @@ window.PATHMATE = (function () {
     });
   });
 
+  function matchesSearchQuery(haystack, normalizedQuery) {
+    if (!normalizedQuery) return true;
+    var text = String(haystack || "").toLowerCase();
+    if (!text) return false;
+    var tokens = normalizedQuery.split(" ");
+    for (var i = 0; i < tokens.length; i += 1) {
+      if (tokens[i] && text.indexOf(tokens[i]) === -1) return false;
+    }
+    return true;
+  }
+
+  function bindDirectorySearch(opts) {
+    var input = opts.input;
+    var clearBtn = opts.clearBtn;
+    var grid = opts.grid;
+    var countEl = opts.countEl;
+    var attr = opts.searchAttr;
+    var onUpdate = opts.onUpdate;
+
+    function filter() {
+      var raw = input ? input.value.trim() : "";
+      var normalized = raw.toLowerCase().replace(/\s+/g, " ");
+      if (clearBtn) {
+        clearBtn.style.display = raw.length ? "grid" : "none";
+      }
+      var cards = grid ? grid.querySelectorAll("article.card") : [];
+      var visibleCount = 0;
+      for (var i = 0; i < cards.length; i += 1) {
+        var card = cards[i];
+        var haystack = card.getAttribute(attr) || card.textContent || "";
+        var match = matchesSearchQuery(haystack, normalized);
+        card.style.display = match ? "" : "none";
+        if (match) visibleCount += 1;
+      }
+      if (countEl) countEl.textContent = String(visibleCount);
+      if (typeof onUpdate === "function") {
+        onUpdate({ visibleCount: visibleCount, totalCards: cards.length, rawQuery: raw });
+      }
+    }
+
+    function reset(focusInput) {
+      if (input) {
+        input.value = "";
+        if (focusInput) input.focus();
+      }
+      filter();
+    }
+
+    if (input) {
+      input.addEventListener("input", filter);
+      input.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && input.value.trim()) {
+          e.preventDefault();
+          reset(false);
+        }
+      });
+    }
+    if (clearBtn) {
+      clearBtn.addEventListener("click", function () {
+        reset(true);
+      });
+    }
+
+    return { filter: filter, reset: reset };
+  }
+
   return {
     apiFetch: apiFetch,
     showToast: showToast,
@@ -264,5 +411,10 @@ window.PATHMATE = (function () {
     formatINR: formatINR,
     formatLPA: formatLPA,
     svgIcon: svgIcon,
+    syncBookmarkButtons: syncBookmarkButtons,
+    syncModalSaveButton: syncModalSaveButton,
+    toggleBookmark: toggleBookmark,
+    matchesSearchQuery: matchesSearchQuery,
+    bindDirectorySearch: bindDirectorySearch,
   };
 })();

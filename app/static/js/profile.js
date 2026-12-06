@@ -30,7 +30,10 @@ document.addEventListener("DOMContentLoaded", function () {
             tabBtn.innerHTML = tabBtn.innerHTML.replace(/\(\d+\)/, "(" + remaining + ")");
           }
         }
-        window.PATHMATE.showToast("Item removed from saved list.", "info");
+        window.PATHMATE.showToast("Removed from saved items", "info", {
+          icon: "bookmark",
+          dedupeKey: "save-feedback",
+        });
       } catch (err) {
         window.PATHMATE.showToast(err.message || "Could not remove item.", "error");
       }
