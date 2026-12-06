@@ -12,7 +12,8 @@ document.addEventListener("DOMContentLoaded", function () {
   var modalSaveBtn = document.getElementById("college-modal-save-btn");
   var stateSelect = document.getElementById("cf-state");
   var cityInput = document.getElementById("cf-city");
-  var openDistrictBtn = document.getElementById("cf-open-district-btn");
+  var districtTrigger = document.getElementById("cf-city-trigger");
+  var districtTriggerText = document.getElementById("cf-city-trigger-text");
   var districtModal = document.getElementById("district-modal");
   var districtStateNameEl = document.getElementById("district-modal-state-name");
   var districtSearchInput = document.getElementById("district-search-input");
@@ -234,9 +235,44 @@ document.addEventListener("DOMContentLoaded", function () {
     return "";
   }
 
-  function syncDistrictTriggerVisibility() {
-    if (!openDistrictBtn || !stateSelect) return;
-    openDistrictBtn.style.display = stateSelect.value ? "inline-flex" : "none";
+  function syncDistrictTriggerState() {
+    if (!districtTrigger || !stateSelect) return;
+    var hasState = Boolean(stateSelect.value);
+    if (!hasState && cityInput) {
+      cityInput.value = "";
+    }
+    var selectedDistrict = cityInput ? (cityInput.value || "").trim() : "";
+
+    districtTrigger.disabled = !hasState;
+    if (!hasState) {
+      districtTrigger.setAttribute("aria-disabled", "true");
+      if (districtTriggerText) districtTriggerText.textContent = "Select state first";
+      districtTrigger.classList.add("is-placeholder");
+      districtTrigger.classList.remove("has-value");
+      districtTrigger.setAttribute(
+        "aria-label",
+        "District: Select state first. Select a state before choosing a district."
+      );
+      return;
+    }
+
+    districtTrigger.removeAttribute("aria-disabled");
+    if (districtTriggerText) {
+      districtTriggerText.textContent = selectedDistrict || "Select district...";
+    }
+    districtTrigger.classList.toggle("is-placeholder", !selectedDistrict);
+    districtTrigger.classList.toggle("has-value", Boolean(selectedDistrict));
+    districtTrigger.setAttribute(
+      "aria-label",
+      "District: " + (selectedDistrict || "Select district...") + ". Press Enter or click to choose."
+    );
+  }
+
+  function closeDistrictModalUI() {
+    if (districtTrigger) {
+      districtTrigger.setAttribute("aria-expanded", "false");
+    }
+    window.PATHMATE.closeModal("district-modal");
   }
 
   function updateDistrictSelectionUI() {
@@ -271,7 +307,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   async function openDistrictModal(stateName) {
-    if (!districtModal || !stateName) return;
+    if (!districtModal || !stateSelect || !stateSelect.value || !stateName) return;
     try {
       var data = await loadDistrictsData();
       var districts = getDistrictsForState(data, stateName);
@@ -295,6 +331,7 @@ document.addEventListener("DOMContentLoaded", function () {
         .join("");
 
       filterDistrictOptions();
+      if (districtTrigger) districtTrigger.setAttribute("aria-expanded", "true");
       window.PATHMATE.openModal("district-modal");
       if (districtSearchInput) {
         setTimeout(function () {
@@ -320,7 +357,8 @@ document.addEventListener("DOMContentLoaded", function () {
       pendingDistrict = opt.getAttribute("data-district") || "";
       updateDistrictSelectionUI();
       if (cityInput) cityInput.value = pendingDistrict;
-      window.PATHMATE.closeModal("district-modal");
+      syncDistrictTriggerState();
+      closeDistrictModalUI();
       runSearch();
     });
 
@@ -374,41 +412,49 @@ document.addEventListener("DOMContentLoaded", function () {
       if (cityInput) {
         cityInput.value = pendingDistrict;
       }
-      window.PATHMATE.closeModal("district-modal");
+      syncDistrictTriggerState();
+      closeDistrictModalUI();
       runSearch();
     });
   }
 
-  if (openDistrictBtn && stateSelect) {
-    openDistrictBtn.addEventListener("click", function () {
-      if (stateSelect.value) {
+  if (districtModal) {
+    districtModal.addEventListener("click", function (e) {
+      if (e.target === districtModal || e.target.closest("[data-modal-close]")) {
+        if (districtTrigger) districtTrigger.setAttribute("aria-expanded", "false");
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && districtModal.classList.contains("is-open") && districtTrigger) {
+        districtTrigger.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  if (districtTrigger && stateSelect) {
+    districtTrigger.addEventListener("click", function () {
+      if (!stateSelect.value || districtTrigger.disabled) return;
+      openDistrictModal(stateSelect.value);
+    });
+    districtTrigger.addEventListener("keydown", function (e) {
+      if ((e.key === "ArrowDown" || e.key === "ArrowUp") && stateSelect.value && !districtTrigger.disabled) {
+        e.preventDefault();
         openDistrictModal(stateSelect.value);
       }
     });
   }
 
   if (stateSelect) {
-    syncDistrictTriggerVisibility();
+    syncDistrictTriggerState();
     stateSelect.addEventListener("change", async function () {
       var nextState = stateSelect.value;
-      syncDistrictTriggerVisibility();
+      if (cityInput) cityInput.value = "";
+      syncDistrictTriggerState();
 
       if (!nextState) {
-        if (cityInput) cityInput.value = "";
+        closeDistrictModalUI();
         runSearch();
         return;
-      }
-
-      try {
-        var data = await loadDistrictsData();
-        var nextDistricts = getDistrictsForState(data, nextState);
-        if (cityInput && cityInput.value.trim()) {
-          if (!findCompatibleDistrict(cityInput.value, nextDistricts)) {
-            cityInput.value = "";
-          }
-        }
-      } catch (err) {
-        if (cityInput) cityInput.value = "";
       }
 
       await runSearch();
@@ -442,7 +488,8 @@ document.addEventListener("DOMContentLoaded", function () {
   if (resetBtn) {
     resetBtn.addEventListener("click", function () {
       form.reset();
-      syncDistrictTriggerVisibility();
+      if (cityInput) cityInput.value = "";
+      syncDistrictTriggerState();
       directorySearch.reset(false);
       runSearch();
     });

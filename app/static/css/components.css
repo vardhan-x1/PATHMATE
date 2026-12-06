@@ -829,8 +829,16 @@ input[type="radio"]:disabled {
 }
 
 .pm-select-trigger:disabled {
-  opacity: 0.55;
+  opacity: 0.62;
+  background: var(--bg-subtle);
+  border-color: var(--border-subtle);
   cursor: not-allowed;
+}
+
+.pm-select-trigger:disabled .pm-select-trigger-icon,
+.pm-select-trigger:disabled .pm-select-trigger-chevron {
+  color: var(--text-muted);
+  opacity: 0.75;
 }
 
 .pm-select-trigger-icon {

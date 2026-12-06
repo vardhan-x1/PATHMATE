@@ -17,6 +17,9 @@ def test_college_page_and_deterministic_filters(app, client):
     assert b'id="colleges-empty"' in page.data
     assert b'data-college-search="' in page.data
     assert b'id="district-modal"' in page.data
+    assert b'id="cf-city-trigger"' in page.data
+    assert b'Select state first' in page.data
+    assert b'pm-select-trigger-chevron' in page.data
     assert b'Select District' in page.data
 
     # Single authoritative India districts JSON covers every college state cleanly

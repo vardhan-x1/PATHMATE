@@ -11,7 +11,7 @@
       <span class="eyebrow">{{ icon('school', 14) }} Deterministic College Matching</span>
       <h1 class="section-title">Find College</h1>
       <p class="section-subtitle">
-        Filter institutions by career path, preferred course, state, city, college type, annual fee budget, and rating.
+        Filter institutions by career path, preferred course, state, district, college type, annual fee budget, and rating.
       </p>
     </div>
 
@@ -63,13 +63,24 @@
         </div>
 
         <div class="form-group" style="margin-bottom:0;">
-          <div class="cf-city-label-row">
-            <label class="form-label" for="cf-city">{{ icon('building-2', 14) }} City / Location</label>
-            <button type="button" id="cf-open-district-btn" class="cf-district-trigger" style="display:none;">
-              {{ icon('map-pin', 12) }} Select District
+          <label class="form-label" for="cf-city-trigger">{{ icon('building-2', 14) }} District</label>
+          <div class="pm-select-wrap">
+            <input type="hidden" id="cf-city" name="city" value="">
+            <button
+              type="button"
+              id="cf-city-trigger"
+              class="pm-select-trigger is-placeholder"
+              aria-haspopup="dialog"
+              aria-expanded="false"
+              aria-controls="district-modal"
+              aria-label="District: Select state first"
+              disabled
+            >
+              <span class="pm-select-trigger-icon" aria-hidden="true">{{ icon('building-2', 15) }}</span>
+              <span class="pm-select-trigger-text" id="cf-city-trigger-text">Select state first</span>
+              <span class="pm-select-trigger-chevron" aria-hidden="true">{{ icon('chevron-down', 16) }}</span>
             </button>
           </div>
-          <input type="text" id="cf-city" name="city" class="form-control" placeholder="e.g., Bengaluru, Hyderabad, Delhi">
         </div>
 
         <div class="form-group" style="margin-bottom:0;">

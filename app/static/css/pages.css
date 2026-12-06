@@ -808,31 +808,6 @@
 }
 
 /* State -> District Selection Popup */
-.cf-city-label-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-}
-
-.cf-district-trigger {
-  background: transparent;
-  border: none;
-  padding: 0;
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--accent-primary);
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  transition: color var(--transition-fast);
-}
-
-.cf-district-trigger:hover {
-  color: var(--accent-primary-hover);
-  text-decoration: underline;
-}
 
 .select-modal-dialog,
 .district-modal-dialog {
