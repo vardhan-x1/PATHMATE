@@ -3,13 +3,13 @@
 {% block title %}Orbit AI — PATHMATE{% endblock %}
 
 {% block content %}
-<section class="section-compact">
+<section class="section-compact orbit-workspace">
   <div class="container">
     <div class="orbit-topbar">
-      <div>
+      <div class="orbit-topbar-copy">
         <span class="eyebrow">{{ icon('orbit', 14) }} Career &amp; Education Assistant</span>
-        <h1 class="section-title" style="margin-bottom:0.25rem;">Orbit AI</h1>
-        <p class="section-subtitle" style="max-width:62ch;">
+        <h1 class="section-title orbit-page-title">Orbit AI</h1>
+        <p class="section-subtitle orbit-page-subtitle">
           Structured guidance on career roadmaps, educational pathways, colleges, skills, certifications, and scholarships.
         </p>
       </div>
@@ -23,7 +23,7 @@
       <!-- Conversations Sidebar -->
       <aside id="orbit-sidebar" class="glass-panel orbit-sidebar" aria-label="Conversation history">
         <div class="orbit-sidebar-actions">
-          <button type="button" id="orbit-new-btn" class="btn btn-primary btn-sm" style="flex:1;" data-new-url="{{ url_for('orbit_ai.new_conversation') }}">
+          <button type="button" id="orbit-new-btn" class="btn btn-primary btn-sm orbit-new-btn" data-new-url="{{ url_for('orbit_ai.new_conversation') }}">
             {{ icon('plus', 15) }} New Chat
           </button>
           <button
@@ -79,11 +79,11 @@
       <div class="glass-panel orbit-chat-panel">
         <div class="orbit-chat-header">
           <div class="orbit-chat-header-main">
-            <button type="button" id="orbit-sidebar-toggle" class="btn btn-secondary btn-sm orbit-mobile-sessions-btn" aria-expanded="false" aria-controls="orbit-sidebar" style="flex-shrink:0;">
+            <button type="button" id="orbit-sidebar-toggle" class="btn btn-secondary btn-sm orbit-mobile-sessions-btn" aria-expanded="false" aria-controls="orbit-sidebar">
               {{ icon('list-check', 15) }} Sessions
             </button>
-            <span class="card-icon" style="width:36px;height:36px;border-radius:50%;">{{ icon('orbit', 18) }}</span>
-            <div style="min-width:0;flex:1 1 auto;">
+            <span class="card-icon orbit-header-avatar" aria-hidden="true">{{ icon('orbit', 18) }}</span>
+            <div class="orbit-chat-title-wrap">
               <strong id="orbit-active-title" class="orbit-active-title">{{ active_conversation.title if active_conversation else 'New Career Session' }}</strong>
               <div class="orbit-chat-subtitle">Career &amp; Educational Guidance Only</div>
             </div>
@@ -92,8 +92,7 @@
           <button
             type="button"
             id="orbit-clear-btn"
-            class="btn btn-ghost btn-sm"
-            style="flex-shrink:0;"
+            class="btn btn-ghost btn-sm orbit-clear-btn"
             data-clear-url="{{ url_for('orbit_ai.clear_conversation') }}"
             title="Clear messages in current conversation"
           >

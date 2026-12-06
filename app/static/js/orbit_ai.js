@@ -43,7 +43,7 @@ document.addEventListener("DOMContentLoaded", function () {
   function autoResizeInput() {
     if (!input) return;
     input.style.height = "auto";
-    input.style.height = Math.min(input.scrollHeight, 136) + "px";
+    input.style.height = Math.min(input.scrollHeight, 140) + "px";
   }
 
   if (input) {
@@ -339,6 +339,10 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 
+  if (messagesEl.querySelector(".chat-bubble")) {
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+
   function upsertSidebarThread(id, title) {
     if (!threadList || !id) return;
     var emptyLabel = document.getElementById("orbit-no-threads");
@@ -443,6 +447,14 @@ document.addEventListener("DOMContentLoaded", function () {
     sidebarToggle.addEventListener("click", function () {
       var open = sidebar.classList.toggle("is-mobile-open");
       sidebarToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && sidebar.classList.contains("is-mobile-open")) {
+        sidebar.classList.remove("is-mobile-open");
+        sidebarToggle.setAttribute("aria-expanded", "false");
+        sidebarToggle.focus();
+      }
     });
   }
 

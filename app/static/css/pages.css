@@ -709,19 +709,41 @@
 }
 
 /* Orbit AI Workspace */
+.orbit-workspace {
+  padding: 1.15rem 0 1.65rem;
+}
+
 .orbit-topbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 1.15rem;
+  margin-bottom: 0.85rem;
+}
+
+.orbit-topbar-copy {
+  min-width: 0;
+  flex: 1 1 320px;
+}
+
+.orbit-topbar-copy .eyebrow {
+  margin-bottom: 0.45rem;
+}
+
+.orbit-page-title {
+  margin-bottom: 0.15rem;
+}
+
+.orbit-page-subtitle {
+  max-width: 74ch;
+  font-size: 0.94rem;
 }
 
 .orbit-mini-emblem {
   position: relative;
-  width: 50px;
-  height: 50px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   background: var(--bg-elevated);
   border: 1px solid var(--border-accent);
@@ -729,6 +751,7 @@
   display: grid;
   place-items: center;
   flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
 }
 
 .orbit-mini-ring {
@@ -741,14 +764,14 @@
 
 .orbit-layout {
   display: grid;
-  grid-template-columns: 280px minmax(0, 1fr);
+  grid-template-columns: 292px minmax(0, 1fr);
   gap: 1.25rem;
   align-items: stretch;
 }
 
 .orbit-sidebar {
-  padding: 1.05rem;
-  height: clamp(540px, 72vh, 740px);
+  padding: 1rem;
+  height: clamp(480px, calc(100vh - 15rem), 760px);
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -763,12 +786,16 @@
   align-items: center;
 }
 
+.orbit-new-btn {
+  flex: 1 1 auto;
+}
+
 .orbit-sidebar-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  padding-top: 0.35rem;
+  padding-top: 0.65rem;
   border-top: 1px solid var(--border-subtle);
 }
 
@@ -783,7 +810,7 @@
 .orbit-session-count {
   font-size: 0.72rem;
   font-weight: 600;
-  padding: 0.1rem 0.45rem;
+  padding: 0.12rem 0.48rem;
   border-radius: var(--radius-full);
   background: var(--bg-pill);
   border: 1px solid var(--border-subtle);
@@ -794,16 +821,35 @@
   flex: 1 1 auto;
   display: flex;
   flex-direction: column;
-  gap: 0.32rem;
+  gap: 0.35rem;
   overflow-y: auto;
-  padding-right: 0.15rem;
+  padding-right: 0.2rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.orbit-thread-list::-webkit-scrollbar,
+.orbit-messages::-webkit-scrollbar {
+  width: 6px;
+}
+
+.orbit-thread-list::-webkit-scrollbar-track,
+.orbit-messages::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.orbit-thread-list::-webkit-scrollbar-thumb,
+.orbit-messages::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: var(--radius-full);
 }
 
 .orbit-thread-item {
   display: flex;
   align-items: center;
   gap: 0.2rem;
-  border-radius: var(--radius-sm);
+  padding: 0.08rem;
+  border-radius: var(--radius-md);
   border: 1px solid transparent;
   transition: background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
@@ -823,18 +869,24 @@
   flex: 1 1 auto;
   min-width: 0;
   text-align: left;
-  padding: 0.56rem 0.7rem;
+  padding: 0.56rem 0.72rem;
   border: none;
   background: transparent;
   color: var(--text-secondary);
   font-size: 0.87rem;
+  line-height: 1.35;
   cursor: pointer;
+  transition: color var(--transition-fast);
 }
 
 .orbit-thread-item.is-active .orbit-thread-btn,
 .orbit-thread-item:hover .orbit-thread-btn {
   color: var(--text-primary);
   font-weight: 500;
+}
+
+.orbit-thread-item.is-active .orbit-thread-btn {
+  font-weight: 600;
 }
 
 .orbit-thread-title {
@@ -856,12 +908,13 @@
   display: grid;
   place-items: center;
   cursor: pointer;
-  opacity: 0.55;
+  opacity: 0.5;
   transition: color var(--transition-fast), background-color var(--transition-fast), opacity var(--transition-fast);
 }
 
 .orbit-thread-item:hover .orbit-thread-delete,
 .orbit-thread-item.is-active .orbit-thread-delete,
+.orbit-thread-item:focus-within .orbit-thread-delete,
 .orbit-thread-delete:focus-visible {
   opacity: 1;
 }
@@ -875,13 +928,19 @@
 .orbit-empty-threads {
   font-size: 0.83rem;
   color: var(--text-muted);
-  margin: 0.45rem 0;
+  margin: 0.35rem 0;
+  padding: 1.15rem 0.85rem;
+  text-align: center;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--border-subtle);
+  background: var(--bg-subtle);
+  line-height: 1.5;
 }
 
 .orbit-chat-panel {
   display: flex;
   flex-direction: column;
-  height: clamp(540px, 72vh, 740px);
+  height: clamp(480px, calc(100vh - 15rem), 760px);
   overflow: hidden;
   background: var(--bg-elevated);
   backdrop-filter: blur(10px);
@@ -889,22 +948,34 @@
 }
 
 .orbit-chat-header {
-  padding: 0.9rem 1.25rem;
+  padding: 0.9rem 1.35rem;
   border-bottom: 1px solid var(--border-subtle);
   background: var(--bg-subtle);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.65rem 0.85rem;
+  gap: 0.65rem 0.9rem;
 }
 
 .orbit-chat-header-main {
   display: flex;
   align-items: center;
-  gap: 0.7rem;
+  gap: 0.75rem;
   flex: 1 1 210px;
   min-width: 0;
+}
+
+.orbit-header-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.orbit-chat-title-wrap {
+  min-width: 0;
+  flex: 1 1 auto;
 }
 
 .orbit-active-title {
@@ -912,10 +983,17 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 0.96rem;
+  font-size: 0.98rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
 }
 
 .orbit-chat-subtitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  max-width: 100%;
   font-size: 0.77rem;
   color: var(--text-muted);
   overflow: hidden;
@@ -923,92 +1001,123 @@
   white-space: nowrap;
 }
 
+.orbit-chat-subtitle::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  flex-shrink: 0;
+}
+
 .orbit-mobile-sessions-btn {
   display: none;
+  flex-shrink: 0;
+}
+
+.orbit-clear-btn {
+  flex-shrink: 0;
 }
 
 .orbit-messages {
   flex: 1 1 auto;
   overflow-y: auto;
-  padding: 1.4rem 1.35rem;
+  padding: 1.45rem 1.55rem;
   display: flex;
   flex-direction: column;
-  gap: 1.05rem;
+  gap: 1.1rem;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
 }
 
 .orbit-empty-state {
   margin: auto;
   text-align: center;
-  padding: 1.25rem 0.75rem;
-  max-width: 680px;
+  padding: 1.5rem 0.85rem;
+  max-width: 720px;
   width: 100%;
 }
 
 .orbit-empty-icon {
-  width: 50px;
-  height: 50px;
-  margin: 0 auto 0.85rem;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 1rem;
   border-radius: 50%;
   background: var(--bg-pill);
   border: 1px solid var(--border-accent);
   color: var(--accent-primary);
   display: grid;
   place-items: center;
+  box-shadow: var(--shadow-sm);
 }
 
 .orbit-empty-title {
-  font-size: 1.2rem;
-  margin-bottom: 0.4rem;
+  font-size: clamp(1.32rem, 2.2vw, 1.62rem);
+  font-weight: 680;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  margin-bottom: 0.5rem;
 }
 
 .orbit-empty-desc {
-  font-size: 0.9rem;
-  max-width: 460px;
-  margin: 0 auto 1.25rem;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  max-width: 48ch;
+  margin: 0 auto 1.6rem;
   color: var(--text-secondary);
 }
 
 .orbit-starter-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.75rem;
+  gap: 0.85rem;
   text-align: left;
 }
 
 .orbit-starter-card {
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
-  padding: 0.85rem 0.95rem;
+  justify-content: flex-start;
+  gap: 0.4rem;
+  padding: 1rem 1.05rem;
   border-radius: var(--radius-md);
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border-subtle);
   background: var(--bg-subtle);
   color: var(--text-primary);
   cursor: pointer;
   text-align: left;
-  transition: border-color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
-.orbit-starter-card:hover {
-  border-color: var(--accent-primary);
-  background: var(--bg-pill);
-  transform: translateY(-1px);
+.orbit-starter-card:hover,
+.orbit-starter-card:focus-visible {
+  border-color: var(--border-accent);
+  background: var(--bg-card-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.orbit-starter-card:hover .icon,
+.orbit-starter-card:focus-visible .icon {
+  transform: translateX(3px);
 }
 
 .orbit-starter-title {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.4rem;
-  font-size: 0.86rem;
+  gap: 0.45rem;
+  font-size: 0.88rem;
   font-weight: 600;
+  line-height: 1.35;
   color: var(--accent-primary);
 }
 
 .orbit-starter-hint {
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  line-height: 1.4;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.48;
 }
 
 .orbit-loading-bubble {
@@ -1053,33 +1162,51 @@
   }
 }
 
+@keyframes orbitBubbleEnter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .orbit-error-banner {
-  margin: 0 1.25rem 0.75rem;
+  margin: 0 1.35rem 0.75rem;
   align-items: center;
 }
 
 .chat-bubble {
-  max-width: 82%;
-  padding: 1rem 1.2rem;
+  max-width: min(86%, 72ch);
+  min-width: 0;
+  padding: 1rem 1.25rem;
   border-radius: var(--radius-lg);
   font-size: 0.94rem;
-  line-height: 1.64;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
   word-break: break-word;
+  animation: orbitBubbleEnter 180ms var(--ease-calm);
 }
 
 .chat-bubble--user {
   align-self: flex-end;
+  max-width: min(74%, 640px);
+  padding: 0.85rem 1.15rem;
   background: var(--btn-primary-bg);
   color: var(--btn-primary-text);
   border-bottom-right-radius: 4px;
   white-space: pre-wrap;
+  line-height: 1.56;
   box-shadow: var(--shadow-sm);
 }
 
 .chat-bubble--assistant {
   align-self: flex-start;
+  padding: 1.1rem 1.3rem;
   background: var(--bg-subtle);
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border-subtle);
   border-left: 3px solid var(--accent-primary);
   color: var(--text-primary);
   border-bottom-left-radius: 4px;
@@ -1097,27 +1224,28 @@
 .markdown-body h5,
 .markdown-body h6 {
   color: var(--text-primary);
-  margin: 1.05rem 0 0.45rem;
+  margin: 1.1rem 0 0.45rem;
   line-height: 1.32;
   letter-spacing: -0.015em;
+  overflow-wrap: break-word;
 }
 
 .markdown-body h1 {
-  font-size: 1.36rem;
+  font-size: 1.34rem;
   font-weight: 700;
   border-bottom: 1px solid var(--border-subtle);
   padding-bottom: 0.35rem;
-  margin-top: 1.15rem;
+  margin-top: 1.2rem;
 }
 
 .markdown-body h2 {
-  font-size: 1.18rem;
+  font-size: 1.16rem;
   font-weight: 680;
   color: var(--accent-primary);
 }
 
 .markdown-body h3 {
-  font-size: 1.04rem;
+  font-size: 1.03rem;
   font-weight: 650;
 }
 
@@ -1136,6 +1264,7 @@
 .markdown-body p {
   margin: 0 0 0.72rem;
   color: var(--text-primary);
+  line-height: 1.66;
 }
 
 .markdown-body strong {
@@ -1149,12 +1278,18 @@
 
 .markdown-body ul,
 .markdown-body ol {
-  margin: 0.35rem 0 0.8rem;
+  margin: 0.4rem 0 0.85rem;
   padding-left: 1.35rem;
 }
 
 .markdown-body li {
-  margin-bottom: 0.32rem;
+  margin-bottom: 0.36rem;
+  line-height: 1.64;
+}
+
+.markdown-body li::marker {
+  color: var(--accent-primary);
+  font-weight: 600;
 }
 
 .markdown-body li > ul,
@@ -1163,23 +1298,27 @@
 }
 
 .markdown-body blockquote {
-  margin: 0.7rem 0;
-  padding: 0.55rem 0.95rem;
+  margin: 0.75rem 0;
+  padding: 0.6rem 1rem;
   border-left: 3px solid var(--accent-primary);
   background: var(--bg-pill);
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   color: var(--text-secondary);
 }
 
+.markdown-body blockquote p {
+  color: inherit;
+}
+
 .markdown-body hr {
   border: 0;
   border-top: 1px solid var(--border-subtle);
-  margin: 0.9rem 0;
+  margin: 0.95rem 0;
 }
 
 .markdown-body code {
   font-family: var(--font-mono);
-  font-size: 0.85em;
+  font-size: 0.84em;
   padding: 0.14rem 0.38rem;
   border-radius: 4px;
   background: var(--bg-canvas);
@@ -1187,20 +1326,25 @@
 }
 
 .markdown-body pre {
-  margin: 0.75rem 0;
-  padding: 0.85rem 1rem;
+  max-width: 100%;
+  margin: 0.8rem 0;
+  padding: 0.9rem 1.05rem;
   border-radius: var(--radius-md);
   background: var(--bg-canvas);
   border: 1px solid var(--border-strong);
   overflow-x: auto;
+  word-break: normal;
+  overflow-wrap: normal;
 }
 
 .markdown-body pre code {
+  display: block;
   padding: 0;
   border: none;
   background: transparent;
   font-size: 0.84rem;
-  line-height: 1.5;
+  line-height: 1.55;
+  white-space: pre;
 }
 
 .markdown-body a {
@@ -1211,46 +1355,73 @@
 
 .md-table-wrap {
   width: 100%;
+  max-width: 100%;
   overflow-x: auto;
-  margin: 0.75rem 0;
+  margin: 0.8rem 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
 }
 
 .markdown-body table {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.88rem;
+  word-break: normal;
+  overflow-wrap: break-word;
 }
 
 .markdown-body th,
 .markdown-body td {
-  padding: 0.55rem 0.75rem;
-  border: 1px solid var(--border-strong);
+  padding: 0.58rem 0.8rem;
+  border-bottom: 1px solid var(--border-subtle);
+  border-right: 1px solid var(--border-subtle);
   text-align: left;
+  vertical-align: top;
+}
+
+.markdown-body th:last-child,
+.markdown-body td:last-child {
+  border-right: none;
+}
+
+.markdown-body tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.markdown-body tbody tr:nth-child(even) td {
+  background: var(--bg-subtle);
 }
 
 .markdown-body th {
   background: var(--bg-pill);
   font-weight: 600;
+  color: var(--text-primary);
 }
 
 .orbit-composer {
-  padding: 0.9rem 1.2rem 0.85rem;
+  padding: 0.95rem 1.35rem 1rem;
   border-top: 1px solid var(--border-subtle);
   background: var(--bg-subtle);
   display: flex;
   flex-direction: column;
-  gap: 0.42rem;
+  gap: 0.45rem;
 }
 
 .orbit-composer-box {
   display: flex;
   align-items: flex-end;
-  gap: 0.6rem;
-  padding: 0.45rem 0.55rem 0.45rem 0.85rem;
-  border-radius: var(--radius-lg);
+  gap: 0.65rem;
+  padding: 0.5rem 0.55rem 0.5rem 1rem;
+  border-radius: 14px;
   border: 1px solid var(--border-strong);
   background: var(--bg-input);
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
+}
+
+.orbit-composer-box:hover {
+  border-color: var(--border-accent);
 }
 
 .orbit-composer-box:focus-within {
@@ -1261,14 +1432,14 @@
 .orbit-composer-input {
   flex: 1 1 auto;
   min-width: 0;
-  min-height: 36px;
-  max-height: 136px;
-  padding: 0.35rem 0;
+  min-height: 40px;
+  max-height: 140px;
+  padding: 0.45rem 0;
   border: none;
   background: transparent;
   color: var(--text-primary);
   font-size: 0.94rem;
-  line-height: 1.5;
+  line-height: 1.52;
   resize: none;
 }
 
@@ -1283,19 +1454,25 @@
 
 .orbit-send-btn {
   flex-shrink: 0;
-  min-height: 36px;
+  min-height: 38px;
+  padding: 0.45rem 1rem;
+  border-radius: var(--radius-md);
 }
 
 .orbit-composer-hint {
   font-size: 0.74rem;
   color: var(--text-muted);
-  padding-left: 0.2rem;
+  padding-left: 0.25rem;
 }
 
 @media (max-width: 900px) {
+  .orbit-workspace {
+    padding: 1.25rem 0 1.75rem;
+  }
   .orbit-layout {
     grid-template-columns: 1fr;
     position: relative;
+    gap: 0.95rem;
   }
   .orbit-mobile-sessions-btn {
     display: inline-flex;
@@ -1303,13 +1480,15 @@
   .orbit-sidebar {
     display: none;
     height: auto;
-    max-height: 360px;
+    max-height: 320px;
   }
   .orbit-sidebar.is-mobile-open {
     display: flex;
+    animation: orbitBubbleEnter 180ms var(--ease-calm);
   }
   .orbit-chat-panel {
-    height: clamp(500px, 74vh, 620px);
+    height: clamp(500px, calc(100dvh - 11.5rem), 680px);
+    min-height: 480px;
   }
   .orbit-chat-header {
     padding: 0.85rem 1rem;
@@ -1317,20 +1496,75 @@
   .orbit-starter-grid {
     grid-template-columns: 1fr;
   }
-  .chat-bubble {
-    max-width: 94%;
+  .chat-bubble--user {
+    max-width: 88%;
+  }
+  .chat-bubble--assistant {
+    max-width: 96%;
   }
 }
 
 @media (max-width: 560px) {
+  .orbit-workspace {
+    padding: 1rem 0 1.5rem;
+  }
+  .orbit-topbar {
+    margin-bottom: 0.85rem;
+  }
+  .orbit-mini-emblem {
+    width: 42px;
+    height: 42px;
+  }
   .orbit-chat-header .card-icon {
     display: none;
   }
+  .orbit-chat-subtitle {
+    white-space: normal;
+    line-height: 1.25;
+  }
   .orbit-messages {
     padding: 1rem;
+    gap: 0.9rem;
+  }
+  .orbit-empty-state {
+    padding: 0.9rem 0.25rem;
+  }
+  .orbit-error-banner {
+    margin: 0 1rem 0.65rem;
   }
   .orbit-composer {
-    padding: 0.75rem 0.9rem;
+    padding: 0.75rem 0.9rem 0.85rem;
+  }
+  .orbit-composer-box {
+    padding: 0.42rem 0.45rem 0.42rem 0.8rem;
+    gap: 0.45rem;
+  }
+  .chat-bubble {
+    padding: 0.85rem 1rem;
+  }
+  .chat-bubble--assistant {
+    max-width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-mini-ring,
+  .orbit-typing-dots span {
+    animation: none;
+  }
+  .orbit-messages {
+    scroll-behavior: auto;
+  }
+  .chat-bubble,
+  .orbit-sidebar.is-mobile-open {
+    animation: none;
+  }
+  .orbit-starter-card,
+  .orbit-starter-card:hover,
+  .orbit-starter-card:focus-visible,
+  .orbit-starter-card .icon {
+    transition: none;
+    transform: none;
   }
 }
 
