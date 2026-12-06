@@ -1,71 +1,97 @@
-{% extends "base.html" %}
-{% from "components/disclaimer.html" import render_disclaimer %}
-{% from "components/ui_macros.html" import verification_badge %}
-{% set nav_mode = 'subpage' %}
-{% block title %}Find College — PATHMATE{% endblock %}
-
-{% block content %}
+{% extends "base.html" %} {% from "components/disclaimer.html" import
+render_disclaimer %} {% from "components/ui_macros.html" import
+verification_badge %} {% set nav_mode = 'subpage' %} {% block title %}Find
+College — PATHMATE{% endblock %} {% block content %}
 <section class="section-compact">
   <div class="container">
     <div class="section-header">
-      <span class="eyebrow">{{ icon('school', 14) }} Deterministic College Matching</span>
+      <span class="eyebrow"
+        >{{ icon('school', 14) }} Deterministic College Matching</span
+      >
       <h1 class="section-title">Find College</h1>
       <p class="section-subtitle">
-        Filter institutions by career path, preferred course, state, district, college type, annual fee budget, and rating.
+        Filter institutions by career path, preferred course, state, district,
+        college type, annual fee budget, and rating.
       </p>
     </div>
 
-    <form id="college-filter-form" class="glass-panel filter-panel" data-search-url="{{ url_for('colleges.search_api') }}">
+    <form
+      id="college-filter-form"
+      class="glass-panel filter-panel"
+      data-search-url="{{ url_for('colleges.search_api') }}"
+    >
       <div class="filter-grid">
-        <div class="form-group" style="margin-bottom:0;">
-          <label class="form-label" for="cf-education-level">{{ icon('book-open-check', 14) }} Education Level</label>
-          <select id="cf-education-level" name="education_level" class="form-select">
+        <div class="form-group" style="margin-bottom: 0">
+          <label class="form-label" for="cf-education-level"
+            >{{ icon('book-open-check', 14) }} Education Level</label
+          >
+          <select
+            id="cf-education-level"
+            name="education_level"
+            class="form-select"
+          >
             <option value="">All Education Levels</option>
             {% for lvl in filters.education_levels %}
-              <option value="{{ lvl }}">{{ lvl }}</option>
+            <option value="{{ lvl }}">{{ lvl }}</option>
             {% endfor %}
           </select>
         </div>
 
-        <div class="form-group" style="margin-bottom:0;">
-          <label class="form-label" for="cf-sector">{{ icon('compass', 14) }} Sector</label>
+        <div class="form-group" style="margin-bottom: 0">
+          <label class="form-label" for="cf-sector"
+            >{{ icon('compass', 14) }} Sector</label
+          >
           <select id="cf-sector" name="sector" class="form-select">
             <option value="">All Sectors</option>
             {% for slug, label in filters.sector_options %}
-              <option value="{{ slug }}">{{ label }}</option>
+            <option value="{{ slug }}">{{ label }}</option>
             {% endfor %}
           </select>
         </div>
 
-        <div class="form-group" style="margin-bottom:0;">
-          <label class="form-label" for="cf-career">{{ icon('route', 14) }} Career Path</label>
+        <div class="form-group" style="margin-bottom: 0">
+          <label class="form-label" for="cf-career"
+            >{{ icon('route', 14) }} Career Path</label
+          >
           <select id="cf-career" name="career" class="form-select">
             <option value="">Any Career Path</option>
             {% for slug, label in filters.career_options %}
-              <option value="{{ slug }}">{{ label }}</option>
+            <option value="{{ slug }}">{{ label }}</option>
             {% endfor %}
           </select>
         </div>
 
-        <div class="form-group" style="margin-bottom:0;">
-          <label class="form-label" for="cf-course">{{ icon('graduation-cap', 14) }} Preferred Course</label>
-          <input type="text" id="cf-course" name="course" class="form-control" placeholder="e.g., Diploma, B.Tech, MBBS, Intermediate">
+        <div class="form-group" style="margin-bottom: 0">
+          <label class="form-label" for="cf-course"
+            >{{ icon('graduation-cap', 14) }} Preferred Course</label
+          >
+          <input
+            type="text"
+            id="cf-course"
+            name="course"
+            class="form-control"
+            placeholder="e.g. B.Tech, MBBS,"
+          />
         </div>
 
-        <div class="form-group" style="margin-bottom:0;">
-          <label class="form-label" for="cf-state">{{ icon('map-pin', 14) }} State</label>
+        <div class="form-group" style="margin-bottom: 0">
+          <label class="form-label" for="cf-state"
+            >{{ icon('map-pin', 14) }} State</label
+          >
           <select id="cf-state" name="state" class="form-select">
             <option value="">All States</option>
             {% for st in filters.states %}
-              <option value="{{ st }}">{{ st }}</option>
+            <option value="{{ st }}">{{ st }}</option>
             {% endfor %}
           </select>
         </div>
 
-        <div class="form-group" style="margin-bottom:0;">
-          <label class="form-label" for="cf-city-trigger">{{ icon('building-2', 14) }} District</label>
+        <div class="form-group" style="margin-bottom: 0">
+          <label class="form-label" for="cf-city-trigger"
+            >{{ icon('building-2', 14) }} District</label
+          >
           <div class="pm-select-wrap">
-            <input type="hidden" id="cf-city" name="city" value="">
+            <input type="hidden" id="cf-city" name="city" value="" />
             <button
               type="button"
               id="cf-city-trigger"
@@ -76,25 +102,35 @@
               aria-label="District: Select state first"
               disabled
             >
-              <span class="pm-select-trigger-icon" aria-hidden="true">{{ icon('building-2', 15) }}</span>
-              <span class="pm-select-trigger-text" id="cf-city-trigger-text">Select state first</span>
-              <span class="pm-select-trigger-chevron" aria-hidden="true">{{ icon('chevron-down', 16) }}</span>
+              <span class="pm-select-trigger-icon" aria-hidden="true"
+                >{{ icon('building-2', 15) }}</span
+              >
+              <span class="pm-select-trigger-text" id="cf-city-trigger-text"
+                >Select state first</span
+              >
+              <span class="pm-select-trigger-chevron" aria-hidden="true"
+                >{{ icon('chevron-down', 16) }}</span
+              >
             </button>
           </div>
         </div>
 
-        <div class="form-group" style="margin-bottom:0;">
-          <label class="form-label" for="cf-type">{{ icon('landmark', 14) }} College Type</label>
+        <div class="form-group" style="margin-bottom: 0">
+          <label class="form-label" for="cf-type"
+            >{{ icon('landmark', 14) }} College Type</label
+          >
           <select id="cf-type" name="college_type" class="form-select">
             <option value="">All Types</option>
             {% for ct in filters.college_types %}
-              <option value="{{ ct }}">{{ ct }}</option>
+            <option value="{{ ct }}">{{ ct }}</option>
             {% endfor %}
           </select>
         </div>
 
-        <div class="form-group" style="margin-bottom:0;">
-          <label class="form-label" for="cf-budget">{{ icon('wallet', 14) }} Annual Fee Budget (INR)</label>
+        <div class="form-group" style="margin-bottom: 0">
+          <label class="form-label" for="cf-budget"
+            >{{ icon('wallet', 14) }} Annual Fee Budget (INR)</label
+          >
           <select id="cf-budget" name="budget" class="form-select">
             <option value="">Any Budget</option>
             <option value="0-50000">Up to ₹50,000 / year</option>
@@ -105,8 +141,10 @@
           </select>
         </div>
 
-        <div class="form-group" style="margin-bottom:0;">
-          <label class="form-label" for="cf-rating">{{ icon('star', 14) }} Minimum Rating</label>
+        <div class="form-group" style="margin-bottom: 0">
+          <label class="form-label" for="cf-rating"
+            >{{ icon('star', 14) }} Minimum Rating</label
+          >
           <select id="cf-rating" name="min_rating" class="form-select">
             <option value="">Any Rating</option>
             <option value="4.5">4.5+ Stars</option>
@@ -115,19 +153,37 @@
           </select>
         </div>
 
-        <div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:0.5rem;">
-          <button type="submit" class="btn btn-primary" style="flex:1;" id="cf-submit-btn">
+        <div
+          style="
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            gap: 0.5rem;
+          "
+        >
+          <button
+            type="submit"
+            class="btn btn-primary"
+            style="flex: 1"
+            id="cf-submit-btn"
+          >
             {{ icon('search', 15) }} Match Colleges
           </button>
-          <button type="button" class="btn btn-secondary" id="cf-reset-btn">Reset</button>
+          <button type="button" class="btn btn-secondary" id="cf-reset-btn">
+            Reset
+          </button>
         </div>
       </div>
     </form>
 
     <div class="directory-toolbar">
-      <h2 class="directory-title">Colleges (<span id="college-count">{{ colleges|length }}</span>)</h2>
+      <h2 class="directory-title">
+        Colleges (<span id="college-count">{{ colleges|length }}</span>)
+      </h2>
       <div class="directory-search-wrap">
-        <label for="college-search-input" class="sr-only">Search colleges</label>
+        <label for="college-search-input" class="sr-only"
+          >Search colleges</label
+        >
         {{ icon('search', 17) }}
         <input
           type="search"
@@ -135,13 +191,13 @@
           class="form-control directory-search-input"
           placeholder="Search colleges, cities, courses..."
           autocomplete="off"
-        >
+        />
         <button
           type="button"
           id="college-search-clear"
           class="btn btn-ghost btn-sm directory-search-clear"
           aria-label="Clear search"
-          style="display:none;"
+          style="display: none"
         >
           {{ icon('x', 15) }}
         </button>
@@ -149,93 +205,159 @@
     </div>
 
     <div id="colleges-grid" class="grid grid-3">
-      {% for college in colleges %}
-        {% set is_saved = college.id in saved_college_ids %}
-        {% set college_search_blob = [
-          college.name,
-          college.city,
-          college.state,
-          college.location,
-          college.college_type,
-          (college.courses_json or [])|join(' ')
-        ]|join(' ')|lower %}
-        <article class="glass-panel glass-panel-interactive card" data-college-search="{{ college_search_blob }}">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
-            <span class="rating-pill">{{ icon('star', 14) }} {{ "%.1f"|format(college.rating) }}</span>
-            <button
-              type="button"
-              class="btn btn-ghost btn-sm btn-save js-save-college"
-              data-college-id="{{ college.id }}"
-              data-save-url="{{ url_for('colleges.toggle_save_college', college_id=college.id) }}"
-              aria-pressed="{{ 'true' if is_saved else 'false' }}"
-              aria-label="{{ 'Remove college from saved items' if is_saved else 'Save college' }}"
-            >
-              {{ icon('bookmark-filled' if is_saved else 'bookmark', 16) }}
-              <span>{{ 'Saved' if is_saved else 'Save' }}</span>
-            </button>
-          </div>
+      {% for college in colleges %} {% set is_saved = college.id in
+      saved_college_ids %} {% set college_search_blob = [ college.name,
+      college.city, college.state, college.location, college.college_type,
+      (college.courses_json or [])|join(' ') ]|join(' ')|lower %}
+      <article
+        class="glass-panel glass-panel-interactive card"
+        data-college-search="{{ college_search_blob }}"
+      >
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+          "
+        >
+          <span class="rating-pill"
+            >{{ icon('star', 14) }} {{ "%.1f"|format(college.rating) }}</span
+          >
+          <button
+            type="button"
+            class="btn btn-ghost btn-sm btn-save js-save-college"
+            data-college-id="{{ college.id }}"
+            data-save-url="{{ url_for('colleges.toggle_save_college', college_id=college.id) }}"
+            aria-pressed="{{ 'true' if is_saved else 'false' }}"
+            aria-label="{{ 'Remove college from saved items' if is_saved else 'Save college' }}"
+          >
+            {{ icon('bookmark-filled' if is_saved else 'bookmark', 16) }}
+            <span>{{ 'Saved' if is_saved else 'Save' }}</span>
+          </button>
+        </div>
 
-          <h3 class="card-title">{{ college.name }}</h3>
-          <p style="font-size:0.86rem;color:var(--text-muted);margin:0;display:flex;align-items:center;gap:0.35rem;">
-            {{ icon('map-pin', 14) }} {{ college.location }} &middot; {{ college.college_type }}
-          </p>
+        <h3 class="card-title">{{ college.name }}</h3>
+        <p
+          style="
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+          "
+        >
+          {{ icon('map-pin', 14) }} {{ college.location }} &middot; {{
+          college.college_type }}
+        </p>
 
-          <p class="card-desc" style="font-size:0.88rem;">
-            <strong>Courses:</strong> {{ (college.courses_json or [])[:3]|join(', ') }}
-          </p>
+        <p class="card-desc" style="font-size: 0.88rem">
+          <strong>Courses:</strong> {{ (college.courses_json or [])[:3]|join(',
+          ') }}
+        </p>
 
-          <div class="card-meta">
-            <span class="badge">Approx Fee: {{ college.annual_fee_min|inr }} – {{ college.annual_fee_max|inr }}/yr</span>
-            {{ verification_badge(college.verification_status) }}
-          </div>
+        <div class="card-meta">
+          <span class="badge"
+            >Approx Fee: {{ college.annual_fee_min|inr }} – {{
+            college.annual_fee_max|inr }}/yr</span
+          >
+          {{ verification_badge(college.verification_status) }}
+        </div>
 
-          <div class="card-actions">
-            <span style="font-size:0.78rem;color:var(--text-muted);">Verified: {{ college.last_verified_at }}</span>
-            <button
-              type="button"
-              class="btn btn-primary btn-sm js-open-college-modal"
-              data-detail-url="{{ url_for('colleges.detail_api', slug=college.slug) }}"
-            >
-              View Details
-            </button>
-          </div>
-        </article>
+        <div class="card-actions">
+          <span style="font-size: 0.78rem; color: var(--text-muted)"
+            >Verified: {{ college.last_verified_at }}</span
+          >
+          <button
+            type="button"
+            class="btn btn-primary btn-sm js-open-college-modal"
+            data-detail-url="{{ url_for('colleges.detail_api', slug=college.slug) }}"
+          >
+            View Details
+          </button>
+        </div>
+      </article>
       {% endfor %}
     </div>
 
-    <div id="colleges-empty" class="empty-state" style="display:none;margin-top:1.5rem;">
+    <div
+      id="colleges-empty"
+      class="empty-state"
+      style="display: none; margin-top: 1.5rem"
+    >
       <div class="empty-state-icon">{{ icon('school', 24) }}</div>
       <h3>No colleges found</h3>
-      <p id="colleges-empty-text">No colleges matched your active filters. Try widening your budget or selecting another state.</p>
+      <p id="colleges-empty-text">
+        No colleges matched your active filters. Try widening your budget or
+        selecting another state.
+      </p>
     </div>
 
-    <div style="margin-top:2.25rem;">
-      {{ render_disclaimer("Annual fees, admission requirements, and PATHMATE ratings are approximate reference figures. Always confirm official fee structures and cutoff criteria directly with the institution.") }}
+    <div style="margin-top: 2.25rem">
+      {{ render_disclaimer("Annual fees, admission requirements, and PATHMATE
+      ratings are approximate reference figures. Always confirm official fee
+      structures and cutoff criteria directly with the institution.") }}
     </div>
   </div>
 </section>
 
 <!-- College Details Modal -->
-<div id="college-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="college-modal-title" aria-hidden="true">
+<div
+  id="college-modal"
+  class="modal-overlay"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="college-modal-title"
+  aria-hidden="true"
+>
   <div class="modal-dialog">
     <div class="modal-header">
       <div>
-        <span class="badge badge-accent" id="college-modal-type" style="margin-bottom:0.4rem;"></span>
-        <h2 id="college-modal-title" style="margin:0;font-size:1.35rem;">College Details</h2>
+        <span
+          class="badge badge-accent"
+          id="college-modal-type"
+          style="margin-bottom: 0.4rem"
+        ></span>
+        <h2 id="college-modal-title" style="margin: 0; font-size: 1.35rem">
+          College Details
+        </h2>
       </div>
-      <button type="button" class="btn btn-ghost btn-icon" data-modal-close aria-label="Close modal">
+      <button
+        type="button"
+        class="btn btn-ghost btn-icon"
+        data-modal-close
+        aria-label="Close modal"
+      >
         {{ icon('x', 19) }}
       </button>
     </div>
     <div class="modal-body" id="college-modal-body"></div>
     <div class="modal-footer">
-      <span style="font-size:0.8rem;color:var(--text-muted);" id="college-modal-source"></span>
-      <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
-        <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" id="college-modal-website">
+      <span
+        style="font-size: 0.8rem; color: var(--text-muted)"
+        id="college-modal-source"
+      ></span>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.6rem">
+        <a
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-secondary btn-sm"
+          id="college-modal-website"
+        >
           Official Website {{ icon('external-link', 14) }}
         </a>
-        <button type="button" class="btn btn-primary btn-sm" id="college-modal-save-btn">Save College</button>
-        <button type="button" class="btn btn-ghost btn-sm" data-modal-close>Close</button>
+        <button
+          type="button"
+          class="btn btn-primary btn-sm"
+          id="college-modal-save-btn"
+        >
+          Save College
+        </button>
+        <button type="button" class="btn btn-ghost btn-sm" data-modal-close>
+          Close
+        </button>
       </div>
     </div>
   </div>
@@ -255,12 +377,20 @@
   <div class="modal-dialog district-modal-dialog">
     <div class="modal-header">
       <div>
-        <h2 id="district-modal-title" style="margin:0;font-size:1.3rem;">Select District</h2>
+        <h2 id="district-modal-title" style="margin: 0; font-size: 1.3rem">
+          Select District
+        </h2>
         <p id="district-modal-subtitle" class="district-modal-subtitle">
-          Choose a district in <span id="district-modal-state-name">your selected state</span>
+          Choose a district in
+          <span id="district-modal-state-name">your selected state</span>
         </p>
       </div>
-      <button type="button" class="btn btn-ghost btn-icon" data-modal-close aria-label="Close district selector">
+      <button
+        type="button"
+        class="btn btn-ghost btn-icon"
+        data-modal-close
+        aria-label="Close district selector"
+      >
         {{ icon('x', 19) }}
       </button>
     </div>
@@ -268,7 +398,9 @@
     <div class="modal-body">
       <div class="district-modal-controls">
         <div class="district-search-wrap">
-          <label for="district-search-input" class="sr-only">Search districts</label>
+          <label for="district-search-input" class="sr-only"
+            >Search districts</label
+          >
           {{ icon('search', 16) }}
           <input
             type="search"
@@ -276,35 +408,61 @@
             class="form-control district-search-input"
             placeholder="Search districts..."
             autocomplete="off"
-          >
+          />
           <button
             type="button"
             id="district-search-clear"
             class="btn btn-ghost btn-sm directory-search-clear"
             aria-label="Clear district search"
-            style="display:none;"
+            style="display: none"
           >
             {{ icon('x', 14) }}
           </button>
         </div>
-        <span id="district-count-badge" class="badge badge-accent">0 districts</span>
+        <span id="district-count-badge" class="badge badge-accent"
+          >0 districts</span
+        >
       </div>
 
-      <div id="district-grid" class="district-grid" role="listbox" aria-label="Districts"></div>
-      <div id="district-empty" class="district-empty" style="display:none;">No districts found matching your search.</div>
+      <div
+        id="district-grid"
+        class="district-grid"
+        role="listbox"
+        aria-label="Districts"
+      ></div>
+      <div id="district-empty" class="district-empty" style="display: none">
+        No districts found matching your search.
+      </div>
     </div>
 
     <div class="modal-footer">
-      <button type="button" class="btn btn-ghost btn-sm" id="district-clear-btn">Clear Selection</button>
-      <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
-        <button type="button" class="btn btn-secondary btn-sm" id="district-cancel-btn" data-modal-close>Cancel</button>
-        <button type="button" class="btn btn-primary btn-sm" id="district-apply-btn">Apply</button>
+      <button
+        type="button"
+        class="btn btn-ghost btn-sm"
+        id="district-clear-btn"
+      >
+        Clear Selection
+      </button>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.6rem">
+        <button
+          type="button"
+          class="btn btn-secondary btn-sm"
+          id="district-cancel-btn"
+          data-modal-close
+        >
+          Cancel
+        </button>
+        <button
+          type="button"
+          class="btn btn-primary btn-sm"
+          id="district-apply-btn"
+        >
+          Apply
+        </button>
       </div>
     </div>
   </div>
 </div>
-{% endblock %}
-
-{% block extra_js %}
+{% endblock %} {% block extra_js %}
 <script src="{{ url_for('static', filename='js/colleges.js') }}"></script>
 {% endblock %}
