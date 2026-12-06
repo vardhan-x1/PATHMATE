@@ -8,11 +8,11 @@
 
 {% block content %}
 <!-- 1. Home Section -->
-<section id="home" class="dashboard-section">
+<section id="home" class="dashboard-section dashboard-hero">
   <div class="container hero-grid">
     <div>
       <span class="eyebrow">{{ icon('house', 14) }} Welcome, {{ current_user.username }}</span>
-      <h1 class="hero-title" style="font-size:clamp(1.9rem, 3.5vw, 2.8rem);">
+      <h1 class="hero-title dashboard-hero-title">
         Not all paths are written. Some are discovered.
       </h1>
       <p class="hero-support">
@@ -25,6 +25,13 @@
         <a href="{{ url_for('explore.index') }}" class="btn btn-secondary">
           Explore All Sectors
         </a>
+      </div>
+      <div class="dashboard-hero-meta" aria-label="Platform highlights">
+        <span><strong>10</strong> Career Sectors</span>
+        <span class="dashboard-meta-dot" aria-hidden="true"></span>
+        <span><strong>160</strong> Structured Paths</span>
+        <span class="dashboard-meta-dot" aria-hidden="true"></span>
+        <span><strong>140+</strong> Colleges</span>
       </div>
     </div>
 
@@ -127,18 +134,18 @@
       <p class="section-subtitle">Jump straight into a popular career sector or take the structured questionnaire to discover what aligns with your preferences.</p>
     </div>
 
-    <div class="grid grid-3 reveal">
+    <div class="grid grid-3 reveal dash-stagger-grid">
       {% for sector in interest_sectors %}
-        <a href="{{ url_for('explore.sector_detail', slug=sector.slug) }}" class="glass-panel glass-panel-interactive card" style="color:inherit;">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;">
+        <a href="{{ url_for('explore.sector_detail', slug=sector.slug) }}" class="glass-panel glass-panel-interactive card dash-card dash-sector-card">
+          <div class="dash-card-top">
             <div class="card-icon">{{ icon(sector.icon, 20) }}</div>
             <span class="rating-pill">{{ icon('star', 14) }} {{ "%.1f"|format(sector.overall_rating) }}</span>
           </div>
           <h3 class="card-title">{{ sector.name }}</h3>
           <p class="card-desc">{{ sector.short_description }}</p>
-          <div class="card-actions" style="border-top:none;padding-top:0.25rem;">
+          <div class="card-actions dash-card-footer dash-card-footer--clean">
             <span class="badge badge-accent">Explore Sector</span>
-            <span style="color:var(--accent-primary);display:inline-flex;align-items:center;gap:0.3rem;font-size:0.86rem;font-weight:600;">
+            <span class="dash-card-link">
               View Paths {{ icon('arrow-right', 14, 'icon-arrow') }}
             </span>
           </div>
@@ -146,7 +153,7 @@
       {% endfor %}
     </div>
 
-    <div style="text-align:center;margin-top:2.25rem;" class="reveal">
+    <div class="dashboard-section-cta reveal">
       <a href="{{ url_for('interests.index') }}" class="btn btn-primary btn-lg">
         {{ icon('compass', 17) }} Find Your Path {{ icon('arrow-right', 17, 'icon-arrow') }}
       </a>
@@ -163,23 +170,26 @@
       <p class="section-subtitle">Click any career below to jump directly to its parent sector and inspect full requirements, salaries, and roadmaps.</p>
     </div>
 
-    <div class="grid grid-3 reveal">
+    <div class="grid grid-3 reveal dash-stagger-grid">
       {% for career in featured_careers %}
-        <a href="{{ url_for('explore.sector_detail', slug=career.sector.slug, career=career.slug) }}#career-{{ career.slug }}" class="glass-panel glass-panel-interactive card" style="color:inherit;">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
+        <a href="{{ url_for('explore.sector_detail', slug=career.sector.slug, career=career.slug) }}#career-{{ career.slug }}" class="glass-panel glass-panel-interactive card dash-card dash-career-card">
+          <div class="dash-card-top">
             <span class="badge badge-accent">{{ career.sector.name }}</span>
             <span class="rating-pill">{{ icon('star', 14) }} {{ "%.1f"|format(career.overall_rating) }}</span>
           </div>
           <h3 class="card-title">{{ career.title }}</h3>
           <p class="card-desc">{{ career.description[:135] }}{% if career.description|length > 135 %}...{% endif %}</p>
-          <div class="card-meta" style="padding-top:0.6rem;border-top:1px solid var(--border-subtle);">
+          <div class="card-actions dash-card-footer">
             <span class="badge">Entry Salary: {{ career.entry_salary_min|lpa }} – {{ career.entry_salary_max|lpa }}</span>
+            <span class="dash-card-link">
+              Inspect {{ icon('arrow-right', 14, 'icon-arrow') }}
+            </span>
           </div>
         </a>
       {% endfor %}
     </div>
 
-    <div style="text-align:center;margin-top:2.25rem;" class="reveal">
+    <div class="dashboard-section-cta reveal">
       <a href="{{ url_for('explore.index') }}" class="btn btn-primary btn-lg">
         {{ icon('binoculars', 17) }} Explore More {{ icon('arrow-right', 17, 'icon-arrow') }}
       </a>
@@ -196,10 +206,10 @@
       <p class="section-subtitle">Find colleges matched to your career goals and discover scholarships you may qualify for.</p>
     </div>
 
-    <div class="grid grid-2 reveal">
-      <a href="{{ url_for('colleges.index') }}" class="glass-panel glass-panel-interactive card pathway-card" style="color:inherit;">
+    <div class="grid grid-2 reveal dash-stagger-grid">
+      <a href="{{ url_for('colleges.index') }}" class="glass-panel glass-panel-interactive card dash-card pathway-card">
         <div class="card-icon">{{ icon('school', 22) }}</div>
-        <h3 class="card-title" style="font-size:1.3rem;">Find College</h3>
+        <h3 class="card-title pathway-card-title">Find College</h3>
         <p class="card-desc">
           Filter institutions across India by career path, preferred course, state, city, college type, annual fee budget, and rating.
         </p>
@@ -209,9 +219,9 @@
         </div>
       </a>
 
-      <a href="{{ url_for('scholarships.index') }}" class="glass-panel glass-panel-interactive card pathway-card" style="color:inherit;">
+      <a href="{{ url_for('scholarships.index') }}" class="glass-panel glass-panel-interactive card dash-card pathway-card">
         <div class="card-icon">{{ icon('award', 22) }}</div>
-        <h3 class="card-title" style="font-size:1.3rem;">Scholarships</h3>
+        <h3 class="card-title pathway-card-title">Scholarships</h3>
         <p class="card-desc">
           Complete a student eligibility profile to discover potentially matching scholarships with transparent rule explanations and required documents.
         </p>
@@ -226,32 +236,72 @@
 
 <!-- 5. Orbit AI Section -->
 <section id="orbit-ai" class="dashboard-section">
-  <div class="container hero-grid reveal">
+  <div class="container dashboard-orbit-grid reveal">
     <div>
       <span class="eyebrow">{{ icon('orbit', 14) }} Career &amp; Education Assistant</span>
-      <h2 class="section-title" style="font-size:clamp(1.75rem, 3vw, 2.4rem);">Orbit AI</h2>
+      <h2 class="section-title dashboard-orbit-title">Orbit AI</h2>
       <p class="hero-support">
         Have questions about skill roadmaps, certifications, entrance preparation, or comparing career options? Orbit AI provides focused guidance grounded in PATHMATE's structured career and education database.
       </p>
+      <div class="dashboard-orbit-highlights">
+        <span>{{ icon('route', 15) }} Personalized career &amp; exam roadmaps</span>
+        <span>{{ icon('book-open-check', 15) }} Clear qualification &amp; skill checklists</span>
+        <span>{{ icon('briefcase-business', 15) }} Honest, guidance-focused answers</span>
+      </div>
       <a href="{{ url_for('orbit_ai.index') }}" class="btn btn-primary btn-lg">
         Check Orbit AI {{ icon('arrow-right', 17, 'icon-arrow') }}
       </a>
     </div>
 
-    <div class="orbit-visual" aria-hidden="true" style="width:min(300px, 100%);">
-      <div class="orbit-ring orbit-ring-1"></div>
-      <div class="orbit-ring orbit-ring-2"></div>
-      <div class="orbit-core">
-        {{ icon('orbit', 38) }}
+    <div class="glass-panel dashboard-orbit-card" aria-label="Orbit AI guidance preview">
+      <div class="dashboard-orbit-card-head">
+        <div class="dashboard-orbit-brand">
+          <span class="dashboard-orbit-avatar">{{ icon('orbit', 18) }}</span>
+          <div>
+            <strong>Orbit AI</strong>
+            <div class="dashboard-orbit-sub">Career &amp; Educational Guidance</div>
+          </div>
+        </div>
+        <span class="badge badge-accent">Live Assistant</span>
       </div>
-      <div class="orbit-node orbit-node--1">{{ icon('route', 14) }} Roadmaps</div>
-      <div class="orbit-node orbit-node--2">{{ icon('book-open-check', 14) }} Study Plans</div>
-      <div class="orbit-node orbit-node--4">{{ icon('briefcase-business', 14) }} Interviews</div>
+
+      <div class="dashboard-orbit-topics" role="tablist" aria-label="Sample Orbit AI guidance topics">
+        <button type="button" class="dashboard-orbit-chip is-active" data-orbit-topic="roadmaps" aria-selected="true">
+          {{ icon('route', 14) }} Roadmaps
+        </button>
+        <button type="button" class="dashboard-orbit-chip" data-orbit-topic="study" aria-selected="false">
+          {{ icon('book-open-check', 14) }} Study Plans
+        </button>
+        <button type="button" class="dashboard-orbit-chip" data-orbit-topic="interviews" aria-selected="false">
+          {{ icon('briefcase-business', 14) }} Interviews
+        </button>
+      </div>
+
+      <div class="dashboard-orbit-preview-body">
+        <div class="dashboard-orbit-prompt" id="dash-orbit-prompt">
+          What skills and pathway lead from Diploma CSE to Cloud Security?
+        </div>
+        <div class="dashboard-orbit-reply" id="dash-orbit-reply">
+          <div class="dashboard-orbit-reply-heading">Cloud Security Progression</div>
+          <ul>
+            <li>Strengthen Linux networking, IAM, and Python scripting.</li>
+            <li>Compare lateral-entry B.Tech vs entry cloud certifications.</li>
+            <li>Build verifiable home-lab security documentation.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="dashboard-orbit-card-foot">
+        <span>Grounded in PATHMATE's sector &amp; college database</span>
+        <a href="{{ url_for('orbit_ai.index') }}" class="dash-card-link">
+          Start Chat {{ icon('arrow-right', 14, 'icon-arrow') }}
+        </a>
+      </div>
     </div>
   </div>
 </section>
 {% endblock %}
 
 {% block extra_js %}
-<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js', v='20261206d') }}"></script>
 {% endblock %}
