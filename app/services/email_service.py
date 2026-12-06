@@ -89,26 +89,110 @@ def send_otp_email(
         else "verify your new PATHMATE email address"
     )
 
+   
     payload = {
         "sender": {"name": sender_name, "email": sender_email},
         "to": [{"email": canonical_email}],
-        "subject": "Your PATHMATE Verification OTP",
+        "subject": "Your PATHMATE Login Verification Code",
         "htmlContent": (
-            f"<div style='font-family:Arial,sans-serif;max-width:520px;margin:0 auto;padding:24px;'>"
-            f"<h2 style='color:#4f46e5;margin-bottom:8px;'>PATHMATE Verification Code</h2>"
-            f"<p style='color:#334155;'>Use the one-time passcode below to {action_label}:</p>"
-            f"<div style='font-size:28px;font-weight:700;letter-spacing:6px;padding:14px 20px;"
-            f"background:#f1f5f9;border-radius:10px;text-align:center;color:#0f172a;margin:16px 0;'>"
+            "<!DOCTYPE html>"
+            "<html lang='en'>"
+            "<head>"
+            "<meta charset='UTF-8'>"
+            "<meta name='viewport' content='width=device-width, initial-scale=1.0'>"
+            "</head>"
+            "<body style='margin:0;padding:0;background-color:#f1f5f4;"
+            "font-family:Arial,Helvetica,sans-serif;'>"
+
+            "<div style='display:none;font-size:1px;color:#f1f5f4;"
+            "line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;'>"
+            "Your PATHMATE verification code is ready."
+            "</div>"
+
+            "<table role='presentation' width='100%' cellspacing='0' cellpadding='0' "
+            "style='background-color:#f1f5f4;padding:35px 12px;'>"
+            "<tr><td align='center'>"
+
+            "<table role='presentation' width='100%' cellspacing='0' cellpadding='0' "
+            "style='max-width:520px;background:#ffffff;border-radius:18px;"
+            "overflow:hidden;border:1px solid #e2e8e5;'>"
+
+            "<tr><td style='background:#0a1714;padding:28px 32px;'>"
+            "<div style='font-size:25px;font-weight:800;letter-spacing:-1px;color:#ffffff;'>"
+            "PATHMATE<span style='color:#a3c9b5;'>.</span>"
+            "</div>"
+            "<div style='font-size:11px;letter-spacing:2px;color:#a3c9b5;"
+            "margin-top:7px;text-transform:uppercase;'>"
+            "Your journey. Your future."
+            "</div>"
+            "</td></tr>"
+
+            "<tr><td style='padding:36px 32px 24px;'>"
+            "<div style='font-size:12px;font-weight:700;letter-spacing:1.5px;"
+            "text-transform:uppercase;color:#729582;margin-bottom:12px;'>"
+            "Email verification"
+            "</div>"
+
+            "<h1 style='margin:0 0 16px;font-size:27px;line-height:1.3;"
+            "color:#15251e;font-weight:700;'>"
+            "You're one step closer."
+            "</h1>"
+
+            "<p style='margin:0 0 24px;font-size:15px;line-height:1.8;color:#52635a;'>"
+            f"Use the verification code below to {action_label}. "
+            "We're glad you're here."
+            "</p>"
+
+            "<div style='background:#f3f7f4;border:1px solid #dce9df;"
+            "border-radius:14px;padding:24px 16px;text-align:center;'>"
+            "<div style='font-size:11px;font-weight:700;letter-spacing:2px;"
+            "text-transform:uppercase;color:#718578;margin-bottom:12px;'>"
+            "Your one-time passcode"
+            "</div>"
+
+            f"<div style='font-size:34px;font-weight:800;letter-spacing:8px;"
+            "color:#183b2b;line-height:1.5;word-break:break-all;'>"
             f"{otp_code}</div>"
-            f"<p style='color:#64748b;font-size:13px;'>This code expires in {expiry_mins} minutes. "
-            f"Never share your OTP with anyone.</p>"
-            f"</div>"
+            "</div>"
+
+            "<p style='margin:24px 0 8px;font-size:14px;line-height:1.7;color:#52635a;'>"
+            f"This code expires in <strong style='color:#183b2b;'>{expiry_mins} minutes</strong>."
+            "</p>"
+
+            "<p style='margin:0;font-size:13px;line-height:1.7;color:#7b8980;'>"
+            "For your security, never share this code with anyone. "
+            "PATHMATE will never ask you to disclose your OTP."
+            "</p>"
+            "</td></tr>"
+
+            "<tr><td style='padding:0 32px;'>"
+            "<div style='border-top:1px solid #e8eeea;'></div>"
+            "</td></tr>"
+
+            "<tr><td style='padding:22px 32px 28px;text-align:center;'>"
+            "<p style='margin:0 0 8px;font-size:12px;color:#849188;'>"
+            "Didn't request this code? You can safely ignore this email."
+            "</p>"
+            "<p style='margin:0;font-size:12px;color:#9aa69e;'>"
+            "Made for your next chapter. &copy; PATHMATE"
+            "</p>"
+            "</td></tr>"
+
+            "</table>"
+            "</td></tr></table>"
+            "</body></html>"
         ),
         "textContent": (
-            f"Your PATHMATE verification code is {otp_code}. "
-            f"Use it to {action_label}. This code expires in {expiry_mins} minutes."
+            f"PATHMATE Email Verification\n\n"
+            f"Your verification code is {otp_code}.\n"
+            f"Use it to {action_label}.\n\n"
+            f"This code expires in {expiry_mins} minutes.\n"
+            "Never share your OTP with anyone.\n\n"
+            "Didn't request this code? You can safely ignore this email.\n"
+            "PATHMATE - Your journey. Your future."
         ),
     }
+
 
     try:
         resp = requests.post(
