@@ -1,63 +1,155 @@
-{% extends "base.html" %}
-{% set nav_mode = 'public' %}
-{% block title %}Create Account — PATHMATE{% endblock %}
-
-{% block content %}
+{% extends "base.html" %} {% set nav_mode = 'public' %} {% block title %}Create
+Account — PATHMATE{% endblock %} {% block content %}
 <section class="auth-section">
   <div class="glass-panel auth-card">
     <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
-      <a href="{{ url_for('auth.login') }}" class="auth-tab">{{ icon('log-in', 15) }} Login</a>
-      <a href="{{ url_for('auth.register') }}" class="auth-tab is-active" aria-current="page">{{ icon('user-plus', 15) }} Register</a>
+      <a href="{{ url_for('auth.login') }}" class="auth-tab"
+        >{{ icon('log-in', 15) }} Login</a
+      >
+      <a
+        href="{{ url_for('auth.register') }}"
+        class="auth-tab is-active"
+        aria-current="page"
+        >{{ icon('user-plus', 15) }} Register</a
+      >
     </div>
 
     <h1 class="auth-title">Create your account</h1>
-    <p class="auth-subtitle">Verify your email with a one-time passcode to get started.</p>
+    <p class="auth-subtitle">
+      Verify your email with a one-time passcode to get started.
+    </p>
 
-    <form method="POST" action="{{ url_for('auth.register') }}" id="register-form" novalidate>
-      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <form
+      method="POST"
+      action="{{ url_for('auth.register') }}"
+      id="register-form"
+      novalidate
+    >
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
 
       <div class="form-group">
-        <label class="form-label" for="reg-username">{{ icon('user-round', 15) }} Username</label>
-        <input type="text" id="reg-username" name="username" class="form-control" placeholder="e.g. Aarav" value="{{ form_data.username | default('') }}" minlength="2" maxlength="64" required autocomplete="username">
+        <label class="form-label" for="reg-username"
+          >{{ icon('user-round', 15) }} Username</label
+        >
+        <input
+          type="text"
+          id="reg-username"
+          name="username"
+          class="form-control"
+          placeholder="e.g. vardhan"
+          value="{{ form_data.username | default('') }}"
+          minlength="2"
+          maxlength="64"
+          required
+          autocomplete="username"
+        />
       </div>
 
       <div class="form-group">
-        <label class="form-label" for="reg-email">{{ icon('mail', 15) }} Gmail / Email Address</label>
-        <input type="email" id="reg-email" name="email" class="form-control" placeholder="student@gmail.com" value="{{ form_data.email | default('') }}" required autocomplete="email">
+        <label class="form-label" for="reg-email"
+          >{{ icon('mail', 15) }} Gmail / Email Address</label
+        >
+        <input
+          type="email"
+          id="reg-email"
+          name="email"
+          class="form-control"
+          placeholder="student@gmail.com"
+          value="{{ form_data.email | default('') }}"
+          required
+          autocomplete="email"
+        />
       </div>
 
       <div class="form-group">
-        <label class="form-label" for="reg-otp">{{ icon('shield-check', 15) }} Email OTP</label>
+        <label class="form-label" for="reg-otp"
+          >{{ icon('shield-check', 15) }} Email OTP</label
+        >
         <div class="input-row">
-          <input type="text" id="reg-otp" name="otp" class="form-control" placeholder="6-digit OTP" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required autocomplete="one-time-code">
-          <button type="button" id="send-otp-btn" class="btn btn-secondary" data-otp-url="{{ url_for('auth.send_otp') }}">
+          <input
+            type="text"
+            id="reg-otp"
+            name="otp"
+            class="form-control"
+            placeholder="6-digit OTP"
+            inputmode="numeric"
+            maxlength="6"
+            pattern="[0-9]{6}"
+            required
+            autocomplete="one-time-code"
+          />
+          <button
+            type="button"
+            id="send-otp-btn"
+            class="btn btn-secondary"
+            data-otp-url="{{ url_for('auth.send_otp') }}"
+          >
             Send OTP
           </button>
         </div>
-        <span id="otp-status-hint" class="form-hint">Click Send OTP to receive a 6-digit verification code via email.</span>
+        <span id="otp-status-hint" class="form-hint"
+          >Click Send OTP to receive a 6-digit verification code via
+          email.</span
+        >
       </div>
 
       <div class="form-group">
-        <label class="form-label" for="reg-password">{{ icon('lock-keyhole', 15) }} Password</label>
+        <label class="form-label" for="reg-password"
+          >{{ icon('lock-keyhole', 15) }} Password</label
+        >
         <div class="password-wrap">
-          <input type="password" id="reg-password" name="password" class="form-control" placeholder="At least 8 characters" minlength="8" required autocomplete="new-password">
-          <button type="button" class="password-toggle" data-password-toggle="reg-password" aria-label="Show password">
+          <input
+            type="password"
+            id="reg-password"
+            name="password"
+            class="form-control"
+            placeholder="At least 8 characters"
+            minlength="8"
+            required
+            autocomplete="new-password"
+          />
+          <button
+            type="button"
+            class="password-toggle"
+            data-password-toggle="reg-password"
+            aria-label="Show password"
+          >
             {{ icon('eye', 18) }}
           </button>
         </div>
       </div>
 
       <div class="form-group">
-        <label class="form-label" for="reg-confirm-password">{{ icon('lock-keyhole', 15) }} Confirm Password</label>
+        <label class="form-label" for="reg-confirm-password"
+          >{{ icon('lock-keyhole', 15) }} Confirm Password</label
+        >
         <div class="password-wrap">
-          <input type="password" id="reg-confirm-password" name="confirm_password" class="form-control" placeholder="Re-enter your password" minlength="8" required autocomplete="new-password">
-          <button type="button" class="password-toggle" data-password-toggle="reg-confirm-password" aria-label="Show password">
+          <input
+            type="password"
+            id="reg-confirm-password"
+            name="confirm_password"
+            class="form-control"
+            placeholder="Re-enter your password"
+            minlength="8"
+            required
+            autocomplete="new-password"
+          />
+          <button
+            type="button"
+            class="password-toggle"
+            data-password-toggle="reg-confirm-password"
+            aria-label="Show password"
+          >
             {{ icon('eye', 18) }}
           </button>
         </div>
       </div>
 
-      <button type="submit" class="btn btn-primary auth-submit-btn" id="register-submit-btn">
+      <button
+        type="submit"
+        class="btn btn-primary auth-submit-btn"
+        id="register-submit-btn"
+      >
         Register {{ icon('check', 17) }}
       </button>
     </form>
@@ -68,8 +160,6 @@
     </p>
   </div>
 </section>
-{% endblock %}
-
-{% block extra_js %}
+{% endblock %} {% block extra_js %}
 <script src="{{ url_for('static', filename='js/auth.js') }}"></script>
 {% endblock %}
