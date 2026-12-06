@@ -1,99 +1,153 @@
 
+<div align="center">
 
-# PATHMATE — Your Future, Your Path
+# PATHMATE
 
-\<p align="center">
-&#x20; \<strong>A personalized career guidance platform designed to help students discover their future.\</strong>
-\</p>
+### Your Future. Your Path.
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/Python-3776AB?style=for-the-badge\&logo=python\&logoColor=white)" alt="Python"/>
-&#x20; \<img src="[https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white](https://img.shields.io/badge/Flask-000000?style=for-the-badge\&logo=flask\&logoColor=white)" alt="Flask"/>
-&#x20; \<img src="[https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge\&logo=postgresql\&logoColor=white)" alt="PostgreSQL"/>
-&#x20; \<img src="[https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge\&logo=javascript\&logoColor=black)" alt="JavaScript"/>
-&#x20; \<img src="[https://img.shields.io/badge/AI-Gemini-8E75B2?style=for-the-badge](https://img.shields.io/badge/AI-Gemini-8E75B2?style=for-the-badge)" alt="Gemini AI"/>
-\</p>
+*A personalized career guidance platform for discovering possibilities, exploring opportunities, and shaping your future.*
 
-\<p align="center">
-&#x20; \<a href="[https://github.com/vardhanx1-lgtm/PATHMATE](https://github.com/vardhanx1-lgtm/PATHMATE)">Repository\</a> •
-&#x20; \<a href="#features">Features\</a> •
-&#x20; \<a href="#installation">Installation\</a> •
-&#x20; \<a href="#screenshots">Screenshots\</a>
-\</p>
+[![Python](https://img.shields.io/badge/Python-3.12+-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
+[![Flask](https://img.shields.io/badge/Flask-Web_Framework-202020?style=flat-square&logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-4169E1?style=flat-square&logo=postgresql&logoColor=white)](https://postgresql.org)
+[![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=flat-square&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+[![Gemini](https://img.shields.io/badge/Gemini-AI_Assistant-8E75B2?style=flat-square&logo=googlegemini&logoColor=white)](https://ai.google.dev/)
+
+[Explore Repository](https://github.com/vardhanx1-lgtm/PATHMATE) · [Report an Issue](https://github.com/vardhanx1-lgtm/PATHMATE/issues)
+
+</div>
 
 ---
 
-## Overview
+## ◈ About
 
-**PATHMATE** is a career guidance platform built to help students explore career opportunities, identify suitable fields, and make informed decisions about their academic and professional futures.
+PATHMATE is a career guidance platform designed to help students navigate the journey from academic interests to career opportunities.
 
-With personalized interest matching, career exploration, college and scholarship discovery, and an AI-powered assistant, PATHMATE brings essential career guidance resources into one platform.
+It brings career exploration, interest-based recommendations, college discovery, scholarship information, and AI-powered guidance into a unified experience.
 
-## Screenshots
+The goal is simple: make career discovery more accessible, organized, and personalized.
 
-\<!-- Add real screenshots to docs/screenshots/ -->
+## ◈ Core Features
 
-| Homepage | Dashboard |
-| -------- | --------- |
-|          |           |
+| Feature | Description |
+|:--|:--|
+| <img src="https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/compass.svg" width="20" height="20" alt="Compass"/> **Career Exploration** | Explore career sectors and detailed career paths. |
+| <img src="https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/target.svg" width="20" height="20" alt="Target"/> **Interest Matching** | Discover career directions based on personal interests. |
+| <img src="https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/graduation-cap.svg" width="20" height="20" alt="Graduation cap"/> **College Discovery** | Explore colleges and potential academic opportunities. |
+| <img src="https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/award.svg" width="20" height="20" alt="Award"/> **Scholarship Discovery** | Find scholarship opportunities for students. |
+| <img src="https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/sparkles.svg" width="20" height="20" alt="Sparkles"/> **Orbit AI** | Get AI-assisted answers to career-related questions. |
+| <img src="https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/bookmark.svg" width="20" height="20" alt="Bookmark"/> **Saved Items** | Keep track of saved careers, colleges, and scholarships. |
+| <img src="https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/shield-check.svg" width="20" height="20" alt="Shield"/> **Authentication** | User accounts with email OTP verification. |
+| <img src="https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/moon.svg" width="20" height="20" alt="Moon"/> **Theme System** | Dark and light appearance modes. |
 
-| Career Exploration | Orbit AI |
-| ------------------ | -------- |
-|                    |          |
+## ◈ Technology Stack
 
-## Features
+| Layer | Technologies |
+|:--|:--|
+| Backend | Python, Flask |
+| Frontend | HTML5, CSS3, JavaScript |
+| Database | PostgreSQL, Neon |
+| ORM | SQLAlchemy |
+| Database Migrations | Alembic |
+| AI Integration | Google Gemini API |
+| Email Service | Brevo API |
+| Testing | Pytest |
+| Version Control | Git, GitHub |
 
-- **Personalized Career Exploration** — Discover careers and sectors based on your interests.
-- **Interest Questionnaire** — Explore potential career paths through interest-based matching.
-- **College Discovery** — Explore colleges and find suitable options.
-- **Scholarship Discovery** — Browse scholarship opportunities.
-- **Orbit AI** — AI-powered assistant for career-related questions.
-- **Saved Items** — Save careers, colleges, and scholarships for later.
-- **User Authentication** — Account registration, login, and email OTP verification.
-- **Personalized Dashboard** — Access career guidance features from a unified dashboard.
-- **Theme Customization** — Dark and light modes.
+## ◈ Architecture
 
-## Tech Stack
+```text
+PATHMATE
+│
+├── Application Layer
+│   ├── Flask Routes
+│   ├── Authentication
+│   └── Application Factory
+│
+├── Service Layer
+│   ├── Career Matching
+│   ├── College Matching
+│   ├── Scholarship Matching
+│   ├── Email Service
+│   └── Orbit AI
+│
+├── Data Layer
+│   ├── SQLAlchemy Models
+│   ├── PostgreSQL
+│   ├── Alembic Migrations
+│   └── Seed Data
+│
+└── Presentation Layer
+    ├── Jinja Templates
+    ├── CSS
+    ├── JavaScript
+    └── SVG Icons
+```
 
-| Technology        | Purpose                   |
-| ----------------- | ------------------------- |
-| Python            | Backend programming       |
-| Flask             | Web application framework |
-| HTML5             | Page structure            |
-| CSS3              | Styling and responsive UI |
-| JavaScript        | Frontend interactions     |
-| PostgreSQL        | Relational database       |
-| SQLAlchemy        | Database ORM              |
-| Alembic           | Database migrations       |
-| Google Gemini API | Orbit AI                  |
-| Brevo API         | Email delivery            |
-| Pytest            | Automated testing         |
-
-## Project Structure
+## ◈ Project Structure
 
 ```text
 PATHMATE/
 ├── app/
-│   ├── models/       # Database models
-│   ├── routes/       # Application routes
-│   ├── services/     # Business logic
-│   ├── static/       # CSS, JavaScript, images
-│   └── templates/    # HTML templates
-├── migrations/       # Database migrations
-├── seed/             # Seed data
-├── tests/            # Automated tests
-├── .env.example      # Environment template
+│   ├── models/          # Database models
+│   ├── routes/          # Flask routes
+│   ├── services/        # Core business logic
+│   ├── static/
+│   │   ├── css/         # Stylesheets
+│   │   ├── js/          # Frontend scripts
+│   │   └── images/      # Visual assets
+│   └── templates/       # Jinja HTML templates
+│
+├── migrations/           # Alembic migrations
+├── seed/                 # Dataset and seed scripts
+├── tests/                # Automated test suite
+│
+├── .env.example          # Environment template
 ├── .gitignore
 ├── requirements.txt
 ├── run.py
 └── README.md
 ```
 
-## Installation
+## ◈ Roadmap
+
+PATHMATE is being developed iteratively, with a focus on functionality, reliability, and a polished user experience.
+
+```mermaid
+flowchart TD
+    A["Foundation & Core UI"] --> B["Career Discovery"]
+    B --> C["Authentication & User Profiles"]
+    C --> D["Interest Matching"]
+    D --> E["Orbit AI Integration"]
+    E --> F["PostgreSQL & Testing"]
+    F --> G["UI Refinement"]
+    G --> H["Cloud Deployment"]
+
+    classDef completed fill:#263B32,stroke:#8BAF9A,color:#E5F3E9
+    classDef ongoing fill:#34352B,stroke:#B6AD7A,color:#F5F0D7
+    classDef future fill:#252D3B,stroke:#8298BC,color:#E3ECFA
+
+    class A,B,C,D,E,F completed
+    class G ongoing
+    class H future
+```
+
+| Milestone | Status |
+|:--|:--:|
+| Core platform and UI | Complete |
+| Career, college, and scholarship discovery | Complete |
+| Authentication and user profiles | Complete |
+| Orbit AI integration | Complete |
+| PostgreSQL integration | Complete |
+| Automated testing | Complete |
+| UI refinement | In progress |
+| Public cloud deployment | Planned |
+
+## ◈ Getting Started
 
 ### Prerequisites
 
-- Python
+- Python 3.12+
 - Git
 - PostgreSQL database
 
@@ -124,71 +178,66 @@ pip install -r requirements.txt
 
 ### 4. Configure environment variables
 
-Create a local `.env` file from the example:
-
 ```bash
 cp .env.example .env
 ```
 
-Configure the required database, email, AI, and application settings in `.env`.
+Configure your database, application secret, email provider, and AI provider credentials in `.env`.
 
-**Never commit your `.env` file or expose API keys.**
+> **Security Notice:** Never commit `.env` files, API keys, database credentials, or other sensitive information.
 
 ### 5. Apply database migrations
 
-Run the database migration command configured for the project.
+```bash
+flask db upgrade
+```
 
-### 6. Start the application
+### 6. Run the application
 
 ```bash
 python run.py
 ```
 
-Open the local application URL shown in your terminal.
+Open the local URL displayed in the terminal.
 
-## Testing
+## ◈ Testing
 
-Run the test suite:
+Run the automated test suite:
 
 ```bash
 pytest
 ```
 
-## Environment Configuration
+## ◈ Environment Variables
 
-The `.env.example` file contains the environment variable names required by PATHMATE.
+Use `.env.example` as the configuration reference.
 
-Configure your own credentials for:
+| Configuration | Purpose |
+|:--|:--|
+| `DATABASE_URL` | Database connection |
+| `SECRET_KEY` | Flask session security |
+| `BREVO_API_KEY` | Email delivery |
+| `ORBIT_AI_MODEL` | AI model configuration |
+| `ORBIT_AI_BASE_URL` | AI provider endpoint |
 
-- Database connection
-- Application secret key
-- Brevo email API
-- Google Gemini API
+Actual variable names and required settings should follow the project's `.env.example`.
 
-Do not publish real credentials.
+## ◈ License
 
-## Roadmap
+PATHMATE is intended to be released under the **MIT License**. See `LICENSE` for the license terms.
 
-- [x] Core career guidance platform
-- [x] Career, college, and scholarship exploration
-- [x] Orbit AI integration
-- [x] PostgreSQL database integration
-- [x] Automated tests
-- [ ] Public deployment
-- [ ] Further UI improvements
-
-## License
-
-This project is distributed under the license specified in the `LICENSE` file.
-
-## Author
+## ◈ Author
 
 **Vardhan**
 
-GitHub: [@vardhanx1-lgtm](https://github.com/vardhanx1-lgtm)
+[GitHub Profile](https://github.com/vardhanx1-lgtm)
 
 ---
 
-\<p align="center">
-&#x20; \<strong>PATHMATE — Your Future, Your Path.\</strong>
-\</p>
+<div align="center">
+
+### PATHMATE
+
+*Discover your interests. Explore your options. Shape your future.*
+
+</div>
