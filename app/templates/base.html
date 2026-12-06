@@ -49,7 +49,68 @@
 
   <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
 
+  <!-- Global Custom Selection Modal (shared across all pages) -->
+  <div
+    id="custom-select-modal"
+    class="modal-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="custom-select-modal-title"
+    aria-describedby="custom-select-modal-subtitle"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog select-modal-dialog district-modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 id="custom-select-modal-title" style="margin:0;font-size:1.3rem;">Select Option</h2>
+          <p id="custom-select-modal-subtitle" class="select-modal-subtitle district-modal-subtitle"></p>
+        </div>
+        <button type="button" class="btn btn-ghost btn-icon" data-modal-close aria-label="Close selection popup">
+          {{ icon('x', 19) }}
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div id="custom-select-controls" class="select-modal-controls district-modal-controls">
+          <div id="custom-select-search-wrap" class="select-search-wrap district-search-wrap">
+            <label for="custom-select-search-input" class="sr-only">Search options</label>
+            {{ icon('search', 16) }}
+            <input
+              type="search"
+              id="custom-select-search-input"
+              class="form-control select-search-input district-search-input"
+              placeholder="Search options..."
+              autocomplete="off"
+            >
+            <button
+              type="button"
+              id="custom-select-search-clear"
+              class="btn btn-ghost btn-sm directory-search-clear"
+              aria-label="Clear search"
+              style="display:none;"
+            >
+              {{ icon('x', 14) }}
+            </button>
+          </div>
+          <span id="custom-select-count-badge" class="badge badge-accent">0 options</span>
+        </div>
+
+        <div id="custom-select-grid" class="select-option-grid district-grid" role="listbox" aria-label="Options"></div>
+        <div id="custom-select-empty" class="select-empty district-empty" style="display:none;">No matching options found.</div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost btn-sm" id="custom-select-clear-btn">Clear Selection</button>
+        <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
+          <button type="button" class="btn btn-secondary btn-sm" id="custom-select-cancel-btn" data-modal-close>Cancel</button>
+          <button type="button" class="btn btn-primary btn-sm" id="custom-select-apply-btn">Apply</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script src="{{ url_for('static', filename='js/core.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/custom-select.js') }}"></script>
   <script src="{{ url_for('static', filename='js/animations.js') }}"></script>
   {% block extra_js %}{% endblock %}
 </body>

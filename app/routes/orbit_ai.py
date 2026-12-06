@@ -55,7 +55,18 @@ def send_message():
 
     ok, data, status = process_orbit_message(current_user, prompt, conv_id)
     if not ok:
-        return jsonify({"ok": False, "error": data.get("error", "Orbit AI error.")}), status
+        err_body = {
+            "ok": False,
+            "error": data.get("error", "Orbit AI error."),
+            "retryable": bool(data.get("retryable", False)),
+        }
+        if data.get("retry_after") is not None:
+            err_body["retry_after"] = data["retry_after"]
+        resp = jsonify(err_body)
+        resp.status_code = status
+        if data.get("retry_after") is not None:
+            resp.headers["Retry-After"] = str(data["retry_after"])
+        return resp
     return jsonify({"ok": True, **data}), status
 
 

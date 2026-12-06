@@ -7,6 +7,7 @@ document.addEventListener("DOMContentLoaded", function () {
   var messagesEl = document.getElementById("orbit-messages");
   var errorBanner = document.getElementById("orbit-error-banner");
   var errorTextEl = document.getElementById("orbit-error-text");
+  var errorRetryBtn = document.getElementById("orbit-retry-btn");
   var errorDismissBtn = document.getElementById("orbit-error-dismiss");
   var threadList = document.getElementById("orbit-thread-list");
   var sessionCountEl = document.getElementById("orbit-session-count");
@@ -19,25 +20,46 @@ document.addEventListener("DOMContentLoaded", function () {
   var confirmAcceptBtn = document.getElementById("orbit-confirm-accept");
   var confirmTitleEl = document.getElementById("orbit-confirm-title");
   var confirmMsgEl = document.getElementById("orbit-confirm-message");
+  var isSubmitting = false;
+  var lastFailedRequest = null;
 
   if (!form || !messagesEl) return;
 
-  function showError(msg) {
+  function showError(msg, canRetry) {
     if (!errorBanner) return;
     if (errorTextEl) {
       errorTextEl.textContent = msg;
     } else {
       errorBanner.textContent = msg;
     }
+    if (errorRetryBtn) {
+      errorRetryBtn.style.display = canRetry && lastFailedRequest ? "inline-flex" : "none";
+    }
     errorBanner.style.display = "flex";
   }
 
   function hideError() {
     if (errorBanner) errorBanner.style.display = "none";
+    if (errorRetryBtn) errorRetryBtn.style.display = "none";
   }
 
   if (errorDismissBtn) {
-    errorDismissBtn.addEventListener("click", hideError);
+    errorDismissBtn.addEventListener("click", function () {
+      lastFailedRequest = null;
+      hideError();
+    });
+  }
+
+  if (errorRetryBtn) {
+    errorRetryBtn.addEventListener("click", function () {
+      if (isSubmitting || !lastFailedRequest) return;
+      var pending = lastFailedRequest;
+      lastFailedRequest = null;
+      submitPrompt(pending.prompt, {
+        reuseUserBubble: pending.userBubble,
+        convId: pending.convId,
+      });
+    });
   }
 
   function autoResizeInput() {
@@ -375,6 +397,8 @@ document.addEventListener("DOMContentLoaded", function () {
     var res = await window.PATHMATE.apiFetch("/api/orbit-ai/conversations/" + convId);
     messagesEl.innerHTML = "";
     var msgs = res.messages || [];
+    lastFailedRequest = null;
+    hideError();
     if (!msgs.length) {
       renderEmptyChatState("This session has no messages yet. Ask a career or education question below.");
     } else {
@@ -385,15 +409,32 @@ document.addEventListener("DOMContentLoaded", function () {
     setActiveConvId(res.conversation.id, res.conversation.title);
   }
 
-  async function submitPrompt(promptText) {
+  function setComposerBusy(busy) {
+    isSubmitting = Boolean(busy);
+    sendBtn.disabled = isSubmitting;
+    if (newBtn) newBtn.disabled = isSubmitting;
+    if (clearBtn) clearBtn.disabled = isSubmitting;
+    messagesEl.querySelectorAll(".js-orbit-starter").forEach(function (btn) {
+      btn.disabled = isSubmitting;
+    });
+  }
+
+  async function submitPrompt(promptText, opts) {
+    if (isSubmitting) return;
+    var options = opts || {};
     var prompt = (promptText || "").trim();
     if (!prompt) return;
 
     hideError();
-    appendBubble("user", prompt);
-    input.value = "";
-    autoResizeInput();
-    sendBtn.disabled = true;
+    lastFailedRequest = null;
+
+    var userBubble = options.reuseUserBubble || appendBubble("user", prompt);
+    var targetConvId = options.convId !== undefined ? options.convId : getActiveConvId();
+    if (!options.reuseUserBubble) {
+      input.value = "";
+      autoResizeInput();
+    }
+    setComposerBusy(true);
 
     var loadingBubble = document.createElement("div");
     loadingBubble.className = "chat-bubble chat-bubble--assistant orbit-loading-bubble";
@@ -408,7 +449,7 @@ document.addEventListener("DOMContentLoaded", function () {
         method: "POST",
         body: JSON.stringify({
           prompt: prompt,
-          conversation_id: getActiveConvId(),
+          conversation_id: targetConvId,
         }),
       });
       loadingBubble.remove();
@@ -417,9 +458,22 @@ document.addEventListener("DOMContentLoaded", function () {
       setActiveConvId(res.conversation_id, res.title);
     } catch (err) {
       loadingBubble.remove();
-      showError(err.message || "Orbit AI could not respond right now.");
+      var payload = (err && err.payload) || {};
+      var isNetworkOrTransient =
+        typeof payload.retryable === "boolean"
+          ? payload.retryable
+          : !err.status || err.status >= 500;
+      lastFailedRequest = {
+        prompt: prompt,
+        convId: targetConvId,
+        userBubble: userBubble,
+      };
+      var msg =
+        (err && err.message) ||
+        "Unable to connect to Orbit AI. Please check your connection and try again.";
+      showError(msg, isNetworkOrTransient);
     } finally {
-      sendBtn.disabled = false;
+      setComposerBusy(false);
       input.focus();
     }
   }
@@ -508,10 +562,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (newBtn) {
     newBtn.addEventListener("click", async function () {
+      if (isSubmitting) return;
       try {
         var res = await window.PATHMATE.apiFetch(newBtn.getAttribute("data-new-url"), {
           method: "POST",
         });
+        lastFailedRequest = null;
+        hideError();
         var conv = res.conversation;
         renderEmptyChatState("New session started. Ask me about career paths, study plans, certifications, colleges, or scholarships!");
         upsertSidebarThread(conv.id, conv.title);

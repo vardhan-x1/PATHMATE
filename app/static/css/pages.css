@@ -834,16 +834,19 @@
   text-decoration: underline;
 }
 
+.select-modal-dialog,
 .district-modal-dialog {
   max-width: 680px;
 }
 
+.select-modal-subtitle,
 .district-modal-subtitle {
   margin: 0.2rem 0 0;
   font-size: 0.9rem;
   color: var(--text-muted);
 }
 
+.select-modal-controls,
 .district-modal-controls {
   display: flex;
   flex-wrap: wrap;
@@ -853,6 +856,7 @@
   margin-bottom: 1rem;
 }
 
+.select-search-wrap,
 .district-search-wrap {
   position: relative;
   flex: 1 1 260px;
@@ -860,6 +864,7 @@
   align-items: center;
 }
 
+.select-search-wrap > .icon,
 .district-search-wrap > .icon {
   position: absolute;
   left: 0.85rem;
@@ -867,17 +872,21 @@
   pointer-events: none;
 }
 
+.select-search-input,
 .district-search-input {
   padding-left: 2.4rem;
   padding-right: 2.3rem;
 }
 
+.select-search-input::-webkit-search-decoration,
+.select-search-input::-webkit-search-cancel-button,
 .district-search-input::-webkit-search-decoration,
 .district-search-input::-webkit-search-cancel-button {
   -webkit-appearance: none;
   appearance: none;
 }
 
+.select-option-grid,
 .district-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
@@ -887,6 +896,7 @@
   padding: 0.15rem;
 }
 
+.select-option,
 .district-option {
   display: flex;
   align-items: center;
@@ -906,18 +916,21 @@
     color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
-.district-option:hover {
+.select-option:hover:not(:disabled),
+.district-option:hover:not(:disabled) {
   border-color: var(--accent-primary);
   background: var(--bg-card-hover);
   color: var(--text-primary);
 }
 
+.select-option:focus-visible,
 .district-option:focus-visible {
   outline: none;
   border-color: var(--accent-primary);
   box-shadow: var(--shadow-focus);
 }
 
+.select-option.is-selected,
 .district-option.is-selected {
   border-color: var(--accent-primary);
   background: var(--bg-pill);
@@ -925,6 +938,13 @@
   font-weight: 600;
 }
 
+.select-option:disabled,
+.district-option:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.select-option-dot,
 .district-option-dot {
   width: 10px;
   height: 10px;
@@ -934,18 +954,21 @@
   transition: background-color var(--transition-fast), border-color var(--transition-fast);
 }
 
+.select-option.is-selected .select-option-dot,
 .district-option.is-selected .district-option-dot {
   background: var(--accent-primary);
   border-color: var(--accent-primary);
   box-shadow: 0 0 0 2px var(--bg-pill);
 }
 
+.select-option-name,
 .district-option-name {
   min-width: 0;
-  overflow-wrap: normal;
+  overflow-wrap: break-word;
   word-break: normal;
 }
 
+.select-empty,
 .district-empty {
   padding: 1.5rem 1rem;
   text-align: center;
@@ -956,10 +979,12 @@
 }
 
 @media (max-width: 560px) {
+  .select-option-grid,
   .district-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.45rem;
   }
+  .select-option,
   .district-option {
     padding: 0.65rem 0.85rem;
     font-size: 0.88rem;

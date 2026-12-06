@@ -179,3 +179,24 @@ def test_database_url_normalization_and_engine_options(monkeypatch):
     assert opts_auto_ssl["pool_pre_ping"] is True
     assert opts_auto_ssl["pool_recycle"] == 300
     assert opts_auto_ssl["connect_args"] == {"sslmode": "require"}
+
+
+def test_global_custom_select_modal_rendered_on_all_pages(app, client):
+    from tests.conftest import create_user, login_user_client
+
+    with app.app_context():
+        create_user("SelectStudent", "select@example.com", "Password123!")
+    login_user_client(client, "select@example.com", "Password123!")
+
+    pages_with_selects = (
+        "/colleges",
+        "/scholarships",
+        "/interests",
+        "/sectors/computer-science-it",
+        "/profile",
+    )
+    for path in pages_with_selects:
+        html = client.get(path).data.decode("utf-8")
+        assert 'id="custom-select-modal"' in html
+        assert "custom-select.js" in html
+        assert '<select ' in html

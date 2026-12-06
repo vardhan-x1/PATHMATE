@@ -94,37 +94,173 @@ def test_orbit_ai_handles_gemini_error_statuses_without_logging_key(app, client,
     app.config["ORBIT_AI_API_KEY"] = secret_key
     app.config["ORBIT_AI_MODEL"] = "gemini-3.5-flash-lite"
 
+    sleep_delays = []
+    monkeypatch.setattr("app.services.orbit_ai._sleep_backoff", lambda s: sleep_delays.append(s))
+
     cases = [
-        (400, 400, "INVALID_ARGUMENT", "Bad payload", "rephrase"),
-        (401, 502, "UNAUTHENTICATED", "API key invalid", "authorization"),
-        (403, 502, "PERMISSION_DENIED", "Access denied", "authorization"),
-        (404, 502, "NOT_FOUND", "Model not found", "unavailable"),
-        (429, 429, "RESOURCE_EXHAUSTED", "Quota exceeded", "rate limits"),
-        (503, 503, "UNAVAILABLE", "High demand", "high demand"),
+        (400, 400, "INVALID_ARGUMENT", "Bad payload", "rephrase", False, 1),
+        (401, 502, "UNAUTHENTICATED", "API key invalid", "authorization", False, 1),
+        (403, 502, "PERMISSION_DENIED", "Access denied", "permission", False, 1),
+        (404, 502, "NOT_FOUND", "Model not found", "unavailable", False, 1),
+        (429, 429, "RESOURCE_EXHAUSTED", "Rate limit exceeded", "rate limits", True, 3),
+        (429, 429, "RESOURCE_EXHAUSTED", "You exceeded your current quota, check billing", "quota limit", False, 1),
+        (500, 502, "INTERNAL", "Internal backend fault", "internal error", True, 3),
+        (503, 503, "UNAVAILABLE", "Service overloaded", "overloaded", True, 3),
     ]
 
-    for provider_code, expected_http, err_status, err_msg, expected_hint in cases:
-        def fake_err_post(url, headers=None, json=None, timeout=20, _code=provider_code, _st=err_status, _msg=err_msg):
+    for provider_code, expected_http, err_status, err_msg, expected_hint, expected_retryable, expected_calls in cases:
+        calls = []
+        sleep_delays.clear()
+
+        def fake_err_post(
+            url, headers=None, json=None, timeout=18,
+            _code=provider_code, _st=err_status, _msg=err_msg, _calls=calls,
+        ):
+            _calls.append(1)
             mock_resp = MagicMock()
             mock_resp.status_code = _code
+            mock_resp.headers = {}
             mock_resp.json.return_value = {"error": {"code": _code, "status": _st, "message": _msg}}
             return mock_resp
 
         monkeypatch.setattr("app.services.orbit_ai.requests.post", fake_err_post)
         caplog.clear()
+        user_prompt = "What career skills should I learn?"
         with caplog.at_level("ERROR"):
             resp = client.post(
                 "/api/orbit-ai/message",
-                json={"prompt": "What career skills should I learn?"},
+                json={"prompt": user_prompt},
                 headers={"X-CSRFToken": csrf},
             )
         assert resp.status_code == expected_http
+        assert len(calls) == expected_calls
         payload = resp.get_json()
         assert payload["ok"] is False
+        assert payload["retryable"] is expected_retryable
         assert expected_hint in payload["error"].lower()
         assert secret_key not in caplog.text
         assert secret_key not in payload["error"]
+        assert user_prompt not in caplog.text
         assert err_msg in caplog.text
+        assert "timestamp=" in caplog.text
+        assert "duration_ms=" in caplog.text
+        assert "error_type=" in caplog.text
+
+
+def test_orbit_ai_transient_backoff_recovery_retry_after_timeout_and_network(app, client, monkeypatch, caplog):
+    import requests as req_lib
+
+    with app.app_context():
+        create_user()
+    csrf = login_user_client(client)
+
+    app.config["ORBIT_AI_PROVIDER"] = "gemini"
+    app.config["ORBIT_AI_API_KEY"] = "test-orbit-key"
+    app.config["ORBIT_AI_MODEL"] = "gemini-3.5-flash-lite"
+
+    sleep_delays = []
+    monkeypatch.setattr("app.services.orbit_ai._sleep_backoff", lambda s: sleep_delays.append(s))
+
+    # 1. Transient 503 followed by 200 succeeds after backoff without duplicate conversation messages
+    attempts = []
+
+    def fake_recovering_post(url, headers=None, json=None, timeout=18):
+        attempts.append(1)
+        mock_resp = MagicMock()
+        mock_resp.headers = {}
+        if len(attempts) == 1:
+            mock_resp.status_code = 503
+            mock_resp.json.return_value = {"error": {"code": 503, "status": "UNAVAILABLE", "message": "Overloaded"}}
+            return mock_resp
+        mock_resp.status_code = 200
+        mock_resp.json.return_value = {
+            "candidates": [{"content": {"parts": [{"text": "Recovered successfully with Python advice."}]}}]
+        }
+        return mock_resp
+
+    monkeypatch.setattr("app.services.orbit_ai.requests.post", fake_recovering_post)
+    ok = client.post(
+        "/api/orbit-ai/message",
+        json={"prompt": "What Python skills matter for AI engineering?"},
+        headers={"X-CSRFToken": csrf},
+    )
+    assert ok.status_code == 200
+    assert len(attempts) == 2
+    assert len(sleep_delays) == 1
+    assert sleep_delays[0] == 0.5
+    conv_id = ok.get_json()["conversation_id"]
+    with app.app_context():
+        assert OrbitMessage.query.filter_by(conversation_id=conv_id).count() == 2
+
+    # 2. Large Retry-After header (>= 5s) does not block worker sleeping; returns Retry-After cleanly
+    sleep_delays.clear()
+
+    def fake_retry_after_post(url, headers=None, json=None, timeout=18):
+        mock_resp = MagicMock()
+        mock_resp.status_code = 429
+        mock_resp.headers = {"Retry-After": "12"}
+        mock_resp.json.return_value = {
+            "error": {"code": 429, "status": "RESOURCE_EXHAUSTED", "message": "Too many requests per minute"}
+        }
+        return mock_resp
+
+    monkeypatch.setattr("app.services.orbit_ai.requests.post", fake_retry_after_post)
+    ra_resp = client.post(
+        "/api/orbit-ai/message",
+        json={"prompt": "What Python projects should I build?", "conversation_id": conv_id},
+        headers={"X-CSRFToken": csrf},
+    )
+    assert ra_resp.status_code == 429
+    assert sleep_delays == []
+    assert ra_resp.headers.get("Retry-After") == "12"
+    assert ra_resp.get_json()["retry_after"] == 12
+    assert ra_resp.get_json()["retryable"] is True
+    assert "12 seconds" in ra_resp.get_json()["error"]
+
+    # 3. Timeout returns HTTP 504 with accurate timeout message and bounded retries
+    sleep_delays.clear()
+    timeout_calls = []
+
+    def fake_timeout_post(url, headers=None, json=None, timeout=18):
+        timeout_calls.append(1)
+        raise req_lib.Timeout("Read timed out")
+
+    monkeypatch.setattr("app.services.orbit_ai.requests.post", fake_timeout_post)
+    caplog.clear()
+    with caplog.at_level("ERROR"):
+        to_resp = client.post(
+            "/api/orbit-ai/message",
+            json={"prompt": "Suggest data engineering certifications.", "conversation_id": conv_id},
+            headers={"X-CSRFToken": csrf},
+        )
+    assert to_resp.status_code == 504
+    assert len(timeout_calls) == 2
+    assert "timed out" in to_resp.get_json()["error"].lower()
+    assert to_resp.get_json()["retryable"] is True
+    assert "status=TIMEOUT" in caplog.text
+
+    # 4. Network ConnectionError returns HTTP 503 with connection message and preserves existing history
+    net_calls = []
+
+    def fake_net_post(url, headers=None, json=None, timeout=18):
+        net_calls.append(1)
+        raise req_lib.ConnectionError("Connection reset")
+
+    monkeypatch.setattr("app.services.orbit_ai.requests.post", fake_net_post)
+    caplog.clear()
+    with caplog.at_level("ERROR"):
+        net_resp = client.post(
+            "/api/orbit-ai/message",
+            json={"prompt": "Suggest cybersecurity certifications.", "conversation_id": conv_id},
+            headers={"X-CSRFToken": csrf},
+        )
+    assert net_resp.status_code == 503
+    assert len(net_calls) == 3
+    assert "network" in net_resp.get_json()["error"].lower()
+    assert net_resp.get_json()["retryable"] is True
+    assert "status=NETWORK_ERROR" in caplog.text
+    with app.app_context():
+        assert OrbitMessage.query.filter_by(conversation_id=conv_id).count() == 2
 
 
 def test_orbit_ai_rate_limiting(app, client, monkeypatch):
