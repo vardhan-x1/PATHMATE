@@ -30,7 +30,7 @@ def test_deterministic_interest_matching_cs_and_healthcare(app, client):
     )
     assert cs_resp.status_code == 200
     results = cs_resp.get_json()["results"]
-    assert len(results) == 10
+    assert len(results) == 15
     assert results[0]["sector_slug"] == "computer-science-it"
     assert 0 <= results[0]["score"] <= 100
     assert results[0]["reasons"]
@@ -55,10 +55,30 @@ def test_deterministic_interest_matching_cs_and_healthcare(app, client):
     med_results = med_resp.get_json()["results"]
     assert med_results[0]["sector_slug"] == "healthcare-medicine"
 
+    # Aviation & Aerospace profile (new sector integration check)
+    aero_resp = client.post(
+        "/api/interests/evaluate",
+        json={
+            "education_level": "Class 12 / Higher Secondary",
+            "current_qualification": "MPC",
+            "preferred_subjects": ["Physics", "Mathematics"],
+            "favorite_subject": "Physics",
+            "interests": ["Aviation & Space", "Science"],
+            "work_hours": ["8 hours", "Emergency/on-call work acceptable"],
+            "stress_tolerance": "High",
+            "work_environments": ["Airfield / Flight Ops", "Laboratory"],
+            "salary_expectations": ["₹10–18 LPA (High Growth Preference)"],
+        },
+        headers={"X-CSRFToken": csrf},
+    )
+    assert aero_resp.status_code == 200
+    aero_results = aero_resp.get_json()["results"]
+    assert aero_results[0]["sector_slug"] == "aviation-aerospace-space-exploration"
+
     # Persistence verified
     with app.app_context():
         saved = InterestQuestionnaire.query.filter_by(user_id=user_id).all()
-        assert len(saved) == 2
+        assert len(saved) == 3
 
 
 def test_interest_validation_rejects_incomplete_payload(app, client):

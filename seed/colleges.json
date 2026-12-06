@@ -1207,7 +1207,9 @@
       "electrical-electronics-engineering",
       "civil-engineering-construction",
       "ai-engineer",
-      "data-scientist"
+      "data-scientist",
+      "aviation-aerospace-space-exploration",
+      "aerospace-engineer"
     ],
     "annual_fee_min": 210000,
     "annual_fee_max": 250000,
@@ -1272,7 +1274,9 @@
       "mechanical-engineering",
       "civil-engineering-construction",
       "art-design",
-      "science-research"
+      "science-research",
+      "aviation-aerospace-space-exploration",
+      "aerospace-engineer"
     ],
     "annual_fee_min": 210000,
     "annual_fee_max": 260000,
@@ -1301,7 +1305,9 @@
       "computer-science-it",
       "mechanical-engineering",
       "electrical-electronics-engineering",
-      "science-research"
+      "science-research",
+      "aviation-aerospace-space-exploration",
+      "aerospace-engineer"
     ],
     "annual_fee_min": 210000,
     "annual_fee_max": 250000,
@@ -1332,7 +1338,11 @@
       "agriculture-environmental-sciences",
       "art-design",
       "mechanical-engineering",
-      "law-public-services"
+      "law-public-services",
+      "architecture-urban-planning",
+      "aviation-aerospace-space-exploration",
+      "aerospace-engineer",
+      "licensed-architect"
     ],
     "annual_fee_min": 210000,
     "annual_fee_max": 250000,
@@ -1361,7 +1371,9 @@
       "civil-engineering-construction",
       "computer-science-it",
       "electrical-electronics-engineering",
-      "art-design"
+      "art-design",
+      "architecture-urban-planning",
+      "licensed-architect"
     ],
     "annual_fee_min": 210000,
     "annual_fee_max": 250000,
@@ -1392,7 +1404,9 @@
       "electrical-electronics-engineering",
       "mechanical-engineering",
       "civil-engineering-construction",
-      "art-design"
+      "art-design",
+      "architecture-urban-planning",
+      "licensed-architect"
     ],
     "annual_fee_min": 140000,
     "annual_fee_max": 180000,
@@ -3072,7 +3086,10 @@
     ],
     "career_paths_json": [
       "art-design",
-      "civil-engineering-construction"
+      "civil-engineering-construction",
+      "architecture-urban-planning",
+      "licensed-architect",
+      "interior-spatial-architect"
     ],
     "annual_fee_min": 25000,
     "annual_fee_max": 65000,
@@ -3148,7 +3165,10 @@
     ],
     "career_paths_json": [
       "art-design",
-      "civil-engineering-construction"
+      "civil-engineering-construction",
+      "architecture-urban-planning",
+      "licensed-architect",
+      "urban-regional-planner"
     ],
     "annual_fee_min": 90000,
     "annual_fee_max": 140000,
@@ -3173,7 +3193,10 @@
     ],
     "career_paths_json": [
       "art-design",
-      "civil-engineering-construction"
+      "civil-engineering-construction",
+      "architecture-urban-planning",
+      "licensed-architect",
+      "urban-regional-planner"
     ],
     "annual_fee_min": 90000,
     "annual_fee_max": 130000,
@@ -3225,7 +3248,10 @@
     ],
     "career_paths_json": [
       "art-design",
-      "civil-engineering-construction"
+      "civil-engineering-construction",
+      "architecture-urban-planning",
+      "licensed-architect",
+      "urban-regional-planner"
     ],
     "annual_fee_min": 380000,
     "annual_fee_max": 460000,
@@ -3459,7 +3485,10 @@
     "career_paths_json": [
       "science-research",
       "computer-science-it",
-      "business-management"
+      "business-management",
+      "government-civil-services-public-administration",
+      "media-entertainment-communication",
+      "public-policy-analyst"
     ],
     "annual_fee_min": 12000,
     "annual_fee_max": 45000,
@@ -3645,7 +3674,9 @@
     "career_paths_json": [
       "science-research",
       "business-management",
-      "law-public-services"
+      "law-public-services",
+      "government-civil-services-public-administration",
+      "ias-officer"
     ],
     "annual_fee_min": 40000,
     "annual_fee_max": 55000,
@@ -3671,7 +3702,9 @@
     "career_paths_json": [
       "science-research",
       "law-public-services",
-      "business-management"
+      "business-management",
+      "government-civil-services-public-administration",
+      "ias-officer"
     ],
     "annual_fee_min": 18000,
     "annual_fee_max": 30000,
@@ -3946,5 +3979,536 @@
     "source": "INC & CMC Vellore Portal (https://www.cmch-vellore.ac.in/)",
     "verification_status": "institutional_reference",
     "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "School of Planning and Architecture (SPA) Bhopal",
+    "slug": "school-of-planning-and-architecture-spa-bhopal",
+    "state": "Madhya Pradesh",
+    "city": "Bhopal",
+    "location": "Bhopal, Madhya Pradesh",
+    "courses_json": [
+      "B.Arch",
+      "B.Plan",
+      "M.Arch",
+      "M.Plan",
+      "M.Des"
+    ],
+    "career_paths_json": [
+      "architecture-urban-planning",
+      "civil-engineering-construction",
+      "art-design",
+      "licensed-architect",
+      "urban-regional-planner"
+    ],
+    "annual_fee_min": 80000,
+    "annual_fee_max": 135000,
+    "college_type": "Government",
+    "admission_requirements": "JEE Main Paper 2A/2B via JoSAA & CSAB counselling (UG); GATE/CEED (PG)",
+    "description": "Centrally Funded Technical Institution (Institution of National Importance) under the Ministry of Education specializing in Architecture, Planning, and Design.",
+    "rating": 4.7,
+    "official_website": "https://www.spabhopal.ac.in",
+    "source": "SPA Bhopal Official Portal (https://www.spabhopal.ac.in)",
+    "verification_status": "institutional_reference",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "name": "Indian Institute of Mass Communication (IIMC), New Delhi",
+    "slug": "indian-institute-of-mass-communication-iimc-new-delhi",
+    "state": "Delhi",
+    "city": "New Delhi",
+    "location": "New Delhi, Delhi",
+    "courses_json": [
+      "MA in Media Business Studies",
+      "MA in Strategic Communication",
+      "PG Diploma in Journalism (English/Hindi)",
+      "PG Diploma in Radio & TV Journalism",
+      "PG Diploma in Advertising & Public Relations",
+      "PG Diploma in Digital Media"
+    ],
+    "career_paths_json": [
+      "media-entertainment-communication",
+      "multimedia-journalist",
+      "pr-communications-specialist",
+      "broadcast-podcast-producer"
+    ],
+    "annual_fee_min": 95000,
+    "annual_fee_max": 220000,
+    "college_type": "Autonomous",
+    "admission_requirements": "CUET-PG / IIMC e-counselling & interview guidelines as notified per cycle",
+    "description": "Premier autonomous public institution under the Ministry of Information and Broadcasting (Deemed to be University) offering journalism, strategic communication, and digital media programs.",
+    "rating": 4.8,
+    "official_website": "https://iimc.gov.in/",
+    "source": "IIMC Official Website (https://iimc.gov.in/)",
+    "verification_status": "institutional_reference",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "name": "Film and Television Institute of India (FTII), Pune",
+    "slug": "film-and-television-institute-of-india-ftii-pune",
+    "state": "Maharashtra",
+    "city": "Pune",
+    "location": "Pune, Maharashtra",
+    "courses_json": [
+      "MFA in Cinema (Direction & Screenplay Writing)",
+      "MFA in Cinema (Cinematography)",
+      "MFA in Cinema (Editing)",
+      "MFA in Cinema (Sound Recording & Sound Design)",
+      "PG Diploma in Screen Acting",
+      "PG Certificate in TV Direction & Electronic Cinematography"
+    ],
+    "career_paths_json": [
+      "media-entertainment-communication",
+      "film-documentary-director",
+      "cinematographer",
+      "film-video-editor",
+      "sound-designer-audio-engineer"
+    ],
+    "annual_fee_min": 60000,
+    "annual_fee_max": 125000,
+    "college_type": "Autonomous",
+    "admission_requirements": "FTII Joint Entrance Test (JET) Stage I written exam followed by Stage II orientation & interview",
+    "description": "India's flagship national film and television institute under the Ministry of Information and Broadcasting training directors, cinematographers, editors, sound designers, and actors.",
+    "rating": 4.9,
+    "official_website": "https://ftii.ac.in/",
+    "source": "FTII Official Website (https://ftii.ac.in/)",
+    "verification_status": "institutional_reference",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "name": "Satyajit Ray Film & Television Institute (SRFTI), Kolkata",
+    "slug": "satyajit-ray-film-and-television-institute-srfti-kolkata",
+    "state": "West Bengal",
+    "city": "Kolkata",
+    "location": "Kolkata, West Bengal",
+    "courses_json": [
+      "MFA in Cinema (Direction & Screenplay)",
+      "MFA in Cinema (Cinematography)",
+      "MFA in Cinema (Editing)",
+      "MFA in Cinema (Sound Recording & Design)",
+      "MFA in Animation Cinema",
+      "PG Diploma in Electronic & Digital Media (EDM)"
+    ],
+    "career_paths_json": [
+      "media-entertainment-communication",
+      "art-design",
+      "film-documentary-director",
+      "cinematographer",
+      "film-video-editor"
+    ],
+    "annual_fee_min": 65000,
+    "annual_fee_max": 120000,
+    "college_type": "Autonomous",
+    "admission_requirements": "All-India written entrance test, orientation assessment, and personal interview per official SRFTI prospectus",
+    "description": "National institute under the Ministry of Information and Broadcasting in Kolkata specializing in cinema crafts, animation cinema, and electronic & digital media.",
+    "rating": 4.8,
+    "official_website": "https://srfti.ac.in/",
+    "source": "SRFTI Official Website (https://srfti.ac.in/)",
+    "verification_status": "institutional_reference",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "name": "AJK Mass Communication Research Centre, Jamia Millia Islamia (JMI), New Delhi",
+    "slug": "ajk-mcrc-jamia-millia-islamia-new-delhi",
+    "state": "Delhi",
+    "city": "New Delhi",
+    "location": "New Delhi, Delhi",
+    "courses_json": [
+      "M.A. Mass Communication",
+      "M.A. Convergent Journalism",
+      "M.A. Development Communication",
+      "M.A. Visual Effects and Animation"
+    ],
+    "career_paths_json": [
+      "media-entertainment-communication",
+      "art-design",
+      "multimedia-journalist",
+      "film-documentary-director"
+    ],
+    "annual_fee_min": 55000,
+    "annual_fee_max": 95000,
+    "college_type": "Government",
+    "admission_requirements": "JMI Entrance Test, portfolio review, and personal interview",
+    "description": "Central university media research and production center widely known for postgraduate journalism, convergent media, development communication, and visual effects education.",
+    "rating": 4.7,
+    "official_website": "https://www.jmi.ac.in/aboutjamia/centres/mcrc/introduction",
+    "source": "Jamia Millia Islamia Official Website (https://www.jmi.ac.in/)",
+    "verification_status": "institutional_reference",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "name": "Asian College of Journalism (ACJ), Chennai",
+    "slug": "asian-college-of-journalism-acj-chennai",
+    "state": "Tamil Nadu",
+    "city": "Chennai",
+    "location": "Chennai, Tamil Nadu",
+    "courses_json": [
+      "PG Diploma in Journalism (Print, Broadcast, New Media)",
+      "PG Diploma in Business & Financial Journalism"
+    ],
+    "career_paths_json": [
+      "media-entertainment-communication",
+      "multimedia-journalist",
+      "broadcast-podcast-producer"
+    ],
+    "annual_fee_min": 420000,
+    "annual_fee_max": 580000,
+    "college_type": "Private",
+    "admission_requirements": "Bachelor's degree + ACJ Entrance Examination & Interview",
+    "description": "Dedicated postgraduate school of journalism in Chennai offering intensive multi-platform newsroom, broadcast, investigative, and business journalism training.",
+    "rating": 4.6,
+    "official_website": "http://www.asianmedia.org.in",
+    "source": "Asian College of Journalism Official Website (http://www.asianmedia.org.in)",
+    "verification_status": "institutional_reference",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "name": "Indian Institute of Space Science and Technology (IIST), Thiruvananthapuram",
+    "slug": "indian-institute-of-space-science-and-technology-iist-thiruvananthapuram",
+    "state": "Kerala",
+    "city": "Thiruvananthapuram",
+    "location": "Thiruvananthapuram, Kerala",
+    "courses_json": [
+      "B.Tech Aerospace Engineering",
+      "B.Tech Electronics & Communication Engineering (Avionics)",
+      "Dual Degree (B.Tech + M.S./M.Tech Space Sciences)",
+      "M.Tech Aerodynamics / Propulsion / Avionics"
+    ],
+    "career_paths_json": [
+      "aviation-aerospace-space-exploration",
+      "electrical-electronics-engineering",
+      "science-research",
+      "aerospace-engineer",
+      "avionics-engineer",
+      "spacecraft-propulsion-engineer"
+    ],
+    "annual_fee_min": 130000,
+    "annual_fee_max": 190000,
+    "college_type": "Government",
+    "admission_requirements": "JEE (Advanced) rank + separate IIST online admission portal registration (tuition waivers available by rank/CGPA/income)",
+    "description": "Deemed University under the Department of Space, Government of India, training engineers and scientists for aerospace, avionics, and ISRO space research.",
+    "rating": 4.9,
+    "official_website": "https://www.iist.ac.in",
+    "source": "IIST Official Portal (https://www.iist.ac.in)",
+    "verification_status": "institutional_reference",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "name": "Indira Gandhi Rashtriya Uran Akademi (IGRUA), Amethi",
+    "slug": "indira-gandhi-rashtriya-uran-akademi-igrua-amethi",
+    "state": "Uttar Pradesh",
+    "city": "Amethi (Fursatganj)",
+    "location": "Fursatganj, Amethi, Uttar Pradesh",
+    "courses_json": [
+      "Ab-initio to Commercial Pilot License (CPL)",
+      "B.Sc (Aviation) + CPL Integrated Pathway",
+      "DGCA Approved Flight & Instrument Rating Training"
+    ],
+    "career_paths_json": [
+      "aviation-aerospace-space-exploration",
+      "commercial-airline-pilot",
+      "flight-operations-officer"
+    ],
+    "annual_fee_min": 1800000,
+    "annual_fee_max": 3000000,
+    "college_type": "Autonomous",
+    "admission_requirements": "10+2 with Physics, Maths, English + IGRUA All-India Online Entrance, Pilot Aptitude Test, Interview & DGCA Class 1 Medical (approx ₹55 Lakh total CPL fee)",
+    "description": "Autonomous premier flying training academy under the Ministry of Civil Aviation in Uttar Pradesh offering DGCA-approved Commercial Pilot License training.",
+    "rating": 4.7,
+    "official_website": "https://igrua.gov.in",
+    "source": "IGRUA Official Portal (https://igrua.gov.in)",
+    "verification_status": "institutional_reference",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "name": "Madras Institute of Technology (MIT Campus, Anna University), Chennai",
+    "slug": "madras-institute-of-technology-mit-anna-university-chennai",
+    "state": "Tamil Nadu",
+    "city": "Chennai",
+    "location": "Chromepet, Chennai, Tamil Nadu",
+    "courses_json": [
+      "B.E. Aeronautical Engineering",
+      "B.E. Electronics & Communication Engineering",
+      "B.E. Mechanical Engineering",
+      "M.E. Aerospace Technology / Avionics"
+    ],
+    "career_paths_json": [
+      "aviation-aerospace-space-exploration",
+      "mechanical-engineering",
+      "electrical-electronics-engineering",
+      "aerospace-engineer",
+      "uav-drone-engineer"
+    ],
+    "annual_fee_min": 35000,
+    "annual_fee_max": 85000,
+    "college_type": "Government",
+    "admission_requirements": "TNEA Tamil Nadu Engineering Counselling (UG); GATE / CEETA-PG (PG)",
+    "description": "Historic engineering campus of Anna University noted for pioneering India's undergraduate Aeronautical Engineering, Avionics, and Unmanned Aerial Vehicle research.",
+    "rating": 4.7,
+    "official_website": "https://www.mitindia.edu",
+    "source": "MIT Anna University Official Portal (https://www.mitindia.edu)",
+    "verification_status": "institutional_reference",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "name": "Lakshmibai National Institute of Physical Education (LNIPE), Gwalior",
+    "slug": "lakshmibai-national-institute-of-physical-education-lnipe-gwalior",
+    "state": "Madhya Pradesh",
+    "city": "Gwalior",
+    "location": "Gwalior, Madhya Pradesh",
+    "courses_json": [
+      "B.P.Ed (Bachelor of Physical Education)",
+      "M.P.Ed (Master of Physical Education)",
+      "M.A. / M.Sc in Sports Biomechanics, Psychology & Exercise Physiology"
+    ],
+    "career_paths_json": [
+      "sports-fitness-wellness",
+      "physical-education-educator",
+      "sports-biomechanist",
+      "exercise-physiologist",
+      "sports-psychologist"
+    ],
+    "annual_fee_min": 35000,
+    "annual_fee_max": 85000,
+    "college_type": "Government",
+    "admission_requirements": "CUET / University Entrance + physical fitness & sports proficiency tests per LNIPE guidelines",
+    "description": "Deemed University under the Ministry of Youth Affairs and Sports recognized across India for physical education degrees, sports biomechanics, psychology, and exercise physiology.",
+    "rating": 4.8,
+    "official_website": "https://www.lnipe.edu.in",
+    "source": "LNIPE Official Website (https://www.lnipe.edu.in)",
+    "verification_status": "institutional_reference",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "name": "Netaji Subhas National Institute of Sports (NSNIS), Patiala",
+    "slug": "netaji-subhas-national-institute-of-sports-nsnis-patiala",
+    "state": "Punjab",
+    "city": "Patiala",
+    "location": "Patiala, Punjab",
+    "courses_json": [
+      "Diploma in Sports Coaching (Multi-Discipline)",
+      "PG Diploma in Sports Medicine & Sports Sciences",
+      "PG Diploma in Strength & Conditioning / Exercise Physiology",
+      "Certificate Courses in Sports Coaching & Nutrition"
+    ],
+    "career_paths_json": [
+      "sports-fitness-wellness",
+      "sports-coach",
+      "exercise-physiologist",
+      "sports-nutritionist"
+    ],
+    "annual_fee_min": 30000,
+    "annual_fee_max": 95000,
+    "college_type": "Autonomous",
+    "admission_requirements": "Verified sporting achievement / bachelor's degree + NSNIS All-India Entrance Exam, skill trials & fitness tests",
+    "description": "Academic wing of the Sports Authority of India (SAI) in Patiala specializing in national-level sports coaching diplomas and specialized sports science training.",
+    "rating": 4.9,
+    "official_website": "https://nsnis.org",
+    "source": "NSNIS Official Website (https://nsnis.org)",
+    "verification_status": "institutional_reference",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "name": "National Sports University (NSU), Imphal",
+    "slug": "national-sports-university-nsu-imphal",
+    "state": "Manipur",
+    "city": "Imphal",
+    "location": "Imphal, Manipur",
+    "courses_json": [
+      "B.P.E.S (Bachelor of Physical Education and Sports)",
+      "B.Sc in Sports Coaching",
+      "M.P.E.S (Master of Physical Education and Sports)",
+      "M.Sc in Applied Sports Science & Coaching"
+    ],
+    "career_paths_json": [
+      "sports-fitness-wellness",
+      "sports-coach",
+      "physical-education-educator",
+      "sports-performance-analyst"
+    ],
+    "annual_fee_min": 25000,
+    "annual_fee_max": 65000,
+    "college_type": "Government",
+    "admission_requirements": "CUET / NSU Admission Test + physical efficiency and sports skill assessment",
+    "description": "Central Sports University under the Ministry of Youth Affairs and Sports focusing on sports coaching sciences, physical education, and athlete performance.",
+    "rating": 4.6,
+    "official_website": "https://www.nsu.ac.in",
+    "source": "National Sports University Official Portal (https://www.nsu.ac.in)",
+    "verification_status": "institutional_reference",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "name": "Tamil Nadu Physical Education and Sports University (TNPESU), Chennai",
+    "slug": "tamil-nadu-physical-education-and-sports-university-tnpesu-chennai",
+    "state": "Tamil Nadu",
+    "city": "Chennai",
+    "location": "Melakottaiyur, Chennai, Tamil Nadu",
+    "courses_json": [
+      "B.P.E.S & B.P.Ed",
+      "B.Sc Exercise Physiology & Nutrition",
+      "M.P.Ed & M.Sc Yoga Therapy",
+      "MBA Sports Management"
+    ],
+    "career_paths_json": [
+      "sports-fitness-wellness",
+      "physical-education-educator",
+      "wellness-yoga-therapist",
+      "sports-management-specialist"
+    ],
+    "annual_fee_min": 20000,
+    "annual_fee_max": 70000,
+    "college_type": "Government",
+    "admission_requirements": "University Entrance Test, Academic Merit & Sports Skill Verification",
+    "description": "State sports university in Tamil Nadu offering undergraduate and postgraduate degrees across physical education, yoga therapy, exercise physiology, and sports management.",
+    "rating": 4.4,
+    "official_website": "https://www.tnpesu.org",
+    "source": "TNPESU Official Portal (https://www.tnpesu.org)",
+    "verification_status": "institutional_reference",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "name": "Swarnim Gujarat Sports University (SGSU), Gujarat",
+    "slug": "swarnim-gujarat-sports-university-sgsu-gujarat",
+    "state": "Gujarat",
+    "city": "Gandhinagar / Vadodara",
+    "location": "Desar, Vadodara / Gandhinagar Region, Gujarat",
+    "courses_json": [
+      "B.P.E.S (Bachelor of Physical Education & Sports)",
+      "B.Sc Sports Coaching",
+      "PG Diploma in Sports Psychology & Sports Nutrition",
+      "MBA / Diploma in Sports Management"
+    ],
+    "career_paths_json": [
+      "sports-fitness-wellness",
+      "sports-coach",
+      "sports-nutritionist",
+      "sports-psychologist",
+      "sports-management-specialist"
+    ],
+    "annual_fee_min": 18000,
+    "annual_fee_max": 60000,
+    "college_type": "Government",
+    "admission_requirements": "SGSU Entrance & Physical Fitness/Sports Proficiency Test",
+    "description": "Dedicated state sports university in Gujarat offering degree and diploma tracks in physical education, sports coaching, sports psychology, and nutrition.",
+    "rating": 4.3,
+    "official_website": "https://sgsu.gujarat.gov.in",
+    "source": "SGSU Official Government Portal (https://sgsu.gujarat.gov.in)",
+    "verification_status": "institutional_reference",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "name": "Tata Institute of Social Sciences (TISS), Mumbai & Hyderabad Campuses",
+    "slug": "tata-institute-of-social-sciences-tiss-mumbai-hyderabad",
+    "state": "Maharashtra",
+    "city": "Mumbai / Hyderabad",
+    "location": "Mumbai, Maharashtra (SPPG Campus in Hyderabad)",
+    "courses_json": [
+      "M.A. Public Policy and Governance (MPP / SPPG)",
+      "M.A. Development Studies",
+      "M.A. Social Work (Public Health / Livelihoods)",
+      "B.A. Social Sciences"
+    ],
+    "career_paths_json": [
+      "government-civil-services-public-administration",
+      "law-public-services",
+      "public-policy-analyst",
+      "development-program-manager"
+    ],
+    "annual_fee_min": 45000,
+    "annual_fee_max": 120000,
+    "college_type": "Autonomous",
+    "admission_requirements": "CUET-PG / CUET-UG & TISS Online Assessment per cycle",
+    "description": "Premier deemed-to-be public university recognized for its School of Public Policy and Governance (Hyderabad) and Mumbai programs preparing policy analysts and governance leaders.",
+    "rating": 4.8,
+    "official_website": "https://www.tiss.edu",
+    "source": "TISS Official Portal (https://www.tiss.edu)",
+    "verification_status": "institutional_reference",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "name": "Jawaharlal Nehru University (JNU), New Delhi",
+    "slug": "jawaharlal-nehru-university-jnu-new-delhi",
+    "state": "Delhi",
+    "city": "New Delhi",
+    "location": "New Delhi, Delhi",
+    "courses_json": [
+      "M.A. Political Science (CPS)",
+      "M.A. Politics with specialization in International Studies",
+      "M.A. Economics / Development & Labour Studies",
+      "M.Sc Environmental Sciences & Life Sciences"
+    ],
+    "career_paths_json": [
+      "government-civil-services-public-administration",
+      "law-public-services",
+      "science-research",
+      "ias-officer",
+      "ifs-diplomat",
+      "public-policy-analyst"
+    ],
+    "annual_fee_min": 1500,
+    "annual_fee_max": 12000,
+    "college_type": "Government",
+    "admission_requirements": "CUET-PG / CUET-UG conducted by NTA",
+    "description": "Central research university in New Delhi housing the Centre for Political Studies and School of International Studies, highly favored for civil services, diplomacy, and policy research.",
+    "rating": 4.9,
+    "official_website": "https://www.jnu.ac.in",
+    "source": "JNU Official Portal (https://www.jnu.ac.in)",
+    "verification_status": "institutional_reference",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "name": "Indian Institute of Public Administration (IIPA), New Delhi",
+    "slug": "indian-institute-of-public-administration-iipa-new-delhi",
+    "state": "Delhi",
+    "city": "New Delhi",
+    "location": "ITO, New Delhi, Delhi",
+    "courses_json": [
+      "Advanced Professional Programme in Public Administration (APPPA)",
+      "PG Research & Governance Capacity Programs",
+      "Executive Workshops in Public Policy & Urban Governance"
+    ],
+    "career_paths_json": [
+      "government-civil-services-public-administration",
+      "municipal-administrator",
+      "public-policy-analyst"
+    ],
+    "annual_fee_min": 40000,
+    "annual_fee_max": 150000,
+    "college_type": "Autonomous",
+    "admission_requirements": "Institutional nomination / graduate governance research eligibility per IIPA notifications",
+    "description": "Autonomous national academic and training institution under the Department of Personnel and Training (DoPT), Government of India, advancing public administration research and executive training.",
+    "rating": 4.7,
+    "official_website": "https://www.iipa.org.in",
+    "source": "IIPA Official Website (https://www.iipa.org.in)",
+    "verification_status": "institutional_reference",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "name": "University of Delhi (North Campus / Dept. of Political Science)",
+    "slug": "university-of-delhi-north-campus-political-science",
+    "state": "Delhi",
+    "city": "New Delhi",
+    "location": "North Campus, New Delhi, Delhi",
+    "courses_json": [
+      "B.A. (Hons.) Political Science",
+      "B.A. Programme (Public Administration & Economics)",
+      "M.A. Political Science (Public Policy & Governance electives)"
+    ],
+    "career_paths_json": [
+      "government-civil-services-public-administration",
+      "law-public-services",
+      "ias-officer",
+      "state-civil-services-officer",
+      "legislative-research-fellow"
+    ],
+    "annual_fee_min": 12000,
+    "annual_fee_max": 35000,
+    "college_type": "Government",
+    "admission_requirements": "CUET-UG / CUET-PG via CSAS University of Delhi admission portal",
+    "description": "Central University of India offering strong undergraduate and postgraduate foundations in Political Science, Constitutional Governance, Public Administration, and Economics.",
+    "rating": 4.8,
+    "official_website": "https://www.du.ac.in",
+    "source": "University of Delhi Official Portal (https://www.du.ac.in)",
+    "verification_status": "institutional_reference",
+    "last_verified_at": "2026-12-06"
   }
 ]

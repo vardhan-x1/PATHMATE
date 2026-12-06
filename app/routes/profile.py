@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from email_validator import EmailNotValidError, validate_email
 from flask import Blueprint, flash, jsonify, redirect, render_template, request, url_for
-from flask_login import current_user, login_required
+from flask_login import current_user, login_required, login_user
 
 from app.extensions import db, limiter
 from app.models.saved_items import SavedCareer, SavedCollege, SavedScholarship
@@ -106,8 +106,10 @@ def change_password():
         return redirect(url_for("profile.index"))
 
     current_user.set_password(new_pw)
+    current_user.session_version = (current_user.session_version or 1) + 1
     current_user.updated_at = utcnow()
     db.session.commit()
+    login_user(current_user._get_current_object())
     flash("Password updated successfully.", "success")
     return redirect(url_for("profile.index"))
 

@@ -7,10 +7,10 @@
 <section class="section-compact">
   <div class="container">
     <div class="section-header">
-      <span class="eyebrow">{{ icon('binoculars', 14) }} 10 Career Sectors</span>
+      <span class="eyebrow">{{ icon('binoculars', 14) }} {{ sectors|length }} Career Sectors</span>
       <h1 class="section-title">Explore Career Sectors</h1>
       <p class="section-subtitle">
-        Browse structured sectors, inspect PATHMATE's estimated demand and automation assessments, and open any sector to explore 15+ career paths.
+        Browse {{ sectors|length }} structured sectors covering {{ total_careers|default(200) }}+ career paths, inspect PATHMATE's estimated demand and automation assessments, and open any sector for full roadmaps.
       </p>
     </div>
 

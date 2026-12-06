@@ -26,29 +26,47 @@ OFF_TOPIC_REFUSAL = (
 )
 
 CAREER_EDU_KEYWORDS = {
-    "career", "job", "jobs", "profession", "role", "sector", "industry",
+    "career", "careers", "job", "jobs", "profession", "role", "roles", "sector", "sectors", "industry",
     "salary", "package", "lpa", "pay", "income", "skill", "skills",
     "certification", "certifications", "certificate", "course", "courses",
     "degree", "diploma", "btech", "b.tech", "mbbs", "bca", "mca", "bba", "mba",
-    "bsc", "msc", "polytechnic", "college", "colleges", "university", "institute",
-    "iit", "nit", "admission", "entrance", "jee", "neet", "gate", "cat", "clat",
-    "scholarship", "scholarships", "stipend", "fellowship", "nsp", "aicte",
+    "bsc", "msc", "barch", "b.arch", "bplan", "b.plan", "bped", "b.p.ed", "mped", "mfa",
+    "polytechnic", "college", "colleges", "university", "institute", "school",
+    "iit", "nit", "iist", "spa", "ftii", "srfti", "iimc", "lnipe", "nsnis", "tiss", "jnu",
+    "admission", "admissions", "entrance", "jee", "neet", "gate", "cat", "clat", "nata", "cuet", "upsc",
+    "scholarship", "scholarships", "stipend", "fellowship", "nsp", "aicte", "khelo", "sai",
     "study", "studying", "exam", "exams", "roadmap", "interview", "resume",
     "cv", "portfolio", "internship", "internships", "placement", "placements",
     "education", "educational", "academic", "qualification", "qualifications",
     "learn", "learning", "mentor", "guidance", "pathmate", "orbit",
+    "subject", "subjects", "biology", "physics", "chemistry", "math", "maths", "mathematics",
+    "history", "civics", "geography", "economics", "commerce", "accountancy", "literature",
+    "science", "sciences", "arts", "art", "design", "coding", "programming", "biotech", "biotechnology",
+    "student", "students", "10th", "12th", "intermediate", "class", "mpc", "bipc", "mec", "cec",
+    "undergraduate", "postgraduate", "graduation", "stream", "branch", "field", "fields",
+    "interest", "interests", "interested", "passion", "strength", "strengths",
+    "prep", "prepare", "preparation", "plan", "plans", "path", "paths", "track", "tracks",
+    "choose", "find", "explore", "recommend", "suggest", "scope", "future", "opportunity", "opportunities",
     "engineer", "engineering", "developer", "scientist", "doctor", "nurse",
-    "architect", "designer", "analyst", "manager", "research", "lawyer",
+    "architect", "architecture", "urban", "planning", "designer", "analyst", "manager", "research", "lawyer",
     "agriculture", "cloud", "cybersecurity", "ai", "ml", "data", "software",
     "medicine", "healthcare", "finance", "accounting", "marketing", "robotics",
+    "media", "journalism", "film", "cinema", "communication", "broadcast", "cinematography", "screenwriting",
+    "aviation", "aerospace", "space", "pilot", "cpl", "avionics", "isro", "aeronautical", "drone", "uav",
+    "sports", "fitness", "wellness", "coaching", "coach", "athlete", "athletics", "physiotherapy", "nutrition",
+    "government", "ias", "ips", "ifs", "pcs", "civil", "policy", "administration", "governance",
 }
 
 EXPLICIT_OFF_TOPIC_PATTERNS = [
     r"\b(best|good|top)\s+(food|restaurant|restaurants|biryani|pizza|cafe|hotel|hotels)\b",
     r"\b(recipe|cook|cooking|dish|menu)\b",
-    r"\b(cricket|football|ipl|score|match highlights|world cup)\b",
+    r"\b(ipl|live score|match score|match highlights|world cup|cricket match|football match)\b",
     r"\b(movie|movies|netflix|song|songs|celebrity|gossip|actor|actress)\b",
     r"\b(weather|horoscope|astrology|lottery|betting)\b",
+]
+
+FOLLOWUP_OFF_TOPIC_PATTERNS = EXPLICIT_OFF_TOPIC_PATTERNS + [
+    r"\b(tell\s+(?:me\s+)?a\s+joke|joke|riddle|meme|lyrics|poem)\b",
 ]
 
 _ALLOWED_MD_TAGS = [
@@ -119,11 +137,13 @@ def is_in_career_education_scope(prompt: str, has_prior_context: bool = False) -
     if tokens & CAREER_EDU_KEYWORDS:
         return True
 
-    # Allow brief conversational follow-ups if already in an active session
-    if has_prior_context and len(tokens) <= 10 and any(
-        w in tokens for w in {"yes", "no", "why", "how", "more", "explain", "compare", "thanks", "hello", "hi"}
-    ):
-        return True
+    # Allow natural conversational replies & preference answers within an active session
+    if has_prior_context:
+        for pattern in FOLLOWUP_OFF_TOPIC_PATTERNS:
+            if re.search(pattern, text):
+                return False
+        if len(tokens) <= 24:
+            return True
 
     # Short greetings are welcomed back to career topics
     if tokens <= {"hi", "hello", "hey", "hii"}:
@@ -134,11 +154,15 @@ def is_in_career_education_scope(prompt: str, has_prior_context: bool = False) -
 
 def _gather_database_context(prompt: str) -> str:
     """Query structured PATHMATE records relevant to terms in the prompt."""
-    words = [w for w in re.findall(r"[a-zA-Z0-9]{3,}", prompt.lower()) if w not in {"what", "how", "can", "for", "the", "and", "with", "best", "should"}]
+    stop = {"what", "how", "can", "for", "the", "and", "with", "best", "should", "love", "like", "subject"}
+    words = [w for w in re.findall(r"[a-zA-Z0-9]{3,}", prompt.lower()) if w not in stop]
     snippets: list[str] = []
 
     if words:
-        filters = [Career.title.ilike(f"%{w}%") for w in words[:4]]
+        filters = [
+            Career.title.ilike(f"%{w}%") | Career.description.ilike(f"%{w}%")
+            for w in words[:4]
+        ]
         careers = Career.query.filter(or_(*filters)).limit(4).all()
         for c in careers:
             snippets.append(
@@ -148,7 +172,10 @@ def _gather_database_context(prompt: str) -> str:
                 f"Education: {c.education_requirements}; Skills: {', '.join((c.skills_json or [])[:6])}."
             )
 
-        sec_filters = [Sector.name.ilike(f"%{w}%") for w in words[:4]]
+        sec_filters = [
+            Sector.name.ilike(f"%{w}%") | Sector.short_description.ilike(f"%{w}%")
+            for w in words[:4]
+        ]
         sectors = Sector.query.filter(or_(*sec_filters)).limit(3).all()
         for s in sectors:
             snippets.append(
@@ -173,10 +200,9 @@ def _gather_database_context(prompt: str) -> str:
                 f"Portal: {sch.official_application_url} [{sch.verification_status}]."
             )
 
-    if not snippets:
-        sector_names = [s.name for s in Sector.query.order_by(Sector.id.asc()).all()]
-        if sector_names:
-            snippets.append(f"PATHMATE covers 10 sectors: {', '.join(sector_names)}.")
+    sector_names = [s.name for s in Sector.query.order_by(Sector.id.asc()).all()]
+    if sector_names:
+        snippets.append(f"PATHMATE covers {len(sector_names)} sectors: {', '.join(sector_names)}.")
 
     return "\n".join(snippets)
 

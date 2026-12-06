@@ -46,7 +46,7 @@
       <span class="eyebrow">{{ icon('layers', 14) }} Built For Students</span>
       <h2 class="section-title">Everything You Need to Plan Your Future</h2>
       <p class="section-subtitle">
-        PATHMATE brings together deterministic career matching, 150+ structured career paths, college discovery, scholarship eligibility checks, and Orbit AI guidance in one calm workspace.
+        PATHMATE brings together deterministic career matching, {{ total_careers|default(200) }}+ structured career paths, college discovery, scholarship eligibility checks, and Orbit AI guidance in one calm workspace.
       </p>
     </div>
 
@@ -61,7 +61,7 @@
 
       <article class="glass-panel glass-panel-interactive card">
         <div class="card-icon">{{ icon('telescope', 20) }}</div>
-        <h3 class="card-title">Explore 10 Sectors &amp; 150+ Careers</h3>
+        <h3 class="card-title">Explore {{ total_sectors|default(15) }} Sectors &amp; {{ total_careers|default(200) }}+ Careers</h3>
         <p class="card-desc">
           Inspect estimated Indian salary ranges, required qualifications, core skills, certifications, step-by-step roadmaps, and estimated demand and automation assessments.
         </p>

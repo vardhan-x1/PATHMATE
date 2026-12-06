@@ -544,5 +544,293 @@
     "source": "PATHMATE Structured Sector Rubric (Estimate)",
     "verification_status": "pathmate_estimate",
     "last_verified_at": "2026-12-01"
+  },
+  {
+    "name": "Architecture & Urban Planning",
+    "slug": "architecture-urban-planning",
+    "icon": "drafting-compass",
+    "short_description": "Architectural design, urban & regional planning, landscape systems, green buildings, and BIM.",
+    "description": "Architecture & Urban Planning shapes livable buildings, civic spaces, sustainable campuses, transit-oriented cities, and climate-resilient urban infrastructure through spatial design and engineering coordination.",
+    "future_opportunities": "Expanding opportunities in sustainable green building (IGBC/LEED), BIM-led infrastructure workflows, smart city urban mobility planning, and affordable housing design across India.",
+    "skills_overview_json": [
+      "Architectural Drafting",
+      "AutoCAD & Revit BIM",
+      "3D Visualization (Rhino / SketchUp)",
+      "Urban Zoning & GIS",
+      "Sustainable Climate Design",
+      "Building Codes & NBC"
+    ],
+    "matching_profile_json": {
+      "interests": [
+        "Building structures",
+        "Art",
+        "Mathematics",
+        "Technology"
+      ],
+      "subjects": [
+        "Mathematics",
+        "Fine Arts & Design",
+        "Physics",
+        "Environmental Science & Agriculture"
+      ],
+      "work_hours": [
+        "8 hours",
+        "Flexible hours"
+      ],
+      "stress_levels": [
+        "Moderate",
+        "Low"
+      ],
+      "work_environments": [
+        "Office",
+        "Construction site",
+        "Outdoor",
+        "Flexible"
+      ],
+      "salary_tiers": [
+        "₹3–6 LPA (Entry Preference)",
+        "₹6–10 LPA (Growth Preference)",
+        "₹10–18 LPA (High Growth Preference)"
+      ]
+    },
+    "future_demand_rating": 4.4,
+    "automation_exposure_rating": 2.1,
+    "opportunities_rating": 4.3,
+    "stability_rating": 4.2,
+    "overall_rating": 4.3,
+    "source": "PATHMATE Structured Sector Rubric (Estimate)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "name": "Media, Entertainment & Communication",
+    "slug": "media-entertainment-communication",
+    "icon": "clapperboard",
+    "short_description": "Journalism, cinema, digital storytelling, broadcasting, sound design, PR, and multimedia production.",
+    "description": "Media, Entertainment & Communication informs, educates, and engages audiences across print and digital journalism, filmmaking, documentary production, sound engineering, corporate communications, and interactive storytelling.",
+    "future_opportunities": "Strong growth in digital journalism, OTT streaming production, podcasting, post-production VFX/editing, and strategic brand/public-interest communications.",
+    "skills_overview_json": [
+      "Investigative Reporting & Writing",
+      "Visual Storytelling & Framing",
+      "Video Editing & Color Grading",
+      "Audio & Sound Production",
+      "Media Ethics & Fact-Checking",
+      "Digital Audience Analytics"
+    ],
+    "matching_profile_json": {
+      "interests": [
+        "Media & Storytelling",
+        "Art",
+        "Technology",
+        "Others"
+      ],
+      "subjects": [
+        "Media & Communication",
+        "Fine Arts & Design",
+        "Civics, History & Law",
+        "Computer Science"
+      ],
+      "work_hours": [
+        "Flexible hours",
+        "12 hours",
+        "8 hours"
+      ],
+      "stress_levels": [
+        "Moderate",
+        "High"
+      ],
+      "work_environments": [
+        "Studio / Media",
+        "Office",
+        "Outdoor",
+        "Remote",
+        "Flexible"
+      ],
+      "salary_tiers": [
+        "₹3–6 LPA (Entry Preference)",
+        "₹6–10 LPA (Growth Preference)",
+        "₹10–18 LPA (High Growth Preference)"
+      ]
+    },
+    "future_demand_rating": 4.3,
+    "automation_exposure_rating": 2.7,
+    "opportunities_rating": 4.3,
+    "stability_rating": 3.8,
+    "overall_rating": 4.2,
+    "source": "PATHMATE Structured Sector Rubric (Estimate)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "name": "Aviation, Aerospace & Space Exploration",
+    "slug": "aviation-aerospace-space-exploration",
+    "icon": "rocket",
+    "short_description": "Aerospace engineering, commercial piloting, avionics, spacecraft propulsion, drones, and air traffic operations.",
+    "description": "Aviation, Aerospace & Space Exploration spans aircraft design, satellite and launch vehicle systems, avionics, UAV engineering, flight operations, aircraft maintenance, and civil aviation safety across India's rapidly growing aviation and space-tech ecosystem.",
+    "future_opportunities": "Accelerated expansion driven by India's commercial airline fleet growth, ISRO & private space startups (IN-SPACe), satellite payloads, avionics, and industrial UAV/drone engineering.",
+    "skills_overview_json": [
+      "Aerodynamics & Flight Mechanics",
+      "Propulsion & Orbital Systems",
+      "Avionics & Embedded Control",
+      "CAD / CFD Simulation",
+      "DGCA / Aviation Safety Standards",
+      "Precision Systems Engineering"
+    ],
+    "matching_profile_json": {
+      "interests": [
+        "Aviation & Space",
+        "Technology",
+        "Science",
+        "Mathematics",
+        "Research"
+      ],
+      "subjects": [
+        "Physics",
+        "Mathematics",
+        "Computer Science",
+        "Chemistry"
+      ],
+      "work_hours": [
+        "8 hours",
+        "12 hours",
+        "Emergency/on-call work acceptable"
+      ],
+      "stress_levels": [
+        "High",
+        "Moderate"
+      ],
+      "work_environments": [
+        "Airfield / Flight Ops",
+        "Laboratory",
+        "Office",
+        "Outdoor"
+      ],
+      "salary_tiers": [
+        "₹6–10 LPA (Growth Preference)",
+        "₹10–18 LPA (High Growth Preference)",
+        "₹18+ LPA (Long-Term Target Preference)"
+      ]
+    },
+    "future_demand_rating": 4.7,
+    "automation_exposure_rating": 2.0,
+    "opportunities_rating": 4.5,
+    "stability_rating": 4.5,
+    "overall_rating": 4.6,
+    "source": "PATHMATE Structured Sector Rubric (Estimate)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "name": "Sports, Fitness & Wellness",
+    "slug": "sports-fitness-wellness",
+    "icon": "trophy",
+    "short_description": "Athletic coaching, sports science, biomechanics, physiotherapy, sports nutrition, yoga therapy, and management.",
+    "description": "Sports, Fitness & Wellness develops high-performance athletes, grassroots sports education, preventive fitness, rehabilitation, exercise physiology, and evidence-based physical and mental wellness programs.",
+    "future_opportunities": "Rising investment in Khelo India academies, professional sports leagues, sports rehabilitation clinics, performance analytics, and corporate/community preventive wellness.",
+    "skills_overview_json": [
+      "Exercise Physiology",
+      "Biomechanics & Kinesiology",
+      "Strength & Conditioning",
+      "Sports Nutrition & Recovery",
+      "Coaching Pedagogy",
+      "Injury Prevention & Rehab"
+    ],
+    "matching_profile_json": {
+      "interests": [
+        "Sports & Fitness",
+        "Saving people",
+        "Science",
+        "Others"
+      ],
+      "subjects": [
+        "Physical Education & Sports",
+        "Biology",
+        "Chemistry"
+      ],
+      "work_hours": [
+        "8 hours",
+        "Flexible hours",
+        "12 hours"
+      ],
+      "stress_levels": [
+        "Moderate",
+        "Low"
+      ],
+      "work_environments": [
+        "Sports Field / Academy",
+        "Outdoor",
+        "Hospital",
+        "Flexible"
+      ],
+      "salary_tiers": [
+        "₹3–6 LPA (Entry Preference)",
+        "₹6–10 LPA (Growth Preference)",
+        "₹10–18 LPA (High Growth Preference)"
+      ]
+    },
+    "future_demand_rating": 4.4,
+    "automation_exposure_rating": 1.5,
+    "opportunities_rating": 4.2,
+    "stability_rating": 4.1,
+    "overall_rating": 4.2,
+    "source": "PATHMATE Structured Sector Rubric (Estimate)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "name": "Government, Civil Services & Public Administration",
+    "slug": "government-civil-services-public-administration",
+    "icon": "landmark",
+    "short_description": "UPSC & State civil services, public policy, governance, diplomacy, revenue administration, and civic leadership.",
+    "description": "Government, Civil Services & Public Administration focuses on constitutional administration, district and municipal governance, foreign service diplomacy, public policy design, regulatory systems, and citizen welfare execution.",
+    "future_opportunities": "Enduring prestige and social impact through UPSC CSE, State PSCs, RBI/SEBI regulatory roles, public policy fellowships, and digital governance initiatives.",
+    "skills_overview_json": [
+      "Constitutional & Civic Framework",
+      "Public Policy & Governance",
+      "Economics & Budget Analysis",
+      "Administrative Ethics",
+      "Analytical Writing",
+      "Stakeholder & Crisis Coordination"
+    ],
+    "matching_profile_json": {
+      "interests": [
+        "Public Service & Governance",
+        "Saving people",
+        "Research",
+        "Business"
+      ],
+      "subjects": [
+        "Political Science & Public Policy",
+        "Civics, History & Law",
+        "Economics & Commerce"
+      ],
+      "work_hours": [
+        "8 hours",
+        "12 hours",
+        "Emergency/on-call work acceptable"
+      ],
+      "stress_levels": [
+        "High",
+        "Moderate"
+      ],
+      "work_environments": [
+        "Office",
+        "Outdoor",
+        "Flexible"
+      ],
+      "salary_tiers": [
+        "₹6–10 LPA (Growth Preference)",
+        "₹10–18 LPA (High Growth Preference)",
+        "₹18+ LPA (Long-Term Target Preference)"
+      ]
+    },
+    "future_demand_rating": 4.5,
+    "automation_exposure_rating": 1.7,
+    "opportunities_rating": 4.4,
+    "stability_rating": 4.9,
+    "overall_rating": 4.6,
+    "source": "PATHMATE Structured Sector Rubric (Estimate)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
   }
 ]

@@ -3,10 +3,11 @@
 {% block title %}429 — Too Many Requests | PATHMATE{% endblock %}
 {% block content %}
 <section class="auth-section">
-  <div class="glass-panel auth-card" style="text-align:center;">
+  <div class="glass-panel auth-card error-card">
     <div class="empty-state-icon">{{ icon('clock', 28) }}</div>
-    <h1>Please Slow Down (429)</h1>
-    <p>You have made too many requests in a short window. Please wait {{ retry_after or 60 }} seconds and try again.</p>
+    <span class="badge error-code-badge">Error 429</span>
+    <h1 class="auth-title">Please Slow Down</h1>
+    <p class="auth-subtitle error-desc">You have made too many requests in a short window. Please wait {{ retry_after or 60 }} seconds and try again.</p>
     <a href="{{ url_for('dashboard.index') if current_user.is_authenticated else url_for('main.index') }}" class="btn btn-primary">Return Home</a>
   </div>
 </section>

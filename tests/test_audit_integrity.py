@@ -12,7 +12,7 @@ from tests.conftest import create_user, login_user_client
 
 
 def test_all_template_and_seed_icons_exist_and_sector_icons_unique(app):
-    """Every referenced icon must exist in _ICON_PATHS, and all 10 sectors + options must have unique icons."""
+    """Every referenced icon must exist in _ICON_PATHS, and all 15 sectors + options must have unique icons."""
     templates_dir = Path(__file__).resolve().parent.parent / "app" / "templates"
     pattern = re.compile(r"icon\(\s*'([a-z0-9-]+)'")
     for tpl in templates_dir.rglob("*.html"):
@@ -23,8 +23,8 @@ def test_all_template_and_seed_icons_exist_and_sector_icons_unique(app):
     with app.app_context():
         sectors = Sector.query.all()
         sector_icons = [s.icon for s in sectors]
-        assert len(sector_icons) == 10
-        assert len(set(sector_icons)) == 10, "Each sector must have a unique SVG icon"
+        assert len(sector_icons) == 15
+        assert len(set(sector_icons)) == 15, "Each sector must have a unique SVG icon"
         for ico in sector_icons:
             assert ico in _ICON_PATHS
 

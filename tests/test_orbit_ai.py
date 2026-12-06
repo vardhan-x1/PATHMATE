@@ -318,3 +318,52 @@ def test_orbit_ai_frontend_markdown_and_history_markup(app, client):
     assert "function renderSafeMarkdown" in js_src
     assert "function setAssistantBubbleContent" in js_src
     assert "https?:\\/\\/|mailto:" in js_src
+
+
+def test_orbit_ai_followup_subject_reply_in_scope_not_refused(app, client, monkeypatch):
+    """Regression test for the Orbit AI video bug: follow-up answers like 'i love biology subject' stay in scope."""
+    with app.app_context():
+        create_user()
+    csrf = login_user_client(client)
+
+    app.config["ORBIT_AI_PROVIDER"] = "gemini"
+    app.config["ORBIT_AI_API_KEY"] = "test-orbit-key"
+    captured_payloads = []
+
+    def fake_post(url, headers=None, json=None, timeout=20):
+        captured_payloads.append(json)
+        idx = len(captured_payloads)
+        mock_resp = MagicMock()
+        mock_resp.status_code = 200
+        reply = (
+            "1. What subjects do you enjoy?"
+            if idx == 1
+            else "## Great Biology Pathways\n- Medicine & Healthcare\n- Biotechnology & Genetics"
+        )
+        mock_resp.json.return_value = {
+            "candidates": [{"content": {"parts": [{"text": reply}]}}]
+        }
+        return mock_resp
+
+    monkeypatch.setattr("app.services.orbit_ai.requests.post", fake_post)
+
+    first = client.post(
+        "/api/orbit-ai/message",
+        json={"prompt": "help me to find my career"},
+        headers={"X-CSRFToken": csrf},
+    )
+    assert first.status_code == 200
+    conv_id = first.get_json()["conversation_id"]
+    assert first.get_json()["refused"] is False
+
+    second = client.post(
+        "/api/orbit-ai/message",
+        json={"prompt": "i love biology subject", "conversation_id": conv_id},
+        headers={"X-CSRFToken": csrf},
+    )
+    assert second.status_code == 200
+    second_data = second.get_json()
+    assert second_data["refused"] is False
+    assert "Biology" in second_data["reply"]
+    assert "15 sectors:" in captured_payloads[1]["system_instruction"]["parts"][0]["text"]
+    assert len(captured_payloads[1]["contents"]) == 3

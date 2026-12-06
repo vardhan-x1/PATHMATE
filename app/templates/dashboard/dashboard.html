@@ -27,11 +27,11 @@
         </a>
       </div>
       <div class="dashboard-hero-meta" aria-label="Platform highlights">
-        <span><strong>10</strong> Career Sectors</span>
+        <span><strong>{{ total_sectors|default(15) }}</strong> Career Sectors</span>
         <span class="dashboard-meta-dot" aria-hidden="true"></span>
-        <span><strong>160</strong> Structured Paths</span>
+        <span><strong>{{ total_careers|default(200) }}</strong> Structured Paths</span>
         <span class="dashboard-meta-dot" aria-hidden="true"></span>
-        <span><strong>140+</strong> Colleges</span>
+        <span><strong>{{ total_colleges|default(160) }}+</strong> Colleges</span>
       </div>
     </div>
 

@@ -10,7 +10,7 @@ def test_dashboard_and_explore_and_sector_pages(app, client):
     with app.app_context():
         create_user()
         sectors = Sector.query.all()
-        assert len(sectors) == 10
+        assert len(sectors) == 15
         for s in sectors:
             assert len(s.careers) >= 15
 

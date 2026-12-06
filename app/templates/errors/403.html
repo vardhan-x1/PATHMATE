@@ -3,10 +3,11 @@
 {% block title %}403 — Access Forbidden | PATHMATE{% endblock %}
 {% block content %}
 <section class="auth-section">
-  <div class="glass-panel auth-card" style="text-align:center;">
+  <div class="glass-panel auth-card error-card">
     <div class="empty-state-icon">{{ icon('shield-alert', 28) }}</div>
-    <h1>Access Forbidden (403)</h1>
-    <p>You do not have permission to access this resource.</p>
+    <span class="badge error-code-badge">Error 403</span>
+    <h1 class="auth-title">Access Forbidden</h1>
+    <p class="auth-subtitle error-desc">You do not have permission to access this resource.</p>
     <a href="{{ url_for('dashboard.index') if current_user.is_authenticated else url_for('main.index') }}" class="btn btn-primary">Return Home</a>
   </div>
 </section>

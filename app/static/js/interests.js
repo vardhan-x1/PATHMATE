@@ -94,9 +94,9 @@ document.addEventListener("DOMContentLoaded", function () {
           .join("");
         return (
           '<article class="glass-panel glass-panel-interactive card">' +
-          '<div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;">' +
+          '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:0.75rem;">' +
           '<h3 class="card-title">' + esc(r.sector_name) + "</h3>" +
-          '<span class="badge badge-accent">' + esc(r.score) + "% Match</span>" +
+          '<span class="badge badge-accent" style="flex-shrink:0;white-space:nowrap;">' + esc(r.score) + "% Match</span>" +
           "</div>" +
           '<div class="meter-track"><div class="meter-fill" style="width:' + Number(r.score) + '%;"></div></div>' +
           '<p class="card-desc" style="font-size:0.9rem;">' + esc(r.short_description) + "</p>" +

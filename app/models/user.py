@@ -34,6 +34,7 @@ class User(UserMixin, db.Model):
     email = db.Column(db.String(255), nullable=False, unique=True, index=True)
     password_hash = db.Column(db.String(255), nullable=False)
     is_verified = db.Column(db.Boolean, nullable=False, default=True)
+    session_version = db.Column(db.Integer, nullable=False, default=1, server_default="1")
     created_at = db.Column(db.DateTime(timezone=True), nullable=False, default=utcnow)
     updated_at = db.Column(
         db.DateTime(timezone=True), nullable=False, default=utcnow, onupdate=utcnow
@@ -75,6 +76,15 @@ class User(UserMixin, db.Model):
         cascade="all, delete-orphan",
         order_by="OrbitConversation.updated_at.desc()",
     )
+    password_reset_tokens = db.relationship(
+        "PasswordResetToken",
+        back_populates="user",
+        cascade="all, delete-orphan",
+    )
+
+    def get_id(self) -> str:
+        """Encode user ID with session_version so resets invalidate old sessions."""
+        return f"{self.id}:{self.session_version or 1}"
 
     def set_password(self, raw_password: str) -> None:
         """Hash and store password securely."""
@@ -157,3 +167,23 @@ class InterestQuestionnaire(db.Model):
     )
 
     user = db.relationship("User", back_populates="questionnaires")
+
+
+class PasswordResetToken(db.Model):
+    """Single-use, time-limited, SHA-256 hashed password reset tokens."""
+
+    __tablename__ = "password_reset_tokens"
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(
+        db.Integer,
+        db.ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    token_hash = db.Column(db.String(128), nullable=False, unique=True, index=True)
+    expires_at = db.Column(db.DateTime(timezone=True), nullable=False)
+    used_at = db.Column(db.DateTime(timezone=True), nullable=True)
+    created_at = db.Column(db.DateTime(timezone=True), nullable=False, default=utcnow)
+
+    user = db.relationship("User", back_populates="password_reset_tokens")

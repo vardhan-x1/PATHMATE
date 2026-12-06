@@ -10,8 +10,8 @@
       <a href="{{ url_for('auth.register') }}" class="auth-tab">{{ icon('user-plus', 15) }} Register</a>
     </div>
 
-    <h1 style="font-size:1.55rem;margin-bottom:0.3rem;">Welcome back</h1>
-    <p style="font-size:0.93rem;margin-bottom:1.45rem;">Sign in with your verified email to continue your career discovery.</p>
+    <h1 class="auth-title">Welcome back</h1>
+    <p class="auth-subtitle">Sign in with your verified email to continue your career discovery.</p>
 
     <form method="POST" action="{{ url_for('auth.login') }}" id="login-form" novalidate>
       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
@@ -25,7 +25,10 @@
       </div>
 
       <div class="form-group">
-        <label class="form-label" for="login-password">{{ icon('lock-keyhole', 15) }} Password</label>
+        <div class="auth-label-row">
+          <label class="form-label" for="login-password">{{ icon('lock-keyhole', 15) }} Password</label>
+          <a href="{{ url_for('auth.forgot_password') }}" class="auth-inline-link">Forgot password?</a>
+        </div>
         <div class="password-wrap">
           <input type="password" id="login-password" name="password" class="form-control" placeholder="Enter your password" required autocomplete="current-password">
           <button type="button" class="password-toggle" data-password-toggle="login-password" aria-label="Show password">
@@ -34,12 +37,12 @@
         </div>
       </div>
 
-      <button type="submit" class="btn btn-primary" style="width:100%;margin-top:0.5rem;" id="login-submit-btn">
+      <button type="submit" class="btn btn-primary auth-submit-btn" id="login-submit-btn">
         Login {{ icon('arrow-right', 17, 'icon-arrow') }}
       </button>
     </form>
 
-    <p style="text-align:center;margin:1.3rem 0 0;font-size:0.9rem;">
+    <p class="auth-footer-note">
       New to PATHMATE?
       <a href="{{ url_for('auth.register') }}">Create an account</a>
     </p>

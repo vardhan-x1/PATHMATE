@@ -58,6 +58,18 @@ def _course_matches(user_course: str, allowed_courses: list[str]) -> bool:
             return True
         if al == "science" and any(k in uc for k in ("b.sc", "m.sc", "mpc", "bipc", "science", "research")):
             return True
+        if al == "architecture" and any(k in uc for k in ("b.arch", "m.arch", "b.plan", "m.plan", "architect", "planning")):
+            return True
+        if al == "media" and any(k in uc for k in ("journalism", "media", "communication", "film", "mfa", "mass comm")):
+            return True
+        if al == "aerospace" and any(k in uc for k in ("aerospace", "aeronautical", "avionics", "pilot", "aviation", "space")):
+            return True
+        if al == "sports" and any(k in uc for k in ("sports", "b.p.ed", "m.p.ed", "b.p.e.s", "physical education", "fitness", "coaching", "athlete")):
+            return True
+        if al == "public administration" and any(
+            k in uc for k in ("upsc", "civil service", "public administration", "public policy", "political science", "mpp", "ias")
+        ):
+            return True
     return False
 
 

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% set nav_mode = 'subpage' if current_user.is_authenticated else 'public' %}
+{% block title %}Privacy Policy — PATHMATE{% endblock %}
+
+{% block content %}
+<section class="section-compact">
+  <div class="container legal-container">
+    <div class="section-header">
+      <span class="eyebrow">{{ icon('shield-check', 14) }} Account Security &amp; Privacy</span>
+      <h1 class="section-title">PATHMATE Privacy Policy</h1>
+      <p class="section-subtitle">
+        How PATHMATE handles your account details, career preferences, saved records, and Orbit AI sessions.
+      </p>
+    </div>
+
+    <div class="glass-panel legal-card">
+      <article class="legal-section">
+        <h2>1. Information Stored in Your Account</h2>
+        <p>
+          When you register and use PATHMATE, we store only the information needed to provide your workspace: username, verified email address, password hash, education/profile details, questionnaire preferences, bookmarked careers/colleges/scholarships, and your private Orbit AI conversation history.
+        </p>
+      </article>
+
+      <article class="legal-section">
+        <h2>2. Security Safeguards</h2>
+        <p>
+          Passwords, OTP verification codes, and password reset tokens are stored strictly as cryptographic hashes, never in plaintext. Authenticated routes and state-changing actions enforce CSRF protection, HTTP-only session cookies, per-user authorization checks, and sliding-window rate limiting.
+        </p>
+      </article>
+
+      <article class="legal-section">
+        <h2>3. External Integrations</h2>
+        <p>
+          Verification OTPs and password reset emails are delivered via Brevo using your email address as recipient. Orbit AI prompts are forwarded only for career and educational assistance and never expose database credentials or authentication secrets.
+        </p>
+      </article>
+
+      <article class="legal-section">
+        <h2>4. Managing or Deleting Your Data</h2>
+        <p>
+          You can update your profile, clear or delete Orbit AI conversations, remove saved items, or contact <a href="mailto:{{ support_email }}">{{ support_email }}</a> for account support.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+{% endblock %}

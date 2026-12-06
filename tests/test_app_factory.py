@@ -25,8 +25,25 @@ def test_health_and_index_page(client):
 def test_faq_and_404(client):
     faq = client.get("/faq")
     assert faq.status_code == 200
-    assert b"pathmate.help@gmail.com" in faq.data
-    assert b"Orbit AI" in faq.data
+    html = faq.data.decode("utf-8")
+    assert "pathmate.help@gmail.com" in html
+    assert "Orbit AI" in html
+    assert 'id="faq-search-input"' in html
+    for q_num in range(1, 27):
+        assert f"Q{q_num}" in html
+    for heading in (
+        "1. GENERAL",
+        "2. AI &amp; ORBIT AI",
+        "3. CAREER GUIDANCE",
+        "4. COLLEGES &amp; SCHOLARSHIPS",
+        "5. ACCOUNT &amp; PRIVACY",
+        "6. SUPPORT &amp; PLATFORM",
+    ):
+        assert heading in html
+
+    privacy = client.get("/privacy")
+    assert privacy.status_code == 200
+    assert b"Privacy Policy" in privacy.data
 
     missing = client.get("/this-route-does-not-exist")
     assert missing.status_code == 404
@@ -34,14 +51,14 @@ def test_faq_and_404(client):
 
 def test_seed_counts_present(app):
     with app.app_context():
-        assert Sector.query.count() == 10
-        assert Career.query.count() >= 150
+        assert Sector.query.count() == 15
+        assert Career.query.count() >= 200
         colleges = College.query.all()
-        assert len(colleges) >= 100
+        assert len(colleges) >= 150
         assert len({c.name for c in colleges}) == len(colleges)
         assert len({c.slug for c in colleges}) == len(colleges)
         scholarships = Scholarship.query.all()
-        assert len(scholarships) >= 50
+        assert len(scholarships) >= 70
         assert len({s.name for s in scholarships}) == len(scholarships)
         assert len({s.slug for s in scholarships}) == len(scholarships)
 

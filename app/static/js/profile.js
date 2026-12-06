@@ -20,7 +20,16 @@ document.addEventListener("DOMContentLoaded", function () {
       try {
         await window.PATHMATE.apiFetch(url, { method: "DELETE" });
         var card = btn.closest("[data-saved-card]");
+        var pane = btn.closest("[data-profile-pane]");
         if (card) card.remove();
+        if (pane) {
+          var paneName = pane.getAttribute("data-profile-pane");
+          var remaining = pane.querySelectorAll("[data-saved-card]").length;
+          var tabBtn = document.querySelector('[data-profile-tab="' + paneName + '"]');
+          if (tabBtn) {
+            tabBtn.innerHTML = tabBtn.innerHTML.replace(/\(\d+\)/, "(" + remaining + ")");
+          }
+        }
         window.PATHMATE.showToast("Item removed from saved list.", "info");
       } catch (err) {
         window.PATHMATE.showToast(err.message || "Could not remove item.", "error");

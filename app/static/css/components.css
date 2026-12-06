@@ -553,7 +553,7 @@
   background: var(--accent-primary);
 }
 
-/* Custom Glassmorphic Checkboxes & Radios (Website-Wide) */
+/* Custom Glassmorphic Circular Checkboxes & Radios (Website-Wide) */
 input[type="checkbox"] {
   appearance: none;
   -webkit-appearance: none;
@@ -563,7 +563,7 @@ input[type="checkbox"] {
   min-width: 18px;
   min-height: 18px;
   margin: 0;
-  border-radius: 5px;
+  border-radius: var(--radius-full);
   border: 1.5px solid var(--checkbox-border);
   background: var(--checkbox-bg);
   backdrop-filter: blur(6px);
@@ -658,42 +658,76 @@ input[type="radio"]:disabled {
   cursor: not-allowed;
 }
 
-/* Selectable Option Chips/Cards */
+/* Selectable Option Chips/Cards (Equal Dimensions Across Rows) */
 .option-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(195px, 100%), 1fr));
-  gap: 0.7rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr));
+  grid-auto-rows: 1fr;
+  align-items: stretch;
+  gap: 0.72rem;
+}
+
+.option-grid > .option-card {
+  height: 100%;
 }
 
 .option-card {
   min-width: 0;
+  min-height: 62px;
   position: relative;
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  padding: 0.8rem 0.95rem;
+  gap: 0.65rem;
+  padding: 0.78rem 0.95rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-strong);
   background: var(--bg-elevated);
   cursor: pointer;
   user-select: none;
   font-size: 0.9rem;
-  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+  line-height: 1.35;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast),
+    box-shadow var(--transition-fast), color var(--transition-fast);
+}
+
+.option-card span {
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .option-card:hover {
   border-color: var(--accent-primary);
+  background: var(--bg-card-hover);
 }
 
 .option-card .icon {
   color: var(--text-muted);
 }
 
+.option-card:has(input:focus-visible) {
+  border-color: var(--accent-primary);
+  box-shadow: var(--shadow-focus);
+}
+
 .option-card:has(input:checked) {
   border-color: var(--accent-primary);
   background: var(--bg-pill);
+  color: var(--text-primary);
+  font-weight: 500;
 }
 
 .option-card:has(input:checked) .icon {
   color: var(--accent-primary);
+}
+
+@media (max-width: 560px) {
+  .option-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(155px, 100%), 1fr));
+    gap: 0.6rem;
+  }
+  .option-card {
+    min-height: 58px;
+    padding: 0.7rem 0.82rem;
+    font-size: 0.86rem;
+  }
 }

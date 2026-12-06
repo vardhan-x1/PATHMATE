@@ -15,7 +15,7 @@ def infer_education_levels(courses: list[str]) -> list[str]:
     joined = " | ".join(c.lower() for c in (courses or []))
     if any(k in joined for k in ("intermediate", "mpc", "bipc", "mec", "cec", "hec")):
         levels.append("Intermediate (10+2)")
-    if any(k in joined for k in ("diploma", "polytechnic", "gnm", "d.pharm", "dmlt")):
+    if any(k in joined for k in ("diploma", "polytechnic", "gnm", "d.pharm", "dmlt", "cpl")):
         levels.append("Diploma / Polytechnic")
     if any(
         k in joined
@@ -23,7 +23,7 @@ def infer_education_levels(courses: list[str]) -> list[str]:
             "b.tech", "b.e.", "mbbs", "bds", "bpt", "b.sc", "b.com", "bba", "bms",
             "bca", "b.des", "b.arch", "b.plan", "b.pharm", "ba llb", "bba llb",
             "llb", "b.a.", "bfa", "b.v.sc", "b.f.sc", "b.optom", "bhm", "bs ",
-            "bs-ms", "ipm", "ipl", "b.chem", "integrated",
+            "bs-ms", "ipm", "ipl", "b.chem", "integrated", "b.p.ed", "b.p.e.s",
         )
     ):
         levels.append("Undergraduate")
@@ -32,6 +32,7 @@ def infer_education_levels(courses: list[str]) -> list[str]:
         for k in (
             "m.tech", "m.sc", "mba", "pgdm", "pgp", "md/ms", "dm/mch", "llm",
             "m.des", "m.pharm", "ms (pharm)", "mpp", "mha", "m.a.", "dual degree",
+            "m.arch", "m.plan", "mfa", "m.p.ed", "m.p.e.s", "pg diploma", "apppa",
         )
     ):
         levels.append("Postgraduate")

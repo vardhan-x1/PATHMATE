@@ -10,8 +10,8 @@
       <a href="{{ url_for('auth.register') }}" class="auth-tab is-active" aria-current="page">{{ icon('user-plus', 15) }} Register</a>
     </div>
 
-    <h1 style="font-size:1.55rem;margin-bottom:0.3rem;">Create your account</h1>
-    <p style="font-size:0.93rem;margin-bottom:1.45rem;">Verify your email with a one-time passcode to get started.</p>
+    <h1 class="auth-title">Create your account</h1>
+    <p class="auth-subtitle">Verify your email with a one-time passcode to get started.</p>
 
     <form method="POST" action="{{ url_for('auth.register') }}" id="register-form" novalidate>
       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
@@ -57,12 +57,12 @@
         </div>
       </div>
 
-      <button type="submit" class="btn btn-primary" style="width:100%;margin-top:0.5rem;" id="register-submit-btn">
+      <button type="submit" class="btn btn-primary auth-submit-btn" id="register-submit-btn">
         Register {{ icon('check', 17) }}
       </button>
     </form>
 
-    <p style="text-align:center;margin:1.3rem 0 0;font-size:0.9rem;">
+    <p class="auth-footer-note">
       Already have an account?
       <a href="{{ url_for('auth.login') }}">Login here</a>
     </p>

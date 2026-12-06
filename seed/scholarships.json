@@ -1832,7 +1832,8 @@
       "Pharmacy",
       "Architecture",
       "M.Tech",
-      "M.Pharm"
+      "M.Pharm",
+      "Aerospace"
     ],
     "eligibility_json": {
       "min_percentage": null,
@@ -3212,5 +3213,339 @@
     "source": "UP Scholarship Official Portal (https://scholarship.up.gov.in/)",
     "verification_status": "portal_reference",
     "last_verified_at": "2026-12-05"
+  },
+  {
+    "name": "Khelo India Athlete (KIA) Talent Development Scholarship",
+    "slug": "khelo-india-athlete-kia-talent-development-scholarship",
+    "provider": "Ministry of Youth Affairs and Sports (MYAS) / SAI",
+    "description": "National sports talent development scholarship providing annual financial training support plus Out-of-Pocket Allowance (OPA) for scouted Khelo India Athletes across recognized disciplines. Register profile on NSRS; selection happens via recognized competitions and Talent Identification Committees rather than direct open form submission.",
+    "education_levels_json": [
+      "Class 10",
+      "Class 11-12",
+      "Undergraduate"
+    ],
+    "courses_json": [
+      "All",
+      "Sports"
+    ],
+    "eligibility_json": {
+      "min_percentage": null,
+      "categories": [
+        "All"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Maintenance",
+        "Accommodation",
+        "General financial assistance"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Scouting & NSRS Selection Cycles",
+      "source_url": "https://nsrs.kheloindia.gov.in/"
+    },
+    "family_income_limit": null,
+    "award_amount_min": 120000,
+    "award_amount_max": 628000,
+    "award_summary": "Up to ₹6,28,000/yr total support package (incl. ₹10,000/month OPA) per MYAS norms",
+    "required_documents_json": [
+      "NSRS Digital Athlete Profile",
+      "Aadhaar Card & Municipal Birth Certificate",
+      "Class 10 / School Bonafide Certificate",
+      "Verified State/National Sports Achievement Certificates"
+    ],
+    "deadline": "Ongoing scouting & championship cycles (verify on NSRS)",
+    "official_application_url": "https://nsrs.kheloindia.gov.in/",
+    "source": "Khelo India NSRS Official Portal (https://nsrs.kheloindia.gov.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "name": "Sports Authority of India (SAI) NCOE & STC Support Scheme",
+    "slug": "sai-ncoe-stc-sports-support-scheme",
+    "provider": "Sports Authority of India (SAI), Govt. of India",
+    "description": "Promotional athlete support through SAI Training Centres (STC) and National Centres of Excellence (NCOE) selected via announced open selection trials, covering coaching, kits, medical support, and stipends.",
+    "education_levels_json": [
+      "Class 10",
+      "Class 11-12",
+      "Diploma / Polytechnic",
+      "Undergraduate"
+    ],
+    "courses_json": [
+      "All",
+      "Sports"
+    ],
+    "eligibility_json": {
+      "min_percentage": null,
+      "categories": [
+        "All"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Accommodation",
+        "Maintenance",
+        "General financial assistance"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Regional Open Selection Trials",
+      "source_url": "https://sportsauthorityofindia.nic.in/"
+    },
+    "family_income_limit": null,
+    "award_amount_min": null,
+    "award_amount_max": null,
+    "award_summary": "Free coaching, sports kit, medical/insurance & residential/non-residential stipend per SAI norms",
+    "required_documents_json": [
+      "Aadhaar Card & Verified Age/Birth Certificate",
+      "Sports Achievement Certificates",
+      "Medical Fitness Certificate"
+    ],
+    "deadline": "Verify regional selection trial dates on SAI portal",
+    "official_application_url": "https://sportsauthorityofindia.nic.in/",
+    "source": "SAI Official Portal (https://sportsauthorityofindia.nic.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "name": "Pandit Deendayal Upadhyay National Welfare Fund for Sportspersons (PDUNWFS)",
+    "slug": "pandit-deendayal-upadhyay-national-welfare-fund-sportspersons",
+    "provider": "Ministry of Youth Affairs and Sports (MYAS), Govt. of India",
+    "description": "Direct Benefit Transfer (DBT) welfare assistance for eligible meritorious sportspersons, coaches, and athletes needing medical, training equipment, or living support.",
+    "education_levels_json": [
+      "Class 11-12",
+      "Diploma / Polytechnic",
+      "Undergraduate",
+      "Postgraduate"
+    ],
+    "courses_json": [
+      "All",
+      "Sports"
+    ],
+    "eligibility_json": {
+      "min_percentage": null,
+      "categories": [
+        "All"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "General financial assistance",
+        "Maintenance"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Continuous DBT Application Window",
+      "source_url": "https://www.dbtyas-sports.gov.in/"
+    },
+    "family_income_limit": null,
+    "award_amount_min": null,
+    "award_amount_max": null,
+    "award_summary": "Case-based welfare, training equipment & medical grants per MYAS DBT norms",
+    "required_documents_json": [
+      "Aadhaar Card & Bank Details",
+      "Verified Sports Participation / Medal Certificates",
+      "Income Proof / Supporting Justification Documents"
+    ],
+    "deadline": "Ongoing (verify current guidelines on dbtyas-sports.gov.in)",
+    "official_application_url": "https://www.dbtyas-sports.gov.in/",
+    "source": "MYAS DBT Sports Portal (https://www.dbtyas-sports.gov.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "name": "MSJE Central Sector Free Coaching Scheme (UPSC, State PSC & Competitive Exams)",
+    "slug": "msje-free-coaching-scheme-upsc-state-psc",
+    "provider": "Ministry of Social Justice & Empowerment, Govt. of India",
+    "description": "Supports eligible SC, OBC, and PM CARES beneficiaries with coaching fee reimbursement (with notified ceiling up to ₹1,20,000 for UPSC/SPSC preparation) plus monthly stipend.",
+    "education_levels_json": [
+      "Undergraduate",
+      "Postgraduate"
+    ],
+    "courses_json": [
+      "All",
+      "Public Administration"
+    ],
+    "eligibility_json": {
+      "min_percentage": null,
+      "categories": [
+        "SC",
+        "OBC"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Tuition fees",
+        "Books",
+        "Maintenance"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Annual / Cycle-based via NSP & MSJE",
+      "source_url": "https://scholarships.gov.in/"
+    },
+    "family_income_limit": 800000,
+    "award_amount_min": 48000,
+    "award_amount_max": 120000,
+    "award_summary": "Coaching fee support (up to ₹1,20,000 cap for UPSC/SPSC) + monthly stipend per MSJE norms",
+    "required_documents_json": [
+      "Aadhaar Card",
+      "Caste / Community Certificate (SC / OBC)",
+      "Family Income Certificate (<= ₹8,00,000/yr)",
+      "Graduation / Class 12 Marksheet"
+    ],
+    "deadline": "Verify active cycle on NSP / socialjustice.gov.in",
+    "official_application_url": "https://scholarships.gov.in/",
+    "source": "MSJE / NSP Official Portal (https://scholarships.gov.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "name": "Ministry of Culture Scholarship to Young Artists in Different Cultural Fields",
+    "slug": "ministry-of-culture-young-artists-scholarship",
+    "provider": "Ministry of Culture, Govt. of India",
+    "description": "Supports young practitioners aged 18–25 pursuing advanced training under recognized gurus/institutions in classical music, dance, theatre, visual arts, and cultural performance.",
+    "education_levels_json": [
+      "Class 11-12",
+      "Diploma / Polytechnic",
+      "Undergraduate",
+      "Postgraduate"
+    ],
+    "courses_json": [
+      "All",
+      "Media"
+    ],
+    "eligibility_json": {
+      "min_percentage": null,
+      "categories": [
+        "All"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Maintenance",
+        "General financial assistance"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Annual",
+      "source_url": "https://culture.gov.in/"
+    },
+    "family_income_limit": null,
+    "award_amount_min": 60000,
+    "award_amount_max": 60000,
+    "award_summary": "Monthly scholarship stipend for 2 years per Ministry of Culture scheme norms (verify current rate on portal)",
+    "required_documents_json": [
+      "Age & Identity Proof (18-25 years)",
+      "Training Endorsement from Guru / Recognized Institution",
+      "Portfolio / Audition / Performance Recordings"
+    ],
+    "deadline": "Check annual notification on culture.gov.in",
+    "official_application_url": "https://culture.gov.in/",
+    "source": "Ministry of Culture Official Portal (https://culture.gov.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "name": "CCRT Cultural Talent Search Scholarship Scheme (CTSS)",
+    "slug": "ccrt-cultural-talent-search-scholarship-ctss",
+    "provider": "Centre for Cultural Resources and Training (Ministry of Culture)",
+    "description": "Nurtures young students aged 10–14 demonstrating artistic talent in traditional performing arts, crafts, and visual media.",
+    "education_levels_json": [
+      "Class 10"
+    ],
+    "courses_json": [
+      "All",
+      "Media"
+    ],
+    "eligibility_json": {
+      "min_percentage": null,
+      "categories": [
+        "All"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [],
+      "assistance_types": [
+        "Tuition fees",
+        "General financial assistance"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Annual",
+      "source_url": "https://ccrtindia.gov.in/"
+    },
+    "family_income_limit": null,
+    "award_amount_min": null,
+    "award_amount_max": null,
+    "award_summary": "Annual scholarship + tuition reimbursement for guru/institution training per CCRT norms",
+    "required_documents_json": [
+      "Age Certificate (10-14 years)",
+      "School / Guardian Endorsement",
+      "Audition / Art Work Samples"
+    ],
+    "deadline": "Verify application dates on ccrtindia.gov.in",
+    "official_application_url": "https://ccrtindia.gov.in/",
+    "source": "CCRT Official Portal (https://ccrtindia.gov.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "name": "IIST Merit & Income-Based Tuition Fee Waiver / Financial Assistance",
+    "slug": "iist-merit-income-tuition-waiver-financial-assistance",
+    "provider": "Indian Institute of Space Science and Technology (IIST)",
+    "description": "Institutional financial assistance providing full or partial semester tuition waivers for B.Tech Aerospace, Avionics, and Dual-Degree students based on JEE Advanced AIR, 9.0+ semester CGPA, or income criteria.",
+    "education_levels_json": [
+      "Undergraduate"
+    ],
+    "courses_json": [
+      "Aerospace",
+      "Engineering"
+    ],
+    "eligibility_json": {
+      "min_percentage": 75.0,
+      "categories": [
+        "All"
+      ],
+      "gender": "All",
+      "disability_required": false,
+      "college_types": [
+        "Government"
+      ],
+      "assistance_types": [
+        "Tuition fees"
+      ],
+      "states": [
+        "All India"
+      ],
+      "application_frequency": "Semester-based (IIST Enrolled Students)",
+      "source_url": "https://www.iist.ac.in/"
+    },
+    "family_income_limit": 500000,
+    "award_amount_min": null,
+    "award_amount_max": null,
+    "award_summary": "Full or partial semester tuition waiver based on JEE Advanced rank, >=9.0 CGPA, or income criteria",
+    "required_documents_json": [
+      "JEE Advanced Rank & IIST Admission Record",
+      "Semester Grade Sheet (CGPA >= 9.0 for merit continuity)",
+      "Family Income Certificate (if applying under income concession)"
+    ],
+    "deadline": "Per IIST semester academic calendar (iist.ac.in)",
+    "official_application_url": "https://www.iist.ac.in/",
+    "source": "IIST Official Portal (https://www.iist.ac.in/)",
+    "verification_status": "portal_reference",
+    "last_verified_at": "2026-12-06"
   }
 ]

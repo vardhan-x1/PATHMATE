@@ -116,8 +116,20 @@ def create_app(config_name: str | None = None) -> Flask:
     def load_user(user_id: str):
         from app.models.user import User
 
+        raw = str(user_id or "")
+        if ":" in raw:
+            uid_part, ver_part = raw.split(":", 1)
+            try:
+                user = db.session.get(User, int(uid_part))
+                expected_ver = int(ver_part)
+            except (TypeError, ValueError):
+                return None
+            if user is None or (user.session_version or 1) != expected_ver:
+                return None
+            return user
+
         try:
-            return db.session.get(User, int(user_id))
+            return db.session.get(User, int(raw))
         except (TypeError, ValueError):
             return None
 

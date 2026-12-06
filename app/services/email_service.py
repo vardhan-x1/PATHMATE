@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import secrets
 from datetime import timedelta
 
@@ -10,7 +11,7 @@ from flask import current_app
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from app.extensions import db
-from app.models.user import OTPVerification, ensure_utc, utcnow
+from app.models.user import OTPVerification, PasswordResetToken, ensure_utc, utcnow
 
 BREVO_ENDPOINT = "https://api.brevo.com/v3/smtp/email"
 
@@ -234,3 +235,124 @@ def verify_otp_code(
     record.verified = True
     db.session.commit()
     return True, "Email verified successfully."
+
+
+def hash_reset_token(raw_token: str) -> str:
+    """Compute SHA-256 hex digest of a raw password reset token."""
+    return hashlib.sha256((raw_token or "").encode("utf-8")).hexdigest()
+
+
+def create_password_reset_token(user) -> tuple[str, PasswordResetToken]:
+    """Generate a single-use, time-limited password reset token stored strictly hashed."""
+    now = utcnow()
+    expiry_mins = int(current_app.config.get("PASSWORD_RESET_EXPIRY_MINUTES", 20))
+
+    # Invalidate any previously issued unused tokens for this user
+    (
+        PasswordResetToken.query.filter_by(user_id=user.id, used_at=None).update(
+            {"used_at": now}
+        )
+    )
+
+    raw_token = secrets.token_urlsafe(32)
+    record = PasswordResetToken(
+        user_id=user.id,
+        token_hash=hash_reset_token(raw_token),
+        expires_at=now + timedelta(minutes=expiry_mins),
+        used_at=None,
+    )
+    db.session.add(record)
+    db.session.commit()
+    return raw_token, record
+
+
+def get_valid_reset_token(raw_token: str) -> tuple[PasswordResetToken | None, str]:
+    """Validate a raw password reset token without marking it used."""
+    cleaned = (raw_token or "").strip()
+    if not cleaned:
+        return None, "Invalid password reset link."
+
+    record = PasswordResetToken.query.filter_by(
+        token_hash=hash_reset_token(cleaned)
+    ).first()
+    if record is None:
+        return None, "This password reset link is invalid."
+    if record.used_at is not None:
+        return None, "This password reset link has already been used."
+
+    expires_at = ensure_utc(record.expires_at)
+    if expires_at is not None and expires_at < utcnow():
+        return None, "This password reset link has expired. Please request a new one."
+
+    return record, ""
+
+
+def send_password_reset_email(user, reset_url: str) -> tuple[bool, str, int]:
+    """Send a password reset link via Brevo without logging sensitive tokens or keys."""
+    api_key = (current_app.config.get("BREVO_API_KEY") or "").strip()
+    sender_email = (
+        current_app.config.get("BREVO_SENDER_EMAIL") or "pathmate.help@gmail.com"
+    ).strip()
+    sender_name = (current_app.config.get("BREVO_SENDER_NAME") or "PATHMATE").strip()
+    expiry_mins = int(current_app.config.get("PASSWORD_RESET_EXPIRY_MINUTES", 20))
+
+    if not api_key:
+        current_app.logger.error(
+            "Password reset email skipped: missing BREVO_API_KEY configuration."
+        )
+        return (
+            False,
+            "Email service is not configured on the server.",
+            503,
+        )
+
+    payload = {
+        "sender": {"name": sender_name, "email": sender_email},
+        "to": [{"email": user.email}],
+        "subject": "Reset Your PATHMATE Password",
+        "htmlContent": (
+            "<div style='font-family:Arial,sans-serif;max-width:540px;margin:0 auto;padding:24px;'>"
+            "<h2 style='color:#596B50;margin-bottom:8px;'>PATHMATE Password Reset</h2>"
+            "<p style='color:#334155;'>We received a request to reset your PATHMATE account password. "
+            "Use the button below to choose a new password:</p>"
+            f"<p style='margin:22px 0;'><a href='{reset_url}' "
+            "style='display:inline-block;padding:12px 22px;background:#596B50;color:#F4F3EE;"
+            "text-decoration:none;border-radius:8px;font-weight:600;'>Reset Password</a></p>"
+            f"<p style='color:#64748b;font-size:13px;'>This single-use link expires in {expiry_mins} minutes. "
+            "If you did not request a password reset, you can safely ignore this email.</p>"
+            "</div>"
+        ),
+        "textContent": (
+            f"Reset your PATHMATE password using this link (expires in {expiry_mins} minutes): {reset_url}\n"
+            "If you did not request this reset, you can safely ignore this email."
+        ),
+    }
+
+    try:
+        resp = requests.post(
+            BREVO_ENDPOINT,
+            json=payload,
+            headers={
+                "api-key": api_key,
+                "Content-Type": "application/json",
+                "Accept": "application/json",
+            },
+            timeout=10,
+        )
+    except requests.RequestException as exc:
+        current_app.logger.error(
+            "Brevo password reset delivery request failed: error=%s", type(exc).__name__
+        )
+        return False, "Unable to reach email service.", 503
+
+    if resp.status_code not in (200, 201, 202):
+        err_code, err_msg = _extract_brevo_error(resp)
+        current_app.logger.error(
+            "Brevo password reset delivery rejected: status=%s code=%s message=%s",
+            resp.status_code,
+            err_code or "unknown",
+            err_msg or "no details",
+        )
+        return False, "Email delivery failed.", 502
+
+    return True, "Password reset instructions sent.", 200

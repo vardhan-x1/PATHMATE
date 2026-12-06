@@ -354,3 +354,142 @@ def test_brevo_error_responses_logged_without_leaking_secrets(app, client, monke
         assert secret_key not in caplog.text
         assert secret_key not in data["error"]
         assert body["message"] in caplog.text
+
+
+def test_forgot_and_reset_password_lifecycle(app, client, monkeypatch, caplog):
+    import re
+    from flask import g
+    from app.models.user import PasswordResetToken
+
+    with app.app_context():
+        u = create_user("ResetStudent", "reset@example.com", "OldPass123!")
+        uid = u.id
+
+    app.config["BREVO_API_KEY"] = "test-reset-brevo-key"
+    sent_payloads = []
+
+    def fake_post(url, json=None, headers=None, timeout=10):
+        sent_payloads.append(json)
+        m = MagicMock()
+        m.status_code = 201
+        return m
+
+    monkeypatch.setattr("app.services.email_service.requests.post", fake_post)
+
+    # Login page shows Forgot password? link and active session works before reset
+    login_html = client.get("/login").data.decode("utf-8")
+    assert "/forgot-password" in login_html
+    login_user_client(client, "reset@example.com", "OldPass123!")
+    assert client.get("/dashboard").status_code == 200
+
+    # Use an unauthenticated second client (clear shared pytest AppContext.g cache)
+    g.pop("_login_user", None)
+    g.pop("csrf_token", None)
+    reset_client = app.test_client()
+    forgot_page = reset_client.get("/forgot-password")
+    assert forgot_page.status_code == 200
+    csrf = extract_csrf_token(forgot_page.data)
+
+    # Anti-enumeration: unknown email returns generic 200 without sending email or creating token
+    unknown_resp = reset_client.post(
+        "/forgot-password",
+        data={"csrf_token": csrf, "email": "nobody@example.com"},
+    )
+    assert unknown_resp.status_code == 200
+    assert b"if an account matches that email" in unknown_resp.data.lower()
+    assert len(sent_payloads) == 0
+
+    # Valid email dispatches hashed token link via Brevo
+    with caplog.at_level("INFO"):
+        known_resp = reset_client.post(
+            "/forgot-password",
+            data={"csrf_token": csrf, "email": "reset@example.com"},
+        )
+    assert known_resp.status_code == 200
+    assert b"if an account matches that email" in known_resp.data.lower()
+    assert len(sent_payloads) == 1
+
+    reset_match = re.search(r"/reset-password/([A-Za-z0-9_-]+)", sent_payloads[0]["textContent"])
+    assert reset_match
+    raw_token = reset_match.group(1)
+    assert raw_token not in caplog.text
+
+    with app.app_context():
+        tok_row = PasswordResetToken.query.filter_by(user_id=uid, used_at=None).first()
+        assert tok_row is not None
+        assert tok_row.token_hash != raw_token
+
+    # Reset page GET renders valid form
+    rp_get = reset_client.get(f"/reset-password/{raw_token}")
+    assert rp_get.status_code == 200
+    rp_csrf = extract_csrf_token(rp_get.data)
+
+    # Weak password (no digit) rejected
+    weak_post = reset_client.post(
+        f"/reset-password/{raw_token}",
+        data={
+            "csrf_token": rp_csrf,
+            "password": "OnlyLettersPassword",
+            "confirm_password": "OnlyLettersPassword",
+        },
+    )
+    assert weak_post.status_code == 400
+    assert b"letter and one number" in weak_post.data
+
+    # Valid password reset succeeds, consumes token, and invalidates existing sessions
+    ok_post = reset_client.post(
+        f"/reset-password/{raw_token}",
+        data={
+            "csrf_token": rp_csrf,
+            "password": "NewStrongPass2026",
+            "confirm_password": "NewStrongPass2026",
+        },
+        follow_redirects=False,
+    )
+    assert ok_post.status_code == 302
+    assert "/login" in ok_post.headers["Location"]
+
+    # Prior authenticated session on first client is now invalidated
+    g.pop("_login_user", None)
+    g.pop("csrf_token", None)
+    stale_dash = client.get("/dashboard", follow_redirects=False)
+    assert stale_dash.status_code == 302
+    assert "/login" in stale_dash.headers["Location"]
+
+    # Token reuse blocked
+    g.pop("_login_user", None)
+    g.pop("csrf_token", None)
+    reuse = reset_client.get(f"/reset-password/{raw_token}")
+    assert reuse.status_code == 400
+    assert b"already been used" in reuse.data.lower()
+
+    # Old password fails, new password succeeds
+    login_csrf = extract_csrf_token(reset_client.get("/login").data)
+    old_login = reset_client.post(
+        "/login",
+        data={"csrf_token": login_csrf, "email": "reset@example.com", "password": "OldPass123!"},
+    )
+    assert old_login.status_code == 401
+    new_login = reset_client.post(
+        "/login",
+        data={"csrf_token": login_csrf, "email": "reset@example.com", "password": "NewStrongPass2026"},
+        follow_redirects=False,
+    )
+    assert new_login.status_code == 302
+    assert "/dashboard" in new_login.headers["Location"]
+
+    # Expired token rejected cleanly
+    with app.app_context():
+        u_obj = db.session.get(User, uid)
+        from app.services.email_service import create_password_reset_token
+
+        exp_raw, exp_rec = create_password_reset_token(u_obj)
+        exp_rec.expires_at = utcnow() - timedelta(minutes=5)
+        db.session.commit()
+
+    g.pop("_login_user", None)
+    g.pop("csrf_token", None)
+    exp_client = app.test_client()
+    exp_get = exp_client.get(f"/reset-password/{exp_raw}")
+    assert exp_get.status_code == 400
+    assert b"expired" in exp_get.data.lower()

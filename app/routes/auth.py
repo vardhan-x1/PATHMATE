@@ -9,8 +9,14 @@ from flask import Blueprint, flash, jsonify, redirect, render_template, request,
 from flask_login import current_user, login_required, login_user, logout_user
 
 from app.extensions import db, limiter
-from app.models.user import User, UserProfile
-from app.services.email_service import send_otp_email, verify_otp_code
+from app.models.user import PasswordResetToken, User, UserProfile, utcnow
+from app.services.email_service import (
+    create_password_reset_token,
+    get_valid_reset_token,
+    send_otp_email,
+    send_password_reset_email,
+    verify_otp_code,
+)
 
 auth_bp = Blueprint("auth", __name__)
 
@@ -141,6 +147,114 @@ def register():
         return redirect(url_for("auth.login"))
 
     return render_template("auth/register.html", form_data={})
+
+
+@auth_bp.route("/forgot-password", methods=["GET", "POST"])
+@limiter.limit(max_requests=5, window_seconds=120, key_prefix="auth_forgot_password")
+def forgot_password():
+    """Handle password reset requests without revealing whether an email exists."""
+    if current_user.is_authenticated:
+        return redirect(url_for("dashboard.index"))
+
+    if request.method == "POST":
+        raw_email = request.form.get("email", "")
+        ok_email, canonical_email = _normalize_email(raw_email)
+        if not ok_email:
+            flash("Please enter a valid email address.", "error")
+            return (
+                render_template(
+                    "auth/forgot_password.html",
+                    email=raw_email,
+                    submitted=False,
+                ),
+                400,
+            )
+
+        user = User.query.filter_by(email=canonical_email).first()
+        if user is not None:
+            raw_token, _ = create_password_reset_token(user)
+            reset_url = url_for("auth.reset_password", token=raw_token, _external=True)
+            send_password_reset_email(user, reset_url)
+
+        flash(
+            "If an account matches that email address, we've sent password reset instructions. Please check your inbox.",
+            "info",
+        )
+        return render_template(
+            "auth/forgot_password.html",
+            email="",
+            submitted=True,
+        )
+
+    return render_template("auth/forgot_password.html", email="", submitted=False)
+
+
+def _validate_reset_password_strength(password: str, confirm_password: str) -> str | None:
+    if len(password) < 8:
+        return "Password must be at least 8 characters long."
+    if not any(ch.isalpha() for ch in password) or not any(ch.isdigit() for ch in password):
+        return "Password must include at least one letter and one number."
+    if password != confirm_password:
+        return "Passwords do not match."
+    return None
+
+
+@auth_bp.route("/reset-password/<token>", methods=["GET", "POST"])
+@limiter.limit(max_requests=10, window_seconds=300, key_prefix="auth_reset_password")
+def reset_password(token: str):
+    """Verify a single-use reset token and update the user's password securely."""
+    if current_user.is_authenticated:
+        return redirect(url_for("dashboard.index"))
+
+    record, err_reason = get_valid_reset_token(token)
+    if record is None or record.user is None:
+        return (
+            render_template(
+                "auth/reset_password.html",
+                token=token,
+                token_valid=False,
+                error_reason=err_reason or "This password reset link is invalid or expired.",
+            ),
+            400,
+        )
+
+    if request.method == "POST":
+        new_pw = request.form.get("password") or ""
+        confirm_pw = request.form.get("confirm_password") or ""
+
+        strength_err = _validate_reset_password_strength(new_pw, confirm_pw)
+        if strength_err:
+            flash(strength_err, "error")
+            return (
+                render_template(
+                    "auth/reset_password.html",
+                    token=token,
+                    token_valid=True,
+                    error_reason="",
+                ),
+                400,
+            )
+
+        now = utcnow()
+        user = record.user
+        record.used_at = now
+        PasswordResetToken.query.filter_by(user_id=user.id, used_at=None).update(
+            {"used_at": now}
+        )
+        user.set_password(new_pw)
+        user.session_version = (user.session_version or 1) + 1
+        user.updated_at = now
+        db.session.commit()
+
+        flash("Your password has been reset. Please log in with your new password.", "success")
+        return redirect(url_for("auth.login"))
+
+    return render_template(
+        "auth/reset_password.html",
+        token=token,
+        token_valid=True,
+        error_reason="",
+    )
 
 
 @auth_bp.route("/logout", methods=["POST"])

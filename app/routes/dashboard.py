@@ -6,6 +6,7 @@ from flask import Blueprint, render_template
 from flask_login import login_required
 
 from app.models.career import Career
+from app.models.college import College
 from app.models.sector import Sector
 
 dashboard_bp = Blueprint("dashboard", __name__)
@@ -53,4 +54,7 @@ def index():
         "dashboard/dashboard.html",
         interest_sectors=interest_sectors,
         featured_careers=featured_careers,
+        total_sectors=Sector.query.count(),
+        total_careers=Career.query.count(),
+        total_colleges=College.query.count(),
     )

@@ -25,6 +25,9 @@ QUESTIONNAIRE_OPTIONS = {
         "Fine Arts & Design",
         "Civics, History & Law",
         "Environmental Science & Agriculture",
+        "Media & Communication",
+        "Physical Education & Sports",
+        "Political Science & Public Policy",
     ],
     "interests": [
         "Computers",
@@ -36,6 +39,10 @@ QUESTIONNAIRE_OPTIONS = {
         "Mathematics",
         "Science",
         "Technology",
+        "Media & Storytelling",
+        "Aviation & Space",
+        "Sports & Fitness",
+        "Public Service & Governance",
         "Others",
     ],
     "work_hours": [
@@ -52,6 +59,9 @@ QUESTIONNAIRE_OPTIONS = {
         "Remote",
         "Outdoor",
         "Construction site",
+        "Studio / Media",
+        "Sports Field / Academy",
+        "Airfield / Flight Ops",
         "Flexible",
     ],
     "salary_ranges": [

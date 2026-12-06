@@ -170,9 +170,9 @@
       <div id="interest-results-list" class="grid grid-2">
         {% for res in saved_results %}
           <article class="glass-panel glass-panel-interactive card">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:0.75rem;">
               <h3 class="card-title">{{ res.sector_name }}</h3>
-              <span class="badge badge-accent">{{ res.score }}% Match</span>
+              <span class="badge badge-accent" style="flex-shrink:0;white-space:nowrap;">{{ res.score }}% Match</span>
             </div>
             <div class="meter-track"><div class="meter-fill" style="width:{{ res.score }}%;"></div></div>
             <p class="card-desc" style="font-size:0.9rem;">{{ res.short_description }}</p>

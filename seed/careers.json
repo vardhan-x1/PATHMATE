@@ -1353,41 +1353,43 @@
     "last_verified_at": "2026-12-01"
   },
   {
-    "sector_slug": "civil-engineering-construction",
-    "title": "Urban & Regional Planner",
-    "slug": "urban-regional-planner",
+    "sector_slug": "architecture-urban-planning",
+    "title": "Architectural Urban & Master Planner",
+    "slug": "architectural-urban-master-planner",
     "is_featured": false,
-    "description": "Designs sustainable urban neighborhoods, zoning policies, and public transit corridors.",
-    "entry_salary_min": 400000,
-    "entry_salary_max": 750000,
+    "description": "Prepares city master plans, zoning regulations, sustainable land-use strategies, and civic infrastructure blueprints.",
+    "entry_salary_min": 450000,
+    "entry_salary_max": 800000,
     "mid_salary_min": 950000,
-    "mid_salary_max": 1800000,
-    "education_requirements": "B.Plan / B.Arch + M.Plan",
+    "mid_salary_max": 1900000,
+    "education_requirements": "B.Plan or B.Arch + M.Plan (Urban & Regional Planning) via GATE / CEED / university entrance",
     "skills_json": [
-      "GIS",
-      "Land Use Zoning",
-      "Transit Planning",
-      "Smart City Frameworks"
+      "Urban Zoning",
+      "GIS Spatial Analysis",
+      "Master Planning",
+      "Public Transit Strategy",
+      "Policy Drafting"
     ],
     "certifications_json": [
-      "ITPI Membership"
+      "ITPI Membership",
+      "Esri GIS Spatial Planning Certificate"
     ],
     "roadmap_json": [
-      "Build foundational knowledge in GIS, Land Use Zoning during school or early diploma/degree coursework.",
-      "Complete formal education: B.Plan / B.Arch + M.Plan.",
-      "Build practical projects or internships applying Transit Planning, Smart City Frameworks.",
-      "Earn relevant credentials (ITPI Membership) and prepare a portfolio or placement readiness.",
-      "Enter junior roles and advance toward senior specialist tracks in Civil Engineering & Construction."
+      "Build foundational capability in Urban Zoning and GIS Spatial Analysis during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: B.Plan or B.Arch + M.Plan (Urban & Regional Planning) via GATE / CEED / university entrance.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Master Planning and Public Transit Strategy.",
+      "Earn recognized credentials (ITPI Membership, Esri GIS Spatial Planning Certificate) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Architecture & Urban Planning."
     ],
-    "stress_level": "Low",
-    "work_timings": "8 hrs/day",
-    "work_environment": "Office",
-    "future_demand_rating": 4.3,
-    "automation_exposure_rating": 2.1,
-    "overall_rating": 4.3,
+    "stress_level": "Moderate",
+    "work_timings": "8-9 hrs/day",
+    "work_environment": "Office / Field",
+    "future_demand_rating": 4.5,
+    "automation_exposure_rating": 1.9,
+    "overall_rating": 4.4,
     "source": "PATHMATE Structured Career Reference (Estimated)",
     "verification_status": "pathmate_estimate",
-    "last_verified_at": "2026-12-01"
+    "last_verified_at": "2026-12-06"
   },
   {
     "sector_slug": "civil-engineering-construction",
@@ -1649,42 +1651,42 @@
     "last_verified_at": "2026-12-01"
   },
   {
-    "sector_slug": "civil-engineering-construction",
-    "title": "Green Building Consultant",
-    "slug": "green-building-consultant",
+    "sector_slug": "architecture-urban-planning",
+    "title": "Sustainable Building & LEED Architect",
+    "slug": "sustainable-leed-architect",
     "is_featured": false,
-    "description": "Advises developers on energy-efficient, low-carbon, and sustainable building certifications.",
-    "entry_salary_min": 400000,
-    "entry_salary_max": 750000,
-    "mid_salary_min": 1000000,
-    "mid_salary_max": 1900000,
-    "education_requirements": "B.Arch / B.Tech Civil",
+    "description": "Optimizes building energy modeling, daylighting, net-zero water strategies, and green certification compliance.",
+    "entry_salary_min": 500000,
+    "entry_salary_max": 900000,
+    "mid_salary_min": 1100000,
+    "mid_salary_max": 2200000,
+    "education_requirements": "B.Arch / B.Tech Civil + M.Tech / M.Arch Sustainable Architecture",
     "skills_json": [
-      "Energy Modeling",
-      "LEED / GRIHA",
-      "Solar Integration",
-      "Water Efficiency"
+      "Energy Simulation (eQUEST/IES)",
+      "LEED & GRIHA Standards",
+      "Thermal Envelope Analysis",
+      "Carbon Auditing"
     ],
     "certifications_json": [
-      "IGBC AP",
-      "LEED AP"
+      "LEED AP BD+C",
+      "IGBC AP / GRIHA Certified Evaluator"
     ],
     "roadmap_json": [
-      "Build foundational knowledge in Energy Modeling, LEED / GRIHA during school or early diploma/degree coursework.",
-      "Complete formal education: B.Arch / B.Tech Civil.",
-      "Build practical projects or internships applying Solar Integration, Water Efficiency.",
-      "Earn relevant credentials (IGBC AP, LEED AP) and prepare a portfolio or placement readiness.",
-      "Enter junior roles and advance toward senior specialist tracks in Civil Engineering & Construction."
+      "Build foundational capability in Energy Simulation (eQUEST/IES) and LEED & GRIHA Standards during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: B.Arch / B.Tech Civil + M.Tech / M.Arch Sustainable Architecture.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Thermal Envelope Analysis and Carbon Auditing.",
+      "Earn recognized credentials (LEED AP BD+C, IGBC AP / GRIHA Certified Evaluator) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Architecture & Urban Planning."
     ],
-    "stress_level": "Low",
-    "work_timings": "8 hrs/day",
+    "stress_level": "Moderate",
+    "work_timings": "8-9 hrs/day",
     "work_environment": "Office",
-    "future_demand_rating": 4.5,
-    "automation_exposure_rating": 2.0,
-    "overall_rating": 4.4,
+    "future_demand_rating": 4.7,
+    "automation_exposure_rating": 2.1,
+    "overall_rating": 4.6,
     "source": "PATHMATE Structured Career Reference (Estimated)",
     "verification_status": "pathmate_estimate",
-    "last_verified_at": "2026-12-01"
+    "last_verified_at": "2026-12-06"
   },
   {
     "sector_slug": "civil-engineering-construction",
@@ -4921,41 +4923,42 @@
     "last_verified_at": "2026-12-01"
   },
   {
-    "sector_slug": "law-public-services",
-    "title": "Public Policy Analyst",
-    "slug": "public-policy-analyst",
+    "sector_slug": "government-civil-services-public-administration",
+    "title": "Public Policy & Governance Strategist",
+    "slug": "public-policy-governance-strategist",
     "is_featured": false,
-    "description": "Evaluates government schemes, drafts policy briefs, and measures socio-economic impact.",
-    "entry_salary_min": 450000,
-    "entry_salary_max": 880000,
-    "mid_salary_min": 1100000,
-    "mid_salary_max": 2100000,
-    "education_requirements": "BA/B.Sc/B.Tech + Master's in Public Policy (MPP)",
+    "description": "Evaluates legislation, social impact metrics, and fiscal policy options for think tanks, ministries, and civic organizations.",
+    "entry_salary_min": 500000,
+    "entry_salary_max": 900000,
+    "mid_salary_min": 1150000,
+    "mid_salary_max": 2300000,
+    "education_requirements": "B.A./B.Sc Economics, Political Science, or Engineering + Master of Public Policy (TISS / NLSIU / IIM)",
     "skills_json": [
-      "Policy Research",
-      "Econometrics",
-      "Legislative Analysis",
-      "Stakeholder Briefs"
+      "Policy Evaluation",
+      "Econometrics & R/Stata",
+      "Legislative Briefs",
+      "Public Finance Analysis"
     ],
     "certifications_json": [
-      "MPP / Policy Fellowship"
+      "Master in Public Policy (MPP)",
+      "NITI Aayog / Legislative Fellowship Experience"
     ],
     "roadmap_json": [
-      "Build foundational knowledge in Policy Research, Econometrics during school or early diploma/degree coursework.",
-      "Complete formal education: BA/B.Sc/B.Tech + Master's in Public Policy (MPP).",
-      "Build practical projects or internships applying Legislative Analysis, Stakeholder Briefs.",
-      "Earn relevant credentials (MPP / Policy Fellowship) and prepare a portfolio or placement readiness.",
-      "Enter junior roles and advance toward senior specialist tracks in Law & Public Services."
+      "Build foundational capability in Policy Evaluation and Econometrics & R/Stata during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: B.A./B.Sc Economics, Political Science, or Engineering + Master of Public Policy (TISS / NLSIU / IIM).",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Legislative Briefs and Public Finance Analysis.",
+      "Earn recognized credentials (Master in Public Policy (MPP), NITI Aayog / Legislative Fellowship Experience) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Government, Civil Services & Public Administration."
     ],
     "stress_level": "Moderate",
     "work_timings": "8-9 hrs/day",
-    "work_environment": "Office",
-    "future_demand_rating": 4.4,
-    "automation_exposure_rating": 2.2,
-    "overall_rating": 4.3,
+    "work_environment": "Office / Hybrid",
+    "future_demand_rating": 4.6,
+    "automation_exposure_rating": 2.1,
+    "overall_rating": 4.5,
     "source": "PATHMATE Structured Career Reference (Estimated)",
     "verification_status": "pathmate_estimate",
-    "last_verified_at": "2026-12-01"
+    "last_verified_at": "2026-12-06"
   },
   {
     "sector_slug": "law-public-services",
@@ -5947,6 +5950,2857 @@
     "future_demand_rating": 4.7,
     "automation_exposure_rating": 2.1,
     "overall_rating": 4.6,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-01"
+  },
+  {
+    "sector_slug": "architecture-urban-planning",
+    "title": "Licensed Architect",
+    "slug": "licensed-architect",
+    "is_featured": true,
+    "description": "Designs residential, commercial, institutional, and civic buildings balancing structural safety, spatial aesthetics, and environmental sustainability.",
+    "entry_salary_min": 400000,
+    "entry_salary_max": 750000,
+    "mid_salary_min": 900000,
+    "mid_salary_max": 2000000,
+    "education_requirements": "B.Arch (5-year, COA-approved) via JEE Main Paper 2 or NATA + COA registration",
+    "skills_json": [
+      "Architectural Design",
+      "AutoCAD & Revit BIM",
+      "Climate-Responsive Design",
+      "Building Bylaws",
+      "Structural Coordination"
+    ],
+    "certifications_json": [
+      "Council of Architecture (COA) Registration",
+      "IGBC Accredited Professional (AP)"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Architectural Design and AutoCAD & Revit BIM during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: B.Arch (5-year, COA-approved) via JEE Main Paper 2 or NATA + COA registration.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Climate-Responsive Design and Building Bylaws.",
+      "Earn recognized credentials (Council of Architecture (COA) Registration, IGBC Accredited Professional (AP)) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Architecture & Urban Planning."
+    ],
+    "stress_level": "Moderate",
+    "work_timings": "9 hrs/day (Studio-paced)",
+    "work_environment": "Office / Site",
+    "future_demand_rating": 4.4,
+    "automation_exposure_rating": 2.0,
+    "overall_rating": 4.5,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "architecture-urban-planning",
+    "title": "Landscape Architect",
+    "slug": "landscape-architect",
+    "is_featured": false,
+    "description": "Designs parks, ecological campuses, stormwater landscapes, and green urban corridors integrating ecology and spatial form.",
+    "entry_salary_min": 360000,
+    "entry_salary_max": 650000,
+    "mid_salary_min": 800000,
+    "mid_salary_max": 1600000,
+    "education_requirements": "B.Arch + Master of Landscape Architecture (M.Arch Landscape)",
+    "skills_json": [
+      "Ecological Planting",
+      "Site Grading",
+      "Hydrology Design",
+      "AutoCAD & Rhino",
+      "3D Terrain Modeling"
+    ],
+    "certifications_json": [
+      "ISOLA Membership",
+      "IGBC Green Campus Credential"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Ecological Planting and Site Grading during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: B.Arch + Master of Landscape Architecture (M.Arch Landscape).",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Hydrology Design and AutoCAD & Rhino.",
+      "Earn recognized credentials (ISOLA Membership, IGBC Green Campus Credential) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Architecture & Urban Planning."
+    ],
+    "stress_level": "Low",
+    "work_timings": "8-9 hrs/day",
+    "work_environment": "Office / Outdoor",
+    "future_demand_rating": 4.2,
+    "automation_exposure_rating": 1.8,
+    "overall_rating": 4.2,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "architecture-urban-planning",
+    "title": "BIM & Architectural Technologist",
+    "slug": "bim-architectural-technologist",
+    "is_featured": false,
+    "description": "Builds 3D Building Information Modeling (BIM) models, clash detection workflows, and construction documentation packages.",
+    "entry_salary_min": 380000,
+    "entry_salary_max": 720000,
+    "mid_salary_min": 850000,
+    "mid_salary_max": 1750000,
+    "education_requirements": "Diploma in Architecture / Civil Engineering or B.Arch / B.Tech with BIM specialization",
+    "skills_json": [
+      "Autodesk Revit",
+      "Navisworks Clash Detection",
+      "BIM 360 Coordination",
+      "Construction Detailing"
+    ],
+    "certifications_json": [
+      "Autodesk Certified Professional in Revit",
+      "RICS BIM Manager Credential"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Autodesk Revit and Navisworks Clash Detection during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: Diploma in Architecture / Civil Engineering or B.Arch / B.Tech with BIM specialization.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying BIM 360 Coordination and Construction Detailing.",
+      "Earn recognized credentials (Autodesk Certified Professional in Revit, RICS BIM Manager Credential) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Architecture & Urban Planning."
+    ],
+    "stress_level": "Moderate",
+    "work_timings": "8-9 hrs/day",
+    "work_environment": "Office / Hybrid",
+    "future_demand_rating": 4.6,
+    "automation_exposure_rating": 2.5,
+    "overall_rating": 4.4,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "architecture-urban-planning",
+    "title": "Interior Spatial Architect",
+    "slug": "interior-spatial-architect",
+    "is_featured": false,
+    "description": "Transforms interior environments for hospitals, workplaces, hospitality, and homes optimizing acoustics, lighting, and ergonomics.",
+    "entry_salary_min": 350000,
+    "entry_salary_max": 680000,
+    "mid_salary_min": 800000,
+    "mid_salary_max": 1700000,
+    "education_requirements": "B.Arch / B.Des in Interior Design / Diploma in Interior Architecture",
+    "skills_json": [
+      "Spatial Planning",
+      "Material Specification",
+      "Lighting & Acoustics",
+      "SketchUp & V-Ray"
+    ],
+    "certifications_json": [
+      "IIID Professional Membership",
+      "NCIDQ / SketchUp Pro Certification"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Spatial Planning and Material Specification during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: B.Arch / B.Des in Interior Design / Diploma in Interior Architecture.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Lighting & Acoustics and SketchUp & V-Ray.",
+      "Earn recognized credentials (IIID Professional Membership, NCIDQ / SketchUp Pro Certification) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Architecture & Urban Planning."
+    ],
+    "stress_level": "Moderate",
+    "work_timings": "9 hrs/day",
+    "work_environment": "Office / Site",
+    "future_demand_rating": 4.2,
+    "automation_exposure_rating": 2.3,
+    "overall_rating": 4.2,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "architecture-urban-planning",
+    "title": "Urban Mobility & Transit Planner",
+    "slug": "urban-mobility-planner",
+    "is_featured": false,
+    "description": "Plans metro corridors, pedestrian-first streets, multimodal hubs, and low-emission urban transport networks.",
+    "entry_salary_min": 500000,
+    "entry_salary_max": 850000,
+    "mid_salary_min": 1050000,
+    "mid_salary_max": 2100000,
+    "education_requirements": "B.Plan / B.Arch / B.Tech Civil + M.Plan in Transport Planning",
+    "skills_json": [
+      "Transit Modeling",
+      "Traffic Flow Analysis",
+      "GIS Network Mapping",
+      "Complete Streets Design"
+    ],
+    "certifications_json": [
+      "ITPI Transport Specialization",
+      "PTV Vissim Modeling Training"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Transit Modeling and Traffic Flow Analysis during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: B.Plan / B.Arch / B.Tech Civil + M.Plan in Transport Planning.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying GIS Network Mapping and Complete Streets Design.",
+      "Earn recognized credentials (ITPI Transport Specialization, PTV Vissim Modeling Training) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Architecture & Urban Planning."
+    ],
+    "stress_level": "Moderate",
+    "work_timings": "8-9 hrs/day",
+    "work_environment": "Office / Field",
+    "future_demand_rating": 4.5,
+    "automation_exposure_rating": 2.0,
+    "overall_rating": 4.4,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "architecture-urban-planning",
+    "title": "Heritage Conservation Architect",
+    "slug": "heritage-conservation-architect",
+    "is_featured": false,
+    "description": "Documents, stabilizes, and adaptively reuses historic monuments and cultural districts using conservation science.",
+    "entry_salary_min": 360000,
+    "entry_salary_max": 650000,
+    "mid_salary_min": 780000,
+    "mid_salary_max": 1500000,
+    "education_requirements": "B.Arch + M.Arch in Architectural Conservation",
+    "skills_json": [
+      "Measured Drawing",
+      "Historic Masonry Conservation",
+      "Photogrammetry",
+      "Adaptive Reuse"
+    ],
+    "certifications_json": [
+      "INTACH Conservation Training",
+      "ICOMOS India Workshops"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Measured Drawing and Historic Masonry Conservation during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: B.Arch + M.Arch in Architectural Conservation.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Photogrammetry and Adaptive Reuse.",
+      "Earn recognized credentials (INTACH Conservation Training, ICOMOS India Workshops) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Architecture & Urban Planning."
+    ],
+    "stress_level": "Low",
+    "work_timings": "8 hrs/day",
+    "work_environment": "Office / Field",
+    "future_demand_rating": 4.0,
+    "automation_exposure_rating": 1.4,
+    "overall_rating": 4.1,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "architecture-urban-planning",
+    "title": "Smart Cities GIS Specialist",
+    "slug": "smart-cities-gis-specialist",
+    "is_featured": false,
+    "description": "Integrates geospatial datasets, IoT civic dashboards, and remote sensing into municipal urban infrastructure planning.",
+    "entry_salary_min": 450000,
+    "entry_salary_max": 800000,
+    "mid_salary_min": 950000,
+    "mid_salary_max": 1900000,
+    "education_requirements": "B.Plan / B.Tech Geoinformatics / M.Sc GIS & Remote Sensing",
+    "skills_json": [
+      "QGIS & ArcGIS Pro",
+      "Spatial SQL / Python",
+      "Satellite Imagery Interpretation",
+      "Civic Dashboards"
+    ],
+    "certifications_json": [
+      "Esri ArcGIS Desktop Associate",
+      "IIRS ISRO Remote Sensing Certificate"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in QGIS & ArcGIS Pro and Spatial SQL / Python during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: B.Plan / B.Tech Geoinformatics / M.Sc GIS & Remote Sensing.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Satellite Imagery Interpretation and Civic Dashboards.",
+      "Earn recognized credentials (Esri ArcGIS Desktop Associate, IIRS ISRO Remote Sensing Certificate) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Architecture & Urban Planning."
+    ],
+    "stress_level": "Low",
+    "work_timings": "8-9 hrs/day",
+    "work_environment": "Office",
+    "future_demand_rating": 4.6,
+    "automation_exposure_rating": 2.4,
+    "overall_rating": 4.4,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "architecture-urban-planning",
+    "title": "Computational Design Architect",
+    "slug": "computational-design-architect",
+    "is_featured": false,
+    "description": "Uses algorithmic geometry and parametric scripting to design complex facades, modular housing, and structural envelopes.",
+    "entry_salary_min": 550000,
+    "entry_salary_max": 950000,
+    "mid_salary_min": 1200000,
+    "mid_salary_max": 2400000,
+    "education_requirements": "B.Arch / M.Arch / Computational Design postgraduate study",
+    "skills_json": [
+      "Rhino & Grasshopper",
+      "Python Scripting",
+      "Parametric Facades",
+      "Digital Fabrication"
+    ],
+    "certifications_json": [
+      "McNeel Grasshopper Specialization",
+      "Autodesk Generative Design Badges"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Rhino & Grasshopper and Python Scripting during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: B.Arch / M.Arch / Computational Design postgraduate study.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Parametric Facades and Digital Fabrication.",
+      "Earn recognized credentials (McNeel Grasshopper Specialization, Autodesk Generative Design Badges) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Architecture & Urban Planning."
+    ],
+    "stress_level": "Moderate",
+    "work_timings": "8-9 hrs/day",
+    "work_environment": "Office / Hybrid",
+    "future_demand_rating": 4.5,
+    "automation_exposure_rating": 2.3,
+    "overall_rating": 4.4,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "media-entertainment-communication",
+    "title": "Multimedia Journalist",
+    "slug": "multimedia-journalist",
+    "is_featured": true,
+    "description": "Investigates, verifies, writes, and produces public-interest stories across digital, print, video, and podcast formats.",
+    "entry_salary_min": 350000,
+    "entry_salary_max": 680000,
+    "mid_salary_min": 800000,
+    "mid_salary_max": 1650000,
+    "education_requirements": "B.A. Journalism & Mass Communication (BJMC) / PG Diploma (IIMC/ACJ)",
+    "skills_json": [
+      "Investigative Reporting",
+      "Fact-Checking & Ethics",
+      "Feature Writing",
+      "Mobile Video Production"
+    ],
+    "certifications_json": [
+      "IIMC / ACJ PG Diploma in Journalism",
+      "Reuters Digital Journalism Certificate"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Investigative Reporting and Fact-Checking & Ethics during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: B.A. Journalism & Mass Communication (BJMC) / PG Diploma (IIMC/ACJ).",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Feature Writing and Mobile Video Production.",
+      "Earn recognized credentials (IIMC / ACJ PG Diploma in Journalism, Reuters Digital Journalism Certificate) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Media, Entertainment & Communication."
+    ],
+    "stress_level": "High",
+    "work_timings": "9-10 hrs/day (Deadline-driven)",
+    "work_environment": "Office / Field",
+    "future_demand_rating": 4.2,
+    "automation_exposure_rating": 2.6,
+    "overall_rating": 4.2,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "media-entertainment-communication",
+    "title": "Film & Documentary Director",
+    "slug": "film-documentary-director",
+    "is_featured": false,
+    "description": "Leads creative vision, script interpretation, visual grammar, and team coordination for films, documentaries, and digital series.",
+    "entry_salary_min": 400000,
+    "entry_salary_max": 850000,
+    "mid_salary_min": 1100000,
+    "mid_salary_max": 2800000,
+    "education_requirements": "MFA / PG Diploma in Direction (FTII / SRFTI / MCRC) + portfolio films",
+    "skills_json": [
+      "Visual Storytelling",
+      "Screenplay Breakdown",
+      "Actor Direction",
+      "Production Scheduling"
+    ],
+    "certifications_json": [
+      "FTII / SRFTI Film Specialization",
+      "Sundance / Doc Edge Labs"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Visual Storytelling and Screenplay Breakdown during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: MFA / PG Diploma in Direction (FTII / SRFTI / MCRC) + portfolio films.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Actor Direction and Production Scheduling.",
+      "Earn recognized credentials (FTII / SRFTI Film Specialization, Sundance / Doc Edge Labs) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Media, Entertainment & Communication."
+    ],
+    "stress_level": "High",
+    "work_timings": "Project-based / Flexible",
+    "work_environment": "Studio / Outdoor",
+    "future_demand_rating": 4.3,
+    "automation_exposure_rating": 1.9,
+    "overall_rating": 4.3,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "media-entertainment-communication",
+    "title": "Public Relations & Corporate Communications Specialist",
+    "slug": "pr-communications-specialist",
+    "is_featured": false,
+    "description": "Manages public trust, media relations, crisis communication, and stakeholder messaging for institutions and enterprises.",
+    "entry_salary_min": 420000,
+    "entry_salary_max": 780000,
+    "mid_salary_min": 950000,
+    "mid_salary_max": 2100000,
+    "education_requirements": "Bachelor's in Mass Communication / English / BBA + PG Diploma in Advertising & PR",
+    "skills_json": [
+      "Media Relations",
+      "Crisis Communications",
+      "Executive Speechwriting",
+      "Press Strategy"
+    ],
+    "certifications_json": [
+      "IIMC PG Diploma in Advertising & PR",
+      "PRCAI Accreditation"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Media Relations and Crisis Communications during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: Bachelor's in Mass Communication / English / BBA + PG Diploma in Advertising & PR.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Executive Speechwriting and Press Strategy.",
+      "Earn recognized credentials (IIMC PG Diploma in Advertising & PR, PRCAI Accreditation) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Media, Entertainment & Communication."
+    ],
+    "stress_level": "Moderate",
+    "work_timings": "8-9 hrs/day",
+    "work_environment": "Office / Hybrid",
+    "future_demand_rating": 4.4,
+    "automation_exposure_rating": 2.5,
+    "overall_rating": 4.3,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "media-entertainment-communication",
+    "title": "Cinematographer (Director of Photography)",
+    "slug": "cinematographer",
+    "is_featured": false,
+    "description": "Designs camera movement, lens selection, lighting ratios, and visual mood for cinema, commercials, and documentaries.",
+    "entry_salary_min": 420000,
+    "entry_salary_max": 900000,
+    "mid_salary_min": 1200000,
+    "mid_salary_max": 2600000,
+    "education_requirements": "MFA / Diploma in Cinematography (FTII / SRFTI) or hands-on camera apprenticeship",
+    "skills_json": [
+      "Lighting Design",
+      "Cinema Camera Systems",
+      "Color Science",
+      "Shot Composition"
+    ],
+    "certifications_json": [
+      "FTII / SRFTI Cinematography Diploma",
+      "DaVinci Resolve Color Certification"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Lighting Design and Cinema Camera Systems during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: MFA / Diploma in Cinematography (FTII / SRFTI) or hands-on camera apprenticeship.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Color Science and Shot Composition.",
+      "Earn recognized credentials (FTII / SRFTI Cinematography Diploma, DaVinci Resolve Color Certification) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Media, Entertainment & Communication."
+    ],
+    "stress_level": "High",
+    "work_timings": "Shoot-day shifts",
+    "work_environment": "Studio / Outdoor",
+    "future_demand_rating": 4.2,
+    "automation_exposure_rating": 1.8,
+    "overall_rating": 4.2,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "media-entertainment-communication",
+    "title": "Film & Video Editor",
+    "slug": "film-video-editor",
+    "is_featured": false,
+    "description": "Shapes narrative pacing, rhythm, visual continuity, and post-production assembly across cinema and digital storytelling.",
+    "entry_salary_min": 360000,
+    "entry_salary_max": 720000,
+    "mid_salary_min": 900000,
+    "mid_salary_max": 1900000,
+    "education_requirements": "Diploma / MFA in Film Editing or portfolio-backed media degree",
+    "skills_json": [
+      "Premiere Pro / DaVinci Resolve",
+      "Avid Media Composer",
+      "Narrative Pacing",
+      "Post Workflows"
+    ],
+    "certifications_json": [
+      "Blackmagic DaVinci Resolve Certified",
+      "Avid Media Composer Certification"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Premiere Pro / DaVinci Resolve and Avid Media Composer during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: Diploma / MFA in Film Editing or portfolio-backed media degree.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Narrative Pacing and Post Workflows.",
+      "Earn recognized credentials (Blackmagic DaVinci Resolve Certified, Avid Media Composer Certification) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Media, Entertainment & Communication."
+    ],
+    "stress_level": "Moderate",
+    "work_timings": "9 hrs/day",
+    "work_environment": "Office / Studio",
+    "future_demand_rating": 4.5,
+    "automation_exposure_rating": 2.7,
+    "overall_rating": 4.3,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "media-entertainment-communication",
+    "title": "Sound Designer & Audio Engineer",
+    "slug": "sound-designer-audio-engineer",
+    "is_featured": false,
+    "description": "Records, designs, mixes, and masters immersive soundscapes for films, broadcasts, podcasts, and interactive media.",
+    "entry_salary_min": 350000,
+    "entry_salary_max": 700000,
+    "mid_salary_min": 850000,
+    "mid_salary_max": 1800000,
+    "education_requirements": "Diploma / Degree in Sound Recording & Sound Design (FTII / SRFTI / SAE)",
+    "skills_json": [
+      "Pro Tools / Spatial Audio",
+      "Foley & ADR",
+      "Acoustic Engineering",
+      "Broadcast Mixing"
+    ],
+    "certifications_json": [
+      "Avid Pro Tools User/Operator",
+      "Dante Audio Networking Certification"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Pro Tools / Spatial Audio and Foley & ADR during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: Diploma / Degree in Sound Recording & Sound Design (FTII / SRFTI / SAE).",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Acoustic Engineering and Broadcast Mixing.",
+      "Earn recognized credentials (Avid Pro Tools User/Operator, Dante Audio Networking Certification) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Media, Entertainment & Communication."
+    ],
+    "stress_level": "Moderate",
+    "work_timings": "8-10 hrs/day",
+    "work_environment": "Studio",
+    "future_demand_rating": 4.2,
+    "automation_exposure_rating": 2.3,
+    "overall_rating": 4.1,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "media-entertainment-communication",
+    "title": "Broadcast & Podcast Producer",
+    "slug": "broadcast-podcast-producer",
+    "is_featured": false,
+    "description": "Plans editorial calendars, books guests, supervises scripting, and oversees live or recorded news and audio shows.",
+    "entry_salary_min": 380000,
+    "entry_salary_max": 720000,
+    "mid_salary_min": 880000,
+    "mid_salary_max": 1850000,
+    "education_requirements": "B.A./M.A. Mass Communication or PG Diploma in Radio & TV Journalism",
+    "skills_json": [
+      "Editorial Production",
+      "Showrunning",
+      "Audio/Studio Workflows",
+      "Audience Retention"
+    ],
+    "certifications_json": [
+      "IIMC Radio & TV Journalism Diploma",
+      "Google Digital News Initiative"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Editorial Production and Showrunning during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: B.A./M.A. Mass Communication or PG Diploma in Radio & TV Journalism.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Audio/Studio Workflows and Audience Retention.",
+      "Earn recognized credentials (IIMC Radio & TV Journalism Diploma, Google Digital News Initiative) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Media, Entertainment & Communication."
+    ],
+    "stress_level": "Moderate",
+    "work_timings": "9 hrs/day",
+    "work_environment": "Studio / Office",
+    "future_demand_rating": 4.3,
+    "automation_exposure_rating": 2.4,
+    "overall_rating": 4.2,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "media-entertainment-communication",
+    "title": "Digital Content Strategist",
+    "slug": "digital-content-strategist",
+    "is_featured": false,
+    "description": "Connects audience insights, editorial storytelling, SEO, and multi-channel publishing for educational and media brands.",
+    "entry_salary_min": 400000,
+    "entry_salary_max": 780000,
+    "mid_salary_min": 950000,
+    "mid_salary_max": 1950000,
+    "education_requirements": "Graduate in Communication / Media / English / Marketing + strong analytics portfolio",
+    "skills_json": [
+      "Editorial Strategy",
+      "SEO & Content Analytics",
+      "Storytelling Frameworks",
+      "Multi-format Scripting"
+    ],
+    "certifications_json": [
+      "HubSpot Content Marketing",
+      "Google Analytics Certification"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Editorial Strategy and SEO & Content Analytics during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: Graduate in Communication / Media / English / Marketing + strong analytics portfolio.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Storytelling Frameworks and Multi-format Scripting.",
+      "Earn recognized credentials (HubSpot Content Marketing, Google Analytics Certification) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Media, Entertainment & Communication."
+    ],
+    "stress_level": "Moderate",
+    "work_timings": "8-9 hrs/day",
+    "work_environment": "Office / Remote",
+    "future_demand_rating": 4.5,
+    "automation_exposure_rating": 2.9,
+    "overall_rating": 4.3,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "media-entertainment-communication",
+    "title": "Screenwriter & Narrative Designer",
+    "slug": "screenwriter",
+    "is_featured": false,
+    "description": "Crafts original scripts, dialogue, series bibles, and interactive branching narratives for film, OTT, and educational games.",
+    "entry_salary_min": 320000,
+    "entry_salary_max": 680000,
+    "mid_salary_min": 850000,
+    "mid_salary_max": 2000000,
+    "education_requirements": "PG Certificate / Diploma in Screenwriting or Humanities degree + script portfolio",
+    "skills_json": [
+      "Dramatic Structure",
+      "Dialogue & Character Arcs",
+      "Script Formatting",
+      "Pitch Bibles"
+    ],
+    "certifications_json": [
+      "Screenwriters Association (SWA) Registration",
+      "FTII Screenwriting Program"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Dramatic Structure and Dialogue & Character Arcs during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: PG Certificate / Diploma in Screenwriting or Humanities degree + script portfolio.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Script Formatting and Pitch Bibles.",
+      "Earn recognized credentials (Screenwriters Association (SWA) Registration, FTII Screenwriting Program) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Media, Entertainment & Communication."
+    ],
+    "stress_level": "Moderate",
+    "work_timings": "Flexible / Deadline-based",
+    "work_environment": "Remote / Studio",
+    "future_demand_rating": 4.1,
+    "automation_exposure_rating": 2.6,
+    "overall_rating": 4.0,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "media-entertainment-communication",
+    "title": "Media Research & Audience Analyst",
+    "slug": "media-research-analyst",
+    "is_featured": false,
+    "description": "Studies viewership trends, reader engagement, and campaign impact to guide newsrooms, studios, and public campaigns.",
+    "entry_salary_min": 450000,
+    "entry_salary_max": 820000,
+    "mid_salary_min": 1000000,
+    "mid_salary_max": 2000000,
+    "education_requirements": "Bachelor's in Mass Communication / Statistics / Economics + M.A. Media Studies",
+    "skills_json": [
+      "Quantitative Survey Research",
+      "Audience Telemetry",
+      "SQL / Python / Excel",
+      "Media Measurement"
+    ],
+    "certifications_json": [
+      "Google Analytics 4",
+      "MRSI Research Analytics Workshops"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Quantitative Survey Research and Audience Telemetry during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: Bachelor's in Mass Communication / Statistics / Economics + M.A. Media Studies.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying SQL / Python / Excel and Media Measurement.",
+      "Earn recognized credentials (Google Analytics 4, MRSI Research Analytics Workshops) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Media, Entertainment & Communication."
+    ],
+    "stress_level": "Low",
+    "work_timings": "8-9 hrs/day",
+    "work_environment": "Office / Hybrid",
+    "future_demand_rating": 4.4,
+    "automation_exposure_rating": 2.8,
+    "overall_rating": 4.2,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "aviation-aerospace-space-exploration",
+    "title": "Aerospace Engineer",
+    "slug": "aerospace-engineer",
+    "is_featured": true,
+    "description": "Designs, analyzes, and tests aircraft, helicopters, launch vehicles, and propulsion structures for civil and space missions.",
+    "entry_salary_min": 600000,
+    "entry_salary_max": 1100000,
+    "mid_salary_min": 1400000,
+    "mid_salary_max": 2800000,
+    "education_requirements": "B.Tech/B.E. in Aerospace or Aeronautical Engineering (IIT / IIST / MIT Anna Univ) + optional M.Tech",
+    "skills_json": [
+      "Aerodynamics",
+      "CFD & FEA Analysis",
+      "Propulsion Systems",
+      "CATIA / MATLAB",
+      "Flight Dynamics"
+    ],
+    "certifications_json": [
+      "GATE Aerospace Qualification",
+      "ANSYS Fluent / SolidWorks Specialist"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Aerodynamics and CFD & FEA Analysis during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: B.Tech/B.E. in Aerospace or Aeronautical Engineering (IIT / IIST / MIT Anna Univ) + optional M.Tech.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Propulsion Systems and CATIA / MATLAB.",
+      "Earn recognized credentials (GATE Aerospace Qualification, ANSYS Fluent / SolidWorks Specialist) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Aviation, Aerospace & Space Exploration."
+    ],
+    "stress_level": "Moderate",
+    "work_timings": "8-9 hrs/day",
+    "work_environment": "Laboratory / Office",
+    "future_demand_rating": 4.8,
+    "automation_exposure_rating": 1.9,
+    "overall_rating": 4.7,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "aviation-aerospace-space-exploration",
+    "title": "Commercial Airline Pilot",
+    "slug": "commercial-airline-pilot",
+    "is_featured": false,
+    "description": "Commands passenger or cargo aircraft safely while managing navigation, weather systems, flight plans, and cockpit crew coordination.",
+    "entry_salary_min": 1000000,
+    "entry_salary_max": 1800000,
+    "mid_salary_min": 2600000,
+    "mid_salary_max": 6500000,
+    "education_requirements": "10+2 Physics & Mathematics + DGCA Class 1 Medical + Commercial Pilot License (CPL) & Type Rating",
+    "skills_json": [
+      "Instrument Flight Rules (IFR)",
+      "Aviation Meteorology",
+      "Crew Resource Management",
+      "Navigation Systems"
+    ],
+    "certifications_json": [
+      "DGCA Commercial Pilot License (CPL)",
+      "DGCA ATPL & Aircraft Type Rating"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Instrument Flight Rules (IFR) and Aviation Meteorology during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: 10+2 Physics & Mathematics + DGCA Class 1 Medical + Commercial Pilot License (CPL) & Type Rating.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Crew Resource Management and Navigation Systems.",
+      "Earn recognized credentials (DGCA Commercial Pilot License (CPL), DGCA ATPL & Aircraft Type Rating) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Aviation, Aerospace & Space Exploration."
+    ],
+    "stress_level": "High",
+    "work_timings": "Roster-based / Shift duty",
+    "work_environment": "Airfield / Flight Deck",
+    "future_demand_rating": 4.7,
+    "automation_exposure_rating": 1.6,
+    "overall_rating": 4.7,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "aviation-aerospace-space-exploration",
+    "title": "Avionics & Flight Systems Engineer",
+    "slug": "avionics-engineer",
+    "is_featured": false,
+    "description": "Develops onboard navigation, radar, telemetry, fly-by-wire control electronics, and communication hardware for aircraft and satellites.",
+    "entry_salary_min": 600000,
+    "entry_salary_max": 1050000,
+    "mid_salary_min": 1350000,
+    "mid_salary_max": 2700000,
+    "education_requirements": "B.Tech in Avionics / ECE / Aerospace Engineering (IIST / IIT / NIT)",
+    "skills_json": [
+      "Embedded C / RTOS",
+      "RF & Telemetry",
+      "DO-178C Safety Standards",
+      "Control Systems",
+      "PCB Design"
+    ],
+    "certifications_json": [
+      "ISRO / Aerospace DO-178C Foundations",
+      "MATLAB Simulink Flight Control Badges"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Embedded C / RTOS and RF & Telemetry during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: B.Tech in Avionics / ECE / Aerospace Engineering (IIST / IIT / NIT).",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying DO-178C Safety Standards and Control Systems.",
+      "Earn recognized credentials (ISRO / Aerospace DO-178C Foundations, MATLAB Simulink Flight Control Badges) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Aviation, Aerospace & Space Exploration."
+    ],
+    "stress_level": "Moderate",
+    "work_timings": "8-9 hrs/day",
+    "work_environment": "Laboratory / Office",
+    "future_demand_rating": 4.7,
+    "automation_exposure_rating": 2.0,
+    "overall_rating": 4.6,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "aviation-aerospace-space-exploration",
+    "title": "Spacecraft & Propulsion Engineer",
+    "slug": "spacecraft-propulsion-engineer",
+    "is_featured": false,
+    "description": "Researches rocket engines, orbital maneuvers, cryogenic propulsion, and thermal protection for launch vehicles and satellites.",
+    "entry_salary_min": 650000,
+    "entry_salary_max": 1150000,
+    "mid_salary_min": 1500000,
+    "mid_salary_max": 2900000,
+    "education_requirements": "B.Tech/M.Tech Aerospace or Mechanical Engineering (IIST / IITs / ICRB ISRO track)",
+    "skills_json": [
+      "Rocket Propulsion",
+      "Orbital Mechanics",
+      "Cryogenics & Heat Transfer",
+      "CFD Modeling"
+    ],
+    "certifications_json": [
+      "ISRO ICRB Exam Track",
+      "GATE Aerospace / Mechanical"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Rocket Propulsion and Orbital Mechanics during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: B.Tech/M.Tech Aerospace or Mechanical Engineering (IIST / IITs / ICRB ISRO track).",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Cryogenics & Heat Transfer and CFD Modeling.",
+      "Earn recognized credentials (ISRO ICRB Exam Track, GATE Aerospace / Mechanical) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Aviation, Aerospace & Space Exploration."
+    ],
+    "stress_level": "Moderate",
+    "work_timings": "8-9 hrs/day",
+    "work_environment": "Laboratory",
+    "future_demand_rating": 4.8,
+    "automation_exposure_rating": 1.8,
+    "overall_rating": 4.7,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "aviation-aerospace-space-exploration",
+    "title": "Aircraft Maintenance Engineer (AME)",
+    "slug": "aircraft-maintenance-engineer",
+    "is_featured": false,
+    "description": "Inspects, troubleshoots, overhauls, and certifies aircraft airframes, jet engines, and avionics before flight clearance.",
+    "entry_salary_min": 450000,
+    "entry_salary_max": 850000,
+    "mid_salary_min": 1200000,
+    "mid_salary_max": 2400000,
+    "education_requirements": "10+2 PCM + DGCA CAR-147 approved Aircraft Maintenance Engineering training & modular exams",
+    "skills_json": [
+      "Airframe & Jet Engine Systems",
+      "DGCA CAR-M Compliance",
+      "Non-Destructive Testing",
+      "Avionics Diagnostics"
+    ],
+    "certifications_json": [
+      "DGCA AME License (Category B1/B2)",
+      "EASA Part-66 Modules"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Airframe & Jet Engine Systems and DGCA CAR-M Compliance during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: 10+2 PCM + DGCA CAR-147 approved Aircraft Maintenance Engineering training & modular exams.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Non-Destructive Testing and Avionics Diagnostics.",
+      "Earn recognized credentials (DGCA AME License (Category B1/B2), EASA Part-66 Modules) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Aviation, Aerospace & Space Exploration."
+    ],
+    "stress_level": "High",
+    "work_timings": "Shift-based hangar duty",
+    "work_environment": "Airfield / Hangar",
+    "future_demand_rating": 4.6,
+    "automation_exposure_rating": 1.7,
+    "overall_rating": 4.5,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "aviation-aerospace-space-exploration",
+    "title": "Air Traffic Controller (ATC)",
+    "slug": "air-traffic-controller",
+    "is_featured": false,
+    "description": "Coordinates safe separation, takeoffs, landings, and radar routing for aircraft across airport towers and en-route airspace.",
+    "entry_salary_min": 800000,
+    "entry_salary_max": 1200000,
+    "mid_salary_min": 1400000,
+    "mid_salary_max": 2200000,
+    "education_requirements": "B.Sc Physics/Maths or B.Tech Engineering + AAI Junior Executive (ATC) examination & rating training",
+    "skills_json": [
+      "Radar & Surveillance Routing",
+      "Aviation Meteorology",
+      "Radio Telephony",
+      "Rapid Decision-Making"
+    ],
+    "certifications_json": [
+      "AAI ATC Proficiency Rating",
+      "DGCA Aerodrome & Approach Control Endorsements"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Radar & Surveillance Routing and Aviation Meteorology during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: B.Sc Physics/Maths or B.Tech Engineering + AAI Junior Executive (ATC) examination & rating training.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Radio Telephony and Rapid Decision-Making.",
+      "Earn recognized credentials (AAI ATC Proficiency Rating, DGCA Aerodrome & Approach Control Endorsements) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Aviation, Aerospace & Space Exploration."
+    ],
+    "stress_level": "High",
+    "work_timings": "Shift roster (24x7 Tower ops)",
+    "work_environment": "Airfield / Control Tower",
+    "future_demand_rating": 4.5,
+    "automation_exposure_rating": 1.5,
+    "overall_rating": 4.5,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "aviation-aerospace-space-exploration",
+    "title": "Satellite & Payload Systems Engineer",
+    "slug": "satellite-systems-engineer",
+    "is_featured": false,
+    "description": "Integrates optical/SAR payloads, power subsystems, and attitude control for Earth observation and communication satellites.",
+    "entry_salary_min": 600000,
+    "entry_salary_max": 1050000,
+    "mid_salary_min": 1300000,
+    "mid_salary_max": 2600000,
+    "education_requirements": "B.Tech/M.Tech in Aerospace, Avionics, ECE, or Engineering Physics",
+    "skills_json": [
+      "Attitude Determination & Control",
+      "Payload Integration",
+      "Space Environment Testing",
+      "Systems Engineering"
+    ],
+    "certifications_json": [
+      "IIRS Satellite Remote Sensing",
+      "INCOSE Systems Engineering Associate"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Attitude Determination & Control and Payload Integration during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: B.Tech/M.Tech in Aerospace, Avionics, ECE, or Engineering Physics.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Space Environment Testing and Systems Engineering.",
+      "Earn recognized credentials (IIRS Satellite Remote Sensing, INCOSE Systems Engineering Associate) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Aviation, Aerospace & Space Exploration."
+    ],
+    "stress_level": "Moderate",
+    "work_timings": "8-9 hrs/day",
+    "work_environment": "Laboratory / Office",
+    "future_demand_rating": 4.7,
+    "automation_exposure_rating": 1.9,
+    "overall_rating": 4.6,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "aviation-aerospace-space-exploration",
+    "title": "UAV & Autonomous Drone Engineer",
+    "slug": "uav-drone-engineer",
+    "is_featured": false,
+    "description": "Builds autonomous aerial robotics, flight controllers, LiDAR mapping payloads, and DGCA-compliant industrial drone fleets.",
+    "entry_salary_min": 500000,
+    "entry_salary_max": 950000,
+    "mid_salary_min": 1200000,
+    "mid_salary_max": 2400000,
+    "education_requirements": "B.Tech Aeronautical / Mechanical / ECE / Robotics + flight-controller experience",
+    "skills_json": [
+      "PX4 / ArduPilot Firmware",
+      "Flight Control Algorithms",
+      "ROS2 Navigation",
+      "DGCA UAS Rules"
+    ],
+    "certifications_json": [
+      "DGCA Remote Pilot Certificate (RPC)",
+      "ROS Robotics Specialization"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in PX4 / ArduPilot Firmware and Flight Control Algorithms during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: B.Tech Aeronautical / Mechanical / ECE / Robotics + flight-controller experience.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying ROS2 Navigation and DGCA UAS Rules.",
+      "Earn recognized credentials (DGCA Remote Pilot Certificate (RPC), ROS Robotics Specialization) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Aviation, Aerospace & Space Exploration."
+    ],
+    "stress_level": "Moderate",
+    "work_timings": "8-9 hrs/day",
+    "work_environment": "Laboratory / Outdoor",
+    "future_demand_rating": 4.7,
+    "automation_exposure_rating": 2.2,
+    "overall_rating": 4.5,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "aviation-aerospace-space-exploration",
+    "title": "Flight Operations & Safety Officer",
+    "slug": "flight-operations-officer",
+    "is_featured": false,
+    "description": "Prepares flight dispatch plans, fuel weight/balance sheets, NOTAM weather briefings, and airline safety audits.",
+    "entry_salary_min": 420000,
+    "entry_salary_max": 780000,
+    "mid_salary_min": 1000000,
+    "mid_salary_max": 1950000,
+    "education_requirements": "Graduate with Physics/Maths or Aviation Management + DGCA Flight Dispatcher approval",
+    "skills_json": [
+      "Flight Dispatch Planning",
+      "Weight & Balance Calculations",
+      "ICAO/DGCA Safety Audits",
+      "Weather Briefings"
+    ],
+    "certifications_json": [
+      "DGCA Flight Dispatcher Authorization",
+      "IATA Safety Management Systems (SMS)"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Flight Dispatch Planning and Weight & Balance Calculations during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: Graduate with Physics/Maths or Aviation Management + DGCA Flight Dispatcher approval.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying ICAO/DGCA Safety Audits and Weather Briefings.",
+      "Earn recognized credentials (DGCA Flight Dispatcher Authorization, IATA Safety Management Systems (SMS)) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Aviation, Aerospace & Space Exploration."
+    ],
+    "stress_level": "Moderate",
+    "work_timings": "Shift roster",
+    "work_environment": "Airfield / Operations Center",
+    "future_demand_rating": 4.4,
+    "automation_exposure_rating": 2.0,
+    "overall_rating": 4.3,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "aviation-aerospace-space-exploration",
+    "title": "Aerodynamics & Wind Tunnel Specialist",
+    "slug": "aerodynamics-specialist",
+    "is_featured": false,
+    "description": "Simulates airflow, drag reduction, and aeroelastic stability using CFD solvers and wind-tunnel experiments.",
+    "entry_salary_min": 550000,
+    "entry_salary_max": 1000000,
+    "mid_salary_min": 1300000,
+    "mid_salary_max": 2500000,
+    "education_requirements": "B.Tech + M.Tech/Ph.D. in Aerospace Engineering (Aerodynamics specialization)",
+    "skills_json": [
+      "Computational Fluid Dynamics",
+      "Wind Tunnel Testing",
+      "Turbulence Modeling",
+      "Python / C++ Solvers"
+    ],
+    "certifications_json": [
+      "GATE Aerospace",
+      "OpenFOAM / ANSYS CFD Advanced Training"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Computational Fluid Dynamics and Wind Tunnel Testing during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: B.Tech + M.Tech/Ph.D. in Aerospace Engineering (Aerodynamics specialization).",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Turbulence Modeling and Python / C++ Solvers.",
+      "Earn recognized credentials (GATE Aerospace, OpenFOAM / ANSYS CFD Advanced Training) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Aviation, Aerospace & Space Exploration."
+    ],
+    "stress_level": "Low",
+    "work_timings": "8-9 hrs/day",
+    "work_environment": "Laboratory",
+    "future_demand_rating": 4.4,
+    "automation_exposure_rating": 2.1,
+    "overall_rating": 4.4,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "sports-fitness-wellness",
+    "title": "Certified Sports Coach & Athletic Trainer",
+    "slug": "sports-coach",
+    "is_featured": true,
+    "description": "Designs technical drills, tactical game plans, and periodized athlete training across grassroots academies and competitive squads.",
+    "entry_salary_min": 350000,
+    "entry_salary_max": 700000,
+    "mid_salary_min": 850000,
+    "mid_salary_max": 1800000,
+    "education_requirements": "Graduation + NSNIS Diploma in Sports Coaching or B.P.Ed / B.P.E.S",
+    "skills_json": [
+      "Sport-Specific Pedagogy",
+      "Periodization Planning",
+      "Video Motion Analysis",
+      "Athlete Motivation"
+    ],
+    "certifications_json": [
+      "SAI NSNIS Diploma in Sports Coaching",
+      "National Federation Coaching License"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Sport-Specific Pedagogy and Periodization Planning during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: Graduation + NSNIS Diploma in Sports Coaching or B.P.Ed / B.P.E.S.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Video Motion Analysis and Athlete Motivation.",
+      "Earn recognized credentials (SAI NSNIS Diploma in Sports Coaching, National Federation Coaching License) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Sports, Fitness & Wellness."
+    ],
+    "stress_level": "Moderate",
+    "work_timings": "Morning/Evening split shifts",
+    "work_environment": "Sports Field / Academy",
+    "future_demand_rating": 4.5,
+    "automation_exposure_rating": 1.3,
+    "overall_rating": 4.4,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "sports-fitness-wellness",
+    "title": "Sports Physiotherapist",
+    "slug": "sports-physiotherapist",
+    "is_featured": false,
+    "description": "Evaluates athletic injuries, leads post-injury orthopedic rehab, and designs return-to-play conditioning protocols.",
+    "entry_salary_min": 400000,
+    "entry_salary_max": 750000,
+    "mid_salary_min": 950000,
+    "mid_salary_max": 2000000,
+    "education_requirements": "Bachelor of Physiotherapy (BPT) + MPT in Sports Physiotherapy",
+    "skills_json": [
+      "Musculoskeletal Assessment",
+      "Return-to-Sport Rehab",
+      "Manual Therapy",
+      "Taping & Biomechanics"
+    ],
+    "certifications_json": [
+      "IAP Physiotherapy Registration",
+      "FIFA / IOC Sports Medicine Diplomas"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Musculoskeletal Assessment and Return-to-Sport Rehab during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: Bachelor of Physiotherapy (BPT) + MPT in Sports Physiotherapy.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Manual Therapy and Taping & Biomechanics.",
+      "Earn recognized credentials (IAP Physiotherapy Registration, FIFA / IOC Sports Medicine Diplomas) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Sports, Fitness & Wellness."
+    ],
+    "stress_level": "Moderate",
+    "work_timings": "8-9 hrs/day",
+    "work_environment": "Hospital / Academy",
+    "future_demand_rating": 4.6,
+    "automation_exposure_rating": 1.4,
+    "overall_rating": 4.6,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "sports-fitness-wellness",
+    "title": "Exercise Physiologist & Strength Coach",
+    "slug": "exercise-physiologist",
+    "is_featured": false,
+    "description": "Monitors VO2 max, lactate thresholds, strength profiling, and injury-prevention conditioning for elite and recreational athletes.",
+    "entry_salary_min": 380000,
+    "entry_salary_max": 720000,
+    "mid_salary_min": 900000,
+    "mid_salary_max": 1850000,
+    "education_requirements": "B.P.E.S / B.Sc Sports Science + M.Sc Exercise Physiology or PG Diploma (NSNIS/LNIPE)",
+    "skills_json": [
+      "Strength & Conditioning",
+      "Metabolic Testing",
+      "Load Management",
+      "Recovery Science"
+    ],
+    "certifications_json": [
+      "NSCA Certified Strength & Conditioning Specialist (CSCS)",
+      "NSNIS Strength & Conditioning"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Strength & Conditioning and Metabolic Testing during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: B.P.E.S / B.Sc Sports Science + M.Sc Exercise Physiology or PG Diploma (NSNIS/LNIPE).",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Load Management and Recovery Science.",
+      "Earn recognized credentials (NSCA Certified Strength & Conditioning Specialist (CSCS), NSNIS Strength & Conditioning) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Sports, Fitness & Wellness."
+    ],
+    "stress_level": "Moderate",
+    "work_timings": "8-9 hrs/day",
+    "work_environment": "Sports Field / Laboratory",
+    "future_demand_rating": 4.5,
+    "automation_exposure_rating": 1.6,
+    "overall_rating": 4.4,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "sports-fitness-wellness",
+    "title": "Sports Nutritionist & Dietitian",
+    "slug": "sports-nutritionist",
+    "is_featured": false,
+    "description": "Formulates evidence-based hydration, macronutrient timing, and safe supplementation plans supporting athletic recovery.",
+    "entry_salary_min": 360000,
+    "entry_salary_max": 680000,
+    "mid_salary_min": 850000,
+    "mid_salary_max": 1750000,
+    "education_requirements": "B.Sc Nutrition & Dietetics + M.Sc Sports Nutrition / Registered Dietitian credential",
+    "skills_json": [
+      "Sports Diet Planning",
+      "Metabolic Hydration",
+      "Anti-Doping Supplement Safety",
+      "Body Composition Tracking"
+    ],
+    "certifications_json": [
+      "IOC Diploma in Sports Nutrition",
+      "IDA Registered Dietitian (RD)"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Sports Diet Planning and Metabolic Hydration during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: B.Sc Nutrition & Dietetics + M.Sc Sports Nutrition / Registered Dietitian credential.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Anti-Doping Supplement Safety and Body Composition Tracking.",
+      "Earn recognized credentials (IOC Diploma in Sports Nutrition, IDA Registered Dietitian (RD)) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Sports, Fitness & Wellness."
+    ],
+    "stress_level": "Low",
+    "work_timings": "8 hrs/day",
+    "work_environment": "Office / Academy",
+    "future_demand_rating": 4.4,
+    "automation_exposure_rating": 1.8,
+    "overall_rating": 4.3,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "sports-fitness-wellness",
+    "title": "Physical Education Educator",
+    "slug": "physical-education-educator",
+    "is_featured": false,
+    "description": "Teaches physical literacy, fitness science, and structured school/collegiate athletics programs aligned with NEP guidelines.",
+    "entry_salary_min": 320000,
+    "entry_salary_max": 600000,
+    "mid_salary_min": 750000,
+    "mid_salary_max": 1400000,
+    "education_requirements": "B.P.Ed / B.P.E.S + M.P.Ed (LNIPE / NSU / recognized university) & state/KVS eligibility",
+    "skills_json": [
+      "Youth Physical Literacy",
+      "Curriculum Delivery",
+      "Intramural Coordination",
+      "First Aid & CPR"
+    ],
+    "certifications_json": [
+      "NCTE Recognized B.P.Ed/M.P.Ed",
+      "Red Cross First Aid Certification"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Youth Physical Literacy and Curriculum Delivery during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: B.P.Ed / B.P.E.S + M.P.Ed (LNIPE / NSU / recognized university) & state/KVS eligibility.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Intramural Coordination and First Aid & CPR.",
+      "Earn recognized credentials (NCTE Recognized B.P.Ed/M.P.Ed, Red Cross First Aid Certification) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Sports, Fitness & Wellness."
+    ],
+    "stress_level": "Low",
+    "work_timings": "8 hrs/day (School/College hours)",
+    "work_environment": "Sports Field / Campus",
+    "future_demand_rating": 4.2,
+    "automation_exposure_rating": 1.4,
+    "overall_rating": 4.2,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "sports-fitness-wellness",
+    "title": "Sports Biomechanist",
+    "slug": "sports-biomechanist",
+    "is_featured": false,
+    "description": "Analyzes high-speed motion capture, force plates, and joint kinematics to improve technique efficiency and cut injury risk.",
+    "entry_salary_min": 450000,
+    "entry_salary_max": 850000,
+    "mid_salary_min": 1050000,
+    "mid_salary_max": 2100000,
+    "education_requirements": "M.Sc / M.P.Ed in Sports Biomechanics (LNIPE / NSU / IIT Sports Tech)",
+    "skills_json": [
+      "Motion Capture Analysis",
+      "Force Plate Telemetry",
+      "Kinematics & Kinetics",
+      "Python / MATLAB"
+    ],
+    "certifications_json": [
+      "ISBS Biomechanics Workshops",
+      "SAI Sports Science Fellowship"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Motion Capture Analysis and Force Plate Telemetry during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: M.Sc / M.P.Ed in Sports Biomechanics (LNIPE / NSU / IIT Sports Tech).",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Kinematics & Kinetics and Python / MATLAB.",
+      "Earn recognized credentials (ISBS Biomechanics Workshops, SAI Sports Science Fellowship) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Sports, Fitness & Wellness."
+    ],
+    "stress_level": "Low",
+    "work_timings": "8-9 hrs/day",
+    "work_environment": "Laboratory / Academy",
+    "future_demand_rating": 4.4,
+    "automation_exposure_rating": 1.9,
+    "overall_rating": 4.3,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "sports-fitness-wellness",
+    "title": "Sports Psychologist",
+    "slug": "sports-psychologist",
+    "is_featured": false,
+    "description": "Supports athletes with focus routines, pre-competition anxiety regulation, confidence building, and team cohesion.",
+    "entry_salary_min": 400000,
+    "entry_salary_max": 760000,
+    "mid_salary_min": 950000,
+    "mid_salary_max": 1900000,
+    "education_requirements": "B.A./B.Sc Psychology + M.A./M.Sc in Sports Psychology",
+    "skills_json": [
+      "Performance Mental Skills",
+      "Biofeedback Training",
+      "Counseling Ethics",
+      "Team Dynamics"
+    ],
+    "certifications_json": [
+      "RCI / APA Sport Psychology Frameworks",
+      "NSNIS Sports Psychology Certificate"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Performance Mental Skills and Biofeedback Training during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: B.A./B.Sc Psychology + M.A./M.Sc in Sports Psychology.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Counseling Ethics and Team Dynamics.",
+      "Earn recognized credentials (RCI / APA Sport Psychology Frameworks, NSNIS Sports Psychology Certificate) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Sports, Fitness & Wellness."
+    ],
+    "stress_level": "Moderate",
+    "work_timings": "8 hrs/day",
+    "work_environment": "Office / Academy",
+    "future_demand_rating": 4.4,
+    "automation_exposure_rating": 1.3,
+    "overall_rating": 4.3,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "sports-fitness-wellness",
+    "title": "Sports Management & League Operations Specialist",
+    "slug": "sports-management-specialist",
+    "is_featured": false,
+    "description": "Coordinates tournament logistics, grassroots leagues, athlete contracts, sponsorships, and stadium operations.",
+    "entry_salary_min": 420000,
+    "entry_salary_max": 800000,
+    "mid_salary_min": 1050000,
+    "mid_salary_max": 2200000,
+    "education_requirements": "BBA / B.P.E.S + MBA / PG Diploma in Sports Management",
+    "skills_json": [
+      "League Operations",
+      "Sponsorship Valuation",
+      "Event Safety & Logistics",
+      "Sports Law Basics"
+    ],
+    "certifications_json": [
+      "FIFA/CIES Executive Programme in Sport Management",
+      "IIM Sports Management Certificate"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in League Operations and Sponsorship Valuation during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: BBA / B.P.E.S + MBA / PG Diploma in Sports Management.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Event Safety & Logistics and Sports Law Basics.",
+      "Earn recognized credentials (FIFA/CIES Executive Programme in Sport Management, IIM Sports Management Certificate) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Sports, Fitness & Wellness."
+    ],
+    "stress_level": "Moderate",
+    "work_timings": "9 hrs/day (Event peaks)",
+    "work_environment": "Office / Stadium",
+    "future_demand_rating": 4.3,
+    "automation_exposure_rating": 2.0,
+    "overall_rating": 4.2,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "sports-fitness-wellness",
+    "title": "Certified Wellness & Yoga Therapist",
+    "slug": "wellness-yoga-therapist",
+    "is_featured": false,
+    "description": "Designs restorative mobility, breathwork, posture correction, and stress-recovery programs for clinics and corporate wellness.",
+    "entry_salary_min": 300000,
+    "entry_salary_max": 580000,
+    "mid_salary_min": 720000,
+    "mid_salary_max": 1500000,
+    "education_requirements": "B.Sc / Diploma in Yoga Science & Wellness Therapy (MDNIY / TNPESU / S-VYASA)",
+    "skills_json": [
+      "Therapeutic Asanas",
+      "Anatomy & Mobility",
+      "Breath & Stress Regulation",
+      "Client Assessment"
+    ],
+    "certifications_json": [
+      "Ministry of AYUSH YCB Yoga Wellness Instructor",
+      "TNPESU Yoga Therapy Diploma"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Therapeutic Asanas and Anatomy & Mobility during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: B.Sc / Diploma in Yoga Science & Wellness Therapy (MDNIY / TNPESU / S-VYASA).",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Breath & Stress Regulation and Client Assessment.",
+      "Earn recognized credentials (Ministry of AYUSH YCB Yoga Wellness Instructor, TNPESU Yoga Therapy Diploma) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Sports, Fitness & Wellness."
+    ],
+    "stress_level": "Low",
+    "work_timings": "Flexible hours",
+    "work_environment": "Studio / Wellness Center",
+    "future_demand_rating": 4.2,
+    "automation_exposure_rating": 1.3,
+    "overall_rating": 4.1,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "sports-fitness-wellness",
+    "title": "Athletic Performance Data Analyst",
+    "slug": "sports-performance-analyst",
+    "is_featured": false,
+    "description": "Turns GPS wearables, match video tagging, and tactical KPIs into actionable insights for coaches and scouting teams.",
+    "entry_salary_min": 450000,
+    "entry_salary_max": 820000,
+    "mid_salary_min": 1050000,
+    "mid_salary_max": 2100000,
+    "education_requirements": "Bachelor's in Sports Science / Data Science / Statistics + match-tagging portfolio",
+    "skills_json": [
+      "Video Coding (Hudl / Sportscode)",
+      "GPS Wearable Metrics",
+      "Python / SQL",
+      "Tactical Scouting"
+    ],
+    "certifications_json": [
+      "ISPAS Performance Analysis Accreditation",
+      "PFSA Performance Analysis"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Video Coding (Hudl / Sportscode) and GPS Wearable Metrics during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: Bachelor's in Sports Science / Data Science / Statistics + match-tagging portfolio.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Python / SQL and Tactical Scouting.",
+      "Earn recognized credentials (ISPAS Performance Analysis Accreditation, PFSA Performance Analysis) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Sports, Fitness & Wellness."
+    ],
+    "stress_level": "Moderate",
+    "work_timings": "Match-week schedule",
+    "work_environment": "Office / Academy",
+    "future_demand_rating": 4.6,
+    "automation_exposure_rating": 2.3,
+    "overall_rating": 4.4,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "government-civil-services-public-administration",
+    "title": "Indian Administrative Service (IAS) Officer",
+    "slug": "ias-officer",
+    "is_featured": true,
+    "description": "Leads district administration, public service delivery, disaster response, and central/state policy implementation across governance departments.",
+    "entry_salary_min": 850000,
+    "entry_salary_max": 1250000,
+    "mid_salary_min": 1600000,
+    "mid_salary_max": 2700000,
+    "education_requirements": "Any Bachelor's Degree from a recognized university + UPSC Civil Services Examination (CSE) selection & LBSNAA training",
+    "skills_json": [
+      "Public Administration",
+      "Constitutional Governance",
+      "District Crisis Leadership",
+      "Budget & Scheme Execution"
+    ],
+    "certifications_json": [
+      "UPSC CSE Qualification",
+      "LBSNAA Phase I & II Foundation Training"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Public Administration and Constitutional Governance during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: Any Bachelor's Degree from a recognized university + UPSC Civil Services Examination (CSE) selection & LBSNAA training.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying District Crisis Leadership and Budget & Scheme Execution.",
+      "Earn recognized credentials (UPSC CSE Qualification, LBSNAA Phase I & II Foundation Training) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Government, Civil Services & Public Administration."
+    ],
+    "stress_level": "High",
+    "work_timings": "On-call / 10-12 hrs/day",
+    "work_environment": "Office / Field",
+    "future_demand_rating": 4.6,
+    "automation_exposure_rating": 1.3,
+    "overall_rating": 4.8,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "government-civil-services-public-administration",
+    "title": "Indian Police Service (IPS) Officer",
+    "slug": "ips-officer",
+    "is_featured": false,
+    "description": "Commands law enforcement, crime prevention, cyber policing, internal security, and public safety modernization.",
+    "entry_salary_min": 850000,
+    "entry_salary_max": 1250000,
+    "mid_salary_min": 1600000,
+    "mid_salary_max": 2600000,
+    "education_requirements": "Any recognized Bachelor's Degree + UPSC Civil Services Examination (CSE) + SVPNPA training",
+    "skills_json": [
+      "Criminal Law & Procedure",
+      "Public Safety Command",
+      "Cyber Forensics Oversight",
+      "Crisis Negotiation"
+    ],
+    "certifications_json": [
+      "UPSC CSE Qualification",
+      "SVP National Police Academy Training"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Criminal Law & Procedure and Public Safety Command during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: Any recognized Bachelor's Degree + UPSC Civil Services Examination (CSE) + SVPNPA training.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Cyber Forensics Oversight and Crisis Negotiation.",
+      "Earn recognized credentials (UPSC CSE Qualification, SVP National Police Academy Training) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Government, Civil Services & Public Administration."
+    ],
+    "stress_level": "High",
+    "work_timings": "24x7 Emergency Command",
+    "work_environment": "Field / Office",
+    "future_demand_rating": 4.5,
+    "automation_exposure_rating": 1.4,
+    "overall_rating": 4.6,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "government-civil-services-public-administration",
+    "title": "Indian Foreign Service (IFS) Officer / Diplomat",
+    "slug": "ifs-diplomat",
+    "is_featured": false,
+    "description": "Represents India's diplomatic, trade, cultural, and consular interests across international embassies, multilateral forums, and the Ministry of External Affairs.",
+    "entry_salary_min": 850000,
+    "entry_salary_max": 1250000,
+    "mid_salary_min": 1600000,
+    "mid_salary_max": 2700000,
+    "education_requirements": "Any recognized Bachelor's Degree + UPSC CSE selection + Sushma Swaraj Institute of Foreign Service training",
+    "skills_json": [
+      "International Relations",
+      "Trade & Treaty Negotiation",
+      "Foreign Languages",
+      "Consular Diplomacy"
+    ],
+    "certifications_json": [
+      "UPSC CSE Qualification",
+      "MEA Foreign Language Proficiency"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in International Relations and Trade & Treaty Negotiation during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: Any recognized Bachelor's Degree + UPSC CSE selection + Sushma Swaraj Institute of Foreign Service training.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Foreign Languages and Consular Diplomacy.",
+      "Earn recognized credentials (UPSC CSE Qualification, MEA Foreign Language Proficiency) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Government, Civil Services & Public Administration."
+    ],
+    "stress_level": "Moderate",
+    "work_timings": "Mission-driven / Diplomatic hours",
+    "work_environment": "Office / International",
+    "future_demand_rating": 4.4,
+    "automation_exposure_rating": 1.5,
+    "overall_rating": 4.7,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "government-civil-services-public-administration",
+    "title": "State Civil Services (PCS / Group-1) Officer",
+    "slug": "state-civil-services-officer",
+    "is_featured": false,
+    "description": "Administers state revenue subdivisions, municipal development blocks, welfare missions, and regional public departments.",
+    "entry_salary_min": 650000,
+    "entry_salary_max": 1000000,
+    "mid_salary_min": 1250000,
+    "mid_salary_max": 2100000,
+    "education_requirements": "Bachelor's Degree + State Public Service Commission (TSPSC / APPSC / UPPSC / etc.) Group-1 Examination",
+    "skills_json": [
+      "State Administrative Law",
+      "Local Governance",
+      "Revenue & Land Records",
+      "Citizen Grievance Redressal"
+    ],
+    "certifications_json": [
+      "State PSC Group-1 Qualification",
+      "State Administrative Training Institute Induction"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in State Administrative Law and Local Governance during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: Bachelor's Degree + State Public Service Commission (TSPSC / APPSC / UPPSC / etc.) Group-1 Examination.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Revenue & Land Records and Citizen Grievance Redressal.",
+      "Earn recognized credentials (State PSC Group-1 Qualification, State Administrative Training Institute Induction) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Government, Civil Services & Public Administration."
+    ],
+    "stress_level": "High",
+    "work_timings": "9-11 hrs/day",
+    "work_environment": "Office / Field",
+    "future_demand_rating": 4.5,
+    "automation_exposure_rating": 1.5,
+    "overall_rating": 4.5,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "government-civil-services-public-administration",
+    "title": "Municipal & Smart Governance Administrator",
+    "slug": "municipal-administrator",
+    "is_featured": false,
+    "description": "Manages urban local body operations, public sanitation, e-governance portals, and civic service delivery.",
+    "entry_salary_min": 520000,
+    "entry_salary_max": 880000,
+    "mid_salary_min": 1100000,
+    "mid_salary_max": 1950000,
+    "education_requirements": "Bachelor's in Public Administration / Urban Planning / Engineering + MBA/MPP or State Municipal Cadre",
+    "skills_json": [
+      "Municipal Budgeting",
+      "E-Governance Delivery",
+      "Civic Operations",
+      "Public-Private Partnerships"
+    ],
+    "certifications_json": [
+      "IIPA Public Administration Training",
+      "Smart Cities Urban Fellowship"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Municipal Budgeting and E-Governance Delivery during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: Bachelor's in Public Administration / Urban Planning / Engineering + MBA/MPP or State Municipal Cadre.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Civic Operations and Public-Private Partnerships.",
+      "Earn recognized credentials (IIPA Public Administration Training, Smart Cities Urban Fellowship) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Government, Civil Services & Public Administration."
+    ],
+    "stress_level": "Moderate",
+    "work_timings": "9 hrs/day",
+    "work_environment": "Office / Field",
+    "future_demand_rating": 4.4,
+    "automation_exposure_rating": 1.8,
+    "overall_rating": 4.3,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "government-civil-services-public-administration",
+    "title": "Revenue & Central Tax Officer (IRS / SSC CGL)",
+    "slug": "revenue-tax-officer",
+    "is_featured": false,
+    "description": "Oversees direct/indirect tax compliance, customs enforcement, financial audit investigations, and public revenue integrity.",
+    "entry_salary_min": 650000,
+    "entry_salary_max": 1050000,
+    "mid_salary_min": 1300000,
+    "mid_salary_max": 2300000,
+    "education_requirements": "Bachelor's Degree + UPSC CSE (IRS) or SSC CGL / Customs & Indirect Tax Competitive Exam",
+    "skills_json": [
+      "Taxation Law & GST",
+      "Forensic Financial Audit",
+      "Customs Compliance",
+      "Investigation Reporting"
+    ],
+    "certifications_json": [
+      "UPSC CSE / SSC CGL Qualification",
+      "NADT / NACIN Academy Training"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Taxation Law & GST and Forensic Financial Audit during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: Bachelor's Degree + UPSC CSE (IRS) or SSC CGL / Customs & Indirect Tax Competitive Exam.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Customs Compliance and Investigation Reporting.",
+      "Earn recognized credentials (UPSC CSE / SSC CGL Qualification, NADT / NACIN Academy Training) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Government, Civil Services & Public Administration."
+    ],
+    "stress_level": "Moderate",
+    "work_timings": "8-9 hrs/day",
+    "work_environment": "Office / Port",
+    "future_demand_rating": 4.5,
+    "automation_exposure_rating": 2.0,
+    "overall_rating": 4.5,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "government-civil-services-public-administration",
+    "title": "Financial Sector Regulator Officer (RBI / SEBI)",
+    "slug": "regulatory-compliance-specialist",
+    "is_featured": false,
+    "description": "Supervises banking stability, monetary operations, capital market integrity, and consumer financial safeguards.",
+    "entry_salary_min": 900000,
+    "entry_salary_max": 1500000,
+    "mid_salary_min": 1800000,
+    "mid_salary_max": 3000000,
+    "education_requirements": "Bachelor's/Master's in Economics, Finance, Law, or Tech + RBI Grade B / SEBI Grade A Examination",
+    "skills_json": [
+      "Macroeconomic Analysis",
+      "Banking & Securities Regulation",
+      "Risk Supervision",
+      "Financial Accounting"
+    ],
+    "certifications_json": [
+      "RBI Grade B / SEBI Grade A Selection",
+      "NCFM / NISM Regulatory Modules"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Macroeconomic Analysis and Banking & Securities Regulation during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: Bachelor's/Master's in Economics, Finance, Law, or Tech + RBI Grade B / SEBI Grade A Examination.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Risk Supervision and Financial Accounting.",
+      "Earn recognized credentials (RBI Grade B / SEBI Grade A Selection, NCFM / NISM Regulatory Modules) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Government, Civil Services & Public Administration."
+    ],
+    "stress_level": "Moderate",
+    "work_timings": "8-9 hrs/day",
+    "work_environment": "Office",
+    "future_demand_rating": 4.7,
+    "automation_exposure_rating": 2.0,
+    "overall_rating": 4.7,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "government-civil-services-public-administration",
+    "title": "Development Sector & Governance Program Manager",
+    "slug": "development-program-manager",
+    "is_featured": false,
+    "description": "Executes livelihood, education, and rural health initiatives partnering with state missions, CSR foundations, and multilaterals.",
+    "entry_salary_min": 480000,
+    "entry_salary_max": 850000,
+    "mid_salary_min": 1100000,
+    "mid_salary_max": 2100000,
+    "education_requirements": "Bachelor's + Master's in Public Policy, Social Work, or Rural Management (TISS / IRMA)",
+    "skills_json": [
+      "Monitoring & Evaluation (M&E)",
+      "Grant & Mission Design",
+      "Stakeholder Alignment",
+      "Field Impact Audits"
+    ],
+    "certifications_json": [
+      "TISS / IRMA Postgraduate Degree",
+      "PMI Project Management for Development"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Monitoring & Evaluation (M&E) and Grant & Mission Design during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: Bachelor's + Master's in Public Policy, Social Work, or Rural Management (TISS / IRMA).",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Stakeholder Alignment and Field Impact Audits.",
+      "Earn recognized credentials (TISS / IRMA Postgraduate Degree, PMI Project Management for Development) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Government, Civil Services & Public Administration."
+    ],
+    "stress_level": "Moderate",
+    "work_timings": "8-9 hrs/day",
+    "work_environment": "Office / Field",
+    "future_demand_rating": 4.4,
+    "automation_exposure_rating": 1.7,
+    "overall_rating": 4.3,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "government-civil-services-public-administration",
+    "title": "Legislative & Parliamentary Research Fellow",
+    "slug": "legislative-research-fellow",
+    "is_featured": false,
+    "description": "Researches draft bills, committee reports, parliamentary questions, and empirical policy briefs for elected representatives.",
+    "entry_salary_min": 420000,
+    "entry_salary_max": 750000,
+    "mid_salary_min": 950000,
+    "mid_salary_max": 1800000,
+    "education_requirements": "Graduate in Political Science, Law, Economics, or Public Policy + fellowship selection (e.g., LAMP)",
+    "skills_json": [
+      "Statutory Analysis",
+      "Policy Brief Drafting",
+      "Parliamentary Procedure",
+      "Data Synthesis"
+    ],
+    "certifications_json": [
+      "LAMP Fellowship / State Legislative Fellowships",
+      "PG Diploma in Constitutional Law"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Statutory Analysis and Policy Brief Drafting during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: Graduate in Political Science, Law, Economics, or Public Policy + fellowship selection (e.g., LAMP).",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Parliamentary Procedure and Data Synthesis.",
+      "Earn recognized credentials (LAMP Fellowship / State Legislative Fellowships, PG Diploma in Constitutional Law) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Government, Civil Services & Public Administration."
+    ],
+    "stress_level": "Moderate",
+    "work_timings": "9 hrs/day (Session peaks)",
+    "work_environment": "Office",
+    "future_demand_rating": 4.2,
+    "automation_exposure_rating": 2.0,
+    "overall_rating": 4.2,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "architecture-urban-planning",
+    "title": "Architectural Visualizer & 3D Renderer",
+    "slug": "architectural-visualizer",
+    "is_featured": false,
+    "description": "Creates photorealistic architectural walkthroughs, lighting studies, and spatial presentations for design studios and urban proposals.",
+    "entry_salary_min": 350000,
+    "entry_salary_max": 680000,
+    "mid_salary_min": 800000,
+    "mid_salary_max": 1650000,
+    "education_requirements": "B.Arch / B.Des / Diploma in Architectural Drafting + 3D visualization specialization",
+    "skills_json": [
+      "3ds Max & V-Ray",
+      "Unreal Engine / Twinmotion",
+      "Lighting & Texturing",
+      "Architectural Reading"
+    ],
+    "certifications_json": [
+      "Chaos V-Ray Certified Artist",
+      "Unreal Engine Architectural Visualization"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in 3ds Max & V-Ray and Unreal Engine / Twinmotion during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: B.Arch / B.Des / Diploma in Architectural Drafting + 3D visualization specialization.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Lighting & Texturing and Architectural Reading.",
+      "Earn recognized credentials (Chaos V-Ray Certified Artist, Unreal Engine Architectural Visualization) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Architecture & Urban Planning."
+    ],
+    "stress_level": "Moderate",
+    "work_timings": "8-9 hrs/day",
+    "work_environment": "Office / Remote",
+    "future_demand_rating": 4.3,
+    "automation_exposure_rating": 2.7,
+    "overall_rating": 4.2,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "architecture-urban-planning",
+    "title": "Acoustic & Lighting Design Specialist",
+    "slug": "architectural-lighting-acoustic-specialist",
+    "is_featured": false,
+    "description": "Engineers auditorium acoustics, noise isolation, daylight balance, and architectural illumination systems for civic and institutional spaces.",
+    "entry_salary_min": 420000,
+    "entry_salary_max": 780000,
+    "mid_salary_min": 950000,
+    "mid_salary_max": 1850000,
+    "education_requirements": "B.Arch / B.Tech Civil or Electrical + M.Sc/M.Arch Building Physics or Lighting",
+    "skills_json": [
+      "DIALux Lighting Simulation",
+      "Odeon Acoustic Modeling",
+      "Thermal & Glare Metrics",
+      "Fixture Detailing"
+    ],
+    "certifications_json": [
+      "IES Lighting Fundamentals",
+      "Acoustical Society Training"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in DIALux Lighting Simulation and Odeon Acoustic Modeling during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: B.Arch / B.Tech Civil or Electrical + M.Sc/M.Arch Building Physics or Lighting.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Thermal & Glare Metrics and Fixture Detailing.",
+      "Earn recognized credentials (IES Lighting Fundamentals, Acoustical Society Training) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Architecture & Urban Planning."
+    ],
+    "stress_level": "Low",
+    "work_timings": "8 hrs/day",
+    "work_environment": "Office / Site",
+    "future_demand_rating": 4.2,
+    "automation_exposure_rating": 2.0,
+    "overall_rating": 4.2,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "architecture-urban-planning",
+    "title": "Disaster-Resilient Infrastructure Planner",
+    "slug": "disaster-resilient-planner",
+    "is_featured": false,
+    "description": "Designs flood-resilient neighborhoods, earthquake-retrofitted public buildings, and heat-mitigation urban master plans.",
+    "entry_salary_min": 480000,
+    "entry_salary_max": 860000,
+    "mid_salary_min": 1050000,
+    "mid_salary_max": 2100000,
+    "education_requirements": "B.Plan / B.Arch / B.Tech Civil + Master's in Urban Planning or Disaster Risk",
+    "skills_json": [
+      "Seismic Retrofitting Basics",
+      "Floodplain GIS Modeling",
+      "NDMA Guidelines",
+      "Climate Adaptation"
+    ],
+    "certifications_json": [
+      "NIDM Urban Resilience Certificates",
+      "ISRO IIRS Hazard Mapping"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Seismic Retrofitting Basics and Floodplain GIS Modeling during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: B.Plan / B.Arch / B.Tech Civil + Master's in Urban Planning or Disaster Risk.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying NDMA Guidelines and Climate Adaptation.",
+      "Earn recognized credentials (NIDM Urban Resilience Certificates, ISRO IIRS Hazard Mapping) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Architecture & Urban Planning."
+    ],
+    "stress_level": "Moderate",
+    "work_timings": "8-9 hrs/day",
+    "work_environment": "Office / Field",
+    "future_demand_rating": 4.6,
+    "automation_exposure_rating": 1.8,
+    "overall_rating": 4.4,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "architecture-urban-planning",
+    "title": "Campus & Institutional Master Planner",
+    "slug": "campus-master-planner",
+    "is_featured": false,
+    "description": "Plans integrated university campuses, hospital complexes, research parks, and civic cultural precincts with phased growth frameworks.",
+    "entry_salary_min": 500000,
+    "entry_salary_max": 900000,
+    "mid_salary_min": 1150000,
+    "mid_salary_max": 2300000,
+    "education_requirements": "B.Arch + M.Plan / Urban Design (SPA / CEPT / IIT)",
+    "skills_json": [
+      "Site Phasing",
+      "Campus Circulation",
+      "Utility Corridors",
+      "Master Plan Documentation"
+    ],
+    "certifications_json": [
+      "COA Registration",
+      "ITPI Urban Planning Credentials"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Site Phasing and Campus Circulation during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: B.Arch + M.Plan / Urban Design (SPA / CEPT / IIT).",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Utility Corridors and Master Plan Documentation.",
+      "Earn recognized credentials (COA Registration, ITPI Urban Planning Credentials) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Architecture & Urban Planning."
+    ],
+    "stress_level": "Moderate",
+    "work_timings": "9 hrs/day",
+    "work_environment": "Office / Site",
+    "future_demand_rating": 4.3,
+    "automation_exposure_rating": 1.9,
+    "overall_rating": 4.3,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "architecture-urban-planning",
+    "title": "Affordable Housing & Civic Design Specialist",
+    "slug": "affordable-housing-architect",
+    "is_featured": false,
+    "description": "Develops modular, low-carbon, cost-effective housing layouts and community amenities supporting state and municipal housing missions.",
+    "entry_salary_min": 400000,
+    "entry_salary_max": 750000,
+    "mid_salary_min": 900000,
+    "mid_salary_max": 1800000,
+    "education_requirements": "B.Arch / B.Plan + Habitat or Housing Policy postgraduate training",
+    "skills_json": [
+      "Precast & Modular Systems",
+      "Cost-Effective Materials",
+      "Community Participatory Design",
+      "NBC Compliance"
+    ],
+    "certifications_json": [
+      "HUDCO / BMTPC Housing Workshops",
+      "GRIHA Sustainable Design"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Precast & Modular Systems and Cost-Effective Materials during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: B.Arch / B.Plan + Habitat or Housing Policy postgraduate training.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Community Participatory Design and NBC Compliance.",
+      "Earn recognized credentials (HUDCO / BMTPC Housing Workshops, GRIHA Sustainable Design) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Architecture & Urban Planning."
+    ],
+    "stress_level": "Moderate",
+    "work_timings": "8-9 hrs/day",
+    "work_environment": "Office / Field",
+    "future_demand_rating": 4.4,
+    "automation_exposure_rating": 1.8,
+    "overall_rating": 4.3,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "media-entertainment-communication",
+    "title": "Visual Effects (VFX) & Compositing Artist",
+    "slug": "vfx-compositing-artist",
+    "is_featured": false,
+    "description": "Blends CGI environments, clean-plates, matte paintings, and motion-tracked shots seamlessly into live-action cinema and series.",
+    "entry_salary_min": 360000,
+    "entry_salary_max": 740000,
+    "mid_salary_min": 950000,
+    "mid_salary_max": 2200000,
+    "education_requirements": "B.Sc/B.Des Animation & VFX or specialized Diploma (AJK MCRC / SRFTI / studio training)",
+    "skills_json": [
+      "Nuke Compositing",
+      "Rotoscoping & Keying",
+      "3D Camera Tracking",
+      "Color Pipeline (ACES)"
+    ],
+    "certifications_json": [
+      "Foundry Nuke Certification",
+      "SideFX Houdini Foundations"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Nuke Compositing and Rotoscoping & Keying during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: B.Sc/B.Des Animation & VFX or specialized Diploma (AJK MCRC / SRFTI / studio training).",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying 3D Camera Tracking and Color Pipeline (ACES).",
+      "Earn recognized credentials (Foundry Nuke Certification, SideFX Houdini Foundations) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Media, Entertainment & Communication."
+    ],
+    "stress_level": "Moderate",
+    "work_timings": "9 hrs/day (Deadline cycles)",
+    "work_environment": "Studio",
+    "future_demand_rating": 4.5,
+    "automation_exposure_rating": 2.5,
+    "overall_rating": 4.3,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "media-entertainment-communication",
+    "title": "Development & Science Communicator",
+    "slug": "science-development-communicator",
+    "is_featured": false,
+    "description": "Translates research, public health guidance, and climate science into clear documentaries, articles, and community campaigns.",
+    "entry_salary_min": 380000,
+    "entry_salary_max": 720000,
+    "mid_salary_min": 900000,
+    "mid_salary_max": 1750000,
+    "education_requirements": "Bachelor's in Science / Humanities + M.A. Development Communication or Science Journalism",
+    "skills_json": [
+      "Plain-Language Translation",
+      "Fact Verification",
+      "Multimedia Campaigns",
+      "Behavior Change Media"
+    ],
+    "certifications_json": [
+      "IIMC / JMI Development Communication",
+      "WHO / Public Health Comm Modules"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Plain-Language Translation and Fact Verification during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: Bachelor's in Science / Humanities + M.A. Development Communication or Science Journalism.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Multimedia Campaigns and Behavior Change Media.",
+      "Earn recognized credentials (IIMC / JMI Development Communication, WHO / Public Health Comm Modules) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Media, Entertainment & Communication."
+    ],
+    "stress_level": "Low",
+    "work_timings": "8-9 hrs/day",
+    "work_environment": "Office / Field",
+    "future_demand_rating": 4.4,
+    "automation_exposure_rating": 2.1,
+    "overall_rating": 4.3,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "media-entertainment-communication",
+    "title": "Photojournalist & Documentary Photographer",
+    "slug": "photojournalist",
+    "is_featured": false,
+    "description": "Captures visual news stories, environmental photo-essays, and human-interest portraits with strict journalistic authenticity.",
+    "entry_salary_min": 300000,
+    "entry_salary_max": 620000,
+    "mid_salary_min": 780000,
+    "mid_salary_max": 1600000,
+    "education_requirements": "Diploma / Degree in Mass Communication or Photojournalism + published visual portfolio",
+    "skills_json": [
+      "Editorial Photography",
+      "Captioning & Ethics",
+      "Lightroom Workflow",
+      "Field Storytelling"
+    ],
+    "certifications_json": [
+      "Press Accreditation Guidelines",
+      "Visual Journalism Workshops"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Editorial Photography and Captioning & Ethics during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: Diploma / Degree in Mass Communication or Photojournalism + published visual portfolio.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Lightroom Workflow and Field Storytelling.",
+      "Earn recognized credentials (Press Accreditation Guidelines, Visual Journalism Workshops) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Media, Entertainment & Communication."
+    ],
+    "stress_level": "High",
+    "work_timings": "Field-driven / Irregular",
+    "work_environment": "Outdoor / Travel",
+    "future_demand_rating": 4.0,
+    "automation_exposure_rating": 2.1,
+    "overall_rating": 4.0,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "media-entertainment-communication",
+    "title": "Film & Media Line Producer",
+    "slug": "media-line-producer",
+    "is_featured": false,
+    "description": "Manages production budgets, location permits, crew logistics, shoot schedules, and post-production vendor timelines.",
+    "entry_salary_min": 450000,
+    "entry_salary_max": 880000,
+    "mid_salary_min": 1150000,
+    "mid_salary_max": 2500000,
+    "education_requirements": "Bachelor's + MBA Media Management / MFA Producing (SRFTI / FTII)",
+    "skills_json": [
+      "Production Budgeting",
+      "Line Scheduling",
+      "Union & Location Permits",
+      "Risk & Vendor Oversight"
+    ],
+    "certifications_json": [
+      "SRFTI Producing for Film & TV",
+      "Media & Entertainment Management Certificates"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Production Budgeting and Line Scheduling during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: Bachelor's + MBA Media Management / MFA Producing (SRFTI / FTII).",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Union & Location Permits and Risk & Vendor Oversight.",
+      "Earn recognized credentials (SRFTI Producing for Film & TV, Media & Entertainment Management Certificates) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Media, Entertainment & Communication."
+    ],
+    "stress_level": "High",
+    "work_timings": "10-12 hrs on active shoots",
+    "work_environment": "Studio / Office",
+    "future_demand_rating": 4.3,
+    "automation_exposure_rating": 1.8,
+    "overall_rating": 4.3,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "media-entertainment-communication",
+    "title": "Data Journalist & Interactive Storyteller",
+    "slug": "data-journalist",
+    "is_featured": false,
+    "description": "Investigates public datasets, election/economic trends, and builds clear visual charts and interactive web stories.",
+    "entry_salary_min": 450000,
+    "entry_salary_max": 850000,
+    "mid_salary_min": 1100000,
+    "mid_salary_max": 2200000,
+    "education_requirements": "B.A./M.A. Journalism or Data Science / Economics + Python/D3/Flourish portfolio",
+    "skills_json": [
+      "Data Scraping & Cleaning",
+      "Interactive Charting",
+      "Investigative Reporting",
+      "Statistical Literacy"
+    ],
+    "certifications_json": [
+      "ACJ Data Journalism",
+      "Google News Initiative Data Modules"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Data Scraping & Cleaning and Interactive Charting during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: B.A./M.A. Journalism or Data Science / Economics + Python/D3/Flourish portfolio.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Investigative Reporting and Statistical Literacy.",
+      "Earn recognized credentials (ACJ Data Journalism, Google News Initiative Data Modules) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Media, Entertainment & Communication."
+    ],
+    "stress_level": "Moderate",
+    "work_timings": "8-9 hrs/day",
+    "work_environment": "Office / Remote",
+    "future_demand_rating": 4.6,
+    "automation_exposure_rating": 2.3,
+    "overall_rating": 4.5,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "aviation-aerospace-space-exploration",
+    "title": "Guidance, Navigation & Control (GNC) Engineer",
+    "slug": "gnc-engineer",
+    "is_featured": false,
+    "description": "Designs flight-path stabilization, inertial navigation filters, and autonomous docking/landing algorithms for rockets and aircraft.",
+    "entry_salary_min": 650000,
+    "entry_salary_max": 1200000,
+    "mid_salary_min": 1500000,
+    "mid_salary_max": 3000000,
+    "education_requirements": "B.Tech/M.Tech Aerospace, Avionics, or Electrical Engineering (IIST / IIT)",
+    "skills_json": [
+      "Kalman Filtering",
+      "Control Theory",
+      "C++ / Simulink",
+      "Orbital Guidance"
+    ],
+    "certifications_json": [
+      "GATE Aerospace / ECE",
+      "MATLAB Control Systems Specialist"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Kalman Filtering and Control Theory during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: B.Tech/M.Tech Aerospace, Avionics, or Electrical Engineering (IIST / IIT).",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying C++ / Simulink and Orbital Guidance.",
+      "Earn recognized credentials (GATE Aerospace / ECE, MATLAB Control Systems Specialist) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Aviation, Aerospace & Space Exploration."
+    ],
+    "stress_level": "Moderate",
+    "work_timings": "8-9 hrs/day",
+    "work_environment": "Laboratory / Office",
+    "future_demand_rating": 4.8,
+    "automation_exposure_rating": 1.9,
+    "overall_rating": 4.7,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "aviation-aerospace-space-exploration",
+    "title": "Aircraft Structures & Composites Engineer",
+    "slug": "aircraft-structures-engineer",
+    "is_featured": false,
+    "description": "Analyzes carbon-fiber composites, fatigue life, vibration loads, and lightweight airframe structures.",
+    "entry_salary_min": 550000,
+    "entry_salary_max": 980000,
+    "mid_salary_min": 1250000,
+    "mid_salary_max": 2400000,
+    "education_requirements": "B.Tech Aeronautical / Mechanical Engineering + M.Tech Aerospace Structures",
+    "skills_json": [
+      "Composite Material Design",
+      "ANSYS / NASTRAN FEA",
+      "Fatigue & Fracture",
+      "NDT Inspection"
+    ],
+    "certifications_json": [
+      "GATE Aerospace",
+      "Altair HyperWorks Certification"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Composite Material Design and ANSYS / NASTRAN FEA during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: B.Tech Aeronautical / Mechanical Engineering + M.Tech Aerospace Structures.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Fatigue & Fracture and NDT Inspection.",
+      "Earn recognized credentials (GATE Aerospace, Altair HyperWorks Certification) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Aviation, Aerospace & Space Exploration."
+    ],
+    "stress_level": "Moderate",
+    "work_timings": "8-9 hrs/day",
+    "work_environment": "Office / Laboratory",
+    "future_demand_rating": 4.5,
+    "automation_exposure_rating": 2.0,
+    "overall_rating": 4.4,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "aviation-aerospace-space-exploration",
+    "title": "Airport & Aviation Operations Manager",
+    "slug": "airport-operations-manager",
+    "is_featured": false,
+    "description": "Oversees terminal turnarounds, ramp safety, slot coordination, emergency preparedness, and regulatory airport compliance.",
+    "entry_salary_min": 500000,
+    "entry_salary_max": 920000,
+    "mid_salary_min": 1200000,
+    "mid_salary_max": 2300000,
+    "education_requirements": "Bachelor's Engineering/Science + MBA Aviation Management or AAI Airport Operations track",
+    "skills_json": [
+      "Airside Safety Management",
+      "Ground Turnaround Logistics",
+      "ICAO Annex 14",
+      "Emergency Drills"
+    ],
+    "certifications_json": [
+      "IATA Airport Operations",
+      "AAI Junior Executive Operations Track"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Airside Safety Management and Ground Turnaround Logistics during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: Bachelor's Engineering/Science + MBA Aviation Management or AAI Airport Operations track.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying ICAO Annex 14 and Emergency Drills.",
+      "Earn recognized credentials (IATA Airport Operations, AAI Junior Executive Operations Track) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Aviation, Aerospace & Space Exploration."
+    ],
+    "stress_level": "High",
+    "work_timings": "Shift-based airport ops",
+    "work_environment": "Airfield / Terminal",
+    "future_demand_rating": 4.5,
+    "automation_exposure_rating": 1.8,
+    "overall_rating": 4.4,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "aviation-aerospace-space-exploration",
+    "title": "Space Ground Segment & Mission Operations Engineer",
+    "slug": "mission-operations-engineer",
+    "is_featured": false,
+    "description": "Operates satellite tracking ground stations, telemetry health monitoring, command uplinks, and anomaly recovery.",
+    "entry_salary_min": 550000,
+    "entry_salary_max": 980000,
+    "mid_salary_min": 1250000,
+    "mid_salary_max": 2400000,
+    "education_requirements": "B.Tech ECE, Avionics, or Computer Science (IIST / NIT / IIT)",
+    "skills_json": [
+      "Telemetry & Telecommand",
+      "Orbital Pass Scheduling",
+      "Python Automation",
+      "RF Ground Antennas"
+    ],
+    "certifications_json": [
+      "ISRO Mission Control Foundations",
+      "Linux & RF Systems Certificates"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Telemetry & Telecommand and Orbital Pass Scheduling during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: B.Tech ECE, Avionics, or Computer Science (IIST / NIT / IIT).",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Python Automation and RF Ground Antennas.",
+      "Earn recognized credentials (ISRO Mission Control Foundations, Linux & RF Systems Certificates) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Aviation, Aerospace & Space Exploration."
+    ],
+    "stress_level": "High",
+    "work_timings": "Launch/Orbit shift roster",
+    "work_environment": "Mission Control / Lab",
+    "future_demand_rating": 4.6,
+    "automation_exposure_rating": 2.0,
+    "overall_rating": 4.5,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "aviation-aerospace-space-exploration",
+    "title": "Flight Test & Instrumentation Engineer",
+    "slug": "flight-test-engineer",
+    "is_featured": false,
+    "description": "Plans test-flight instrumentation, telemetry sensors, envelope expansion safety briefings, and post-flight data evaluation.",
+    "entry_salary_min": 600000,
+    "entry_salary_max": 1100000,
+    "mid_salary_min": 1400000,
+    "mid_salary_max": 2700000,
+    "education_requirements": "B.Tech/M.Tech Aeronautical / Aerospace / Instrumentation Engineering",
+    "skills_json": [
+      "Flight Test Instrumentation",
+      "Telemetry Analysis",
+      "Envelope Safety Planning",
+      "MATLAB / Python"
+    ],
+    "certifications_json": [
+      "DGCA Flight Test Standards",
+      "Society of Flight Test Engineers Courses"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Flight Test Instrumentation and Telemetry Analysis during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: B.Tech/M.Tech Aeronautical / Aerospace / Instrumentation Engineering.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Envelope Safety Planning and MATLAB / Python.",
+      "Earn recognized credentials (DGCA Flight Test Standards, Society of Flight Test Engineers Courses) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Aviation, Aerospace & Space Exploration."
+    ],
+    "stress_level": "High",
+    "work_timings": "Test-campaign schedule",
+    "work_environment": "Airfield / Laboratory",
+    "future_demand_rating": 4.5,
+    "automation_exposure_rating": 1.7,
+    "overall_rating": 4.5,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "sports-fitness-wellness",
+    "title": "Para-Sports & Adaptive Fitness Specialist",
+    "slug": "adaptive-sports-specialist",
+    "is_featured": false,
+    "description": "Customizes athletic conditioning, inclusive equipment setup, and Paralympic training adaptations for athletes with disabilities.",
+    "entry_salary_min": 350000,
+    "entry_salary_max": 680000,
+    "mid_salary_min": 850000,
+    "mid_salary_max": 1750000,
+    "education_requirements": "B.P.Ed / BPT + Specialization in Adapted Physical Education (LNIPE / NSNIS)",
+    "skills_json": [
+      "Adapted Exercise Programming",
+      "Assistive Equipment Setup",
+      "Classification Rules",
+      "Inclusive Coaching"
+    ],
+    "certifications_json": [
+      "IPC Coaching Workshops",
+      "Adapted Physical Activity Credential"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Adapted Exercise Programming and Assistive Equipment Setup during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: B.P.Ed / BPT + Specialization in Adapted Physical Education (LNIPE / NSNIS).",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Classification Rules and Inclusive Coaching.",
+      "Earn recognized credentials (IPC Coaching Workshops, Adapted Physical Activity Credential) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Sports, Fitness & Wellness."
+    ],
+    "stress_level": "Moderate",
+    "work_timings": "8 hrs/day",
+    "work_environment": "Sports Field / Academy",
+    "future_demand_rating": 4.5,
+    "automation_exposure_rating": 1.2,
+    "overall_rating": 4.5,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "sports-fitness-wellness",
+    "title": "Corporate & Community Preventive Wellness Coordinator",
+    "slug": "preventive-wellness-coordinator",
+    "is_featured": false,
+    "description": "Designs workplace ergonomics, cardiovascular fitness challenges, burnout prevention, and health screening initiatives.",
+    "entry_salary_min": 380000,
+    "entry_salary_max": 720000,
+    "mid_salary_min": 900000,
+    "mid_salary_max": 1800000,
+    "education_requirements": "B.Sc / M.Sc Exercise Science, Public Health, or Wellness Management",
+    "skills_json": [
+      "Health Risk Screening",
+      "Ergonomics",
+      "Program Design",
+      "Wellness Workshops"
+    ],
+    "certifications_json": [
+      "ACSM Exercise Physiologist",
+      "Corporate Wellness Certification"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Health Risk Screening and Ergonomics during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: B.Sc / M.Sc Exercise Science, Public Health, or Wellness Management.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Program Design and Wellness Workshops.",
+      "Earn recognized credentials (ACSM Exercise Physiologist, Corporate Wellness Certification) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Sports, Fitness & Wellness."
+    ],
+    "stress_level": "Low",
+    "work_timings": "8 hrs/day",
+    "work_environment": "Office / Campus",
+    "future_demand_rating": 4.4,
+    "automation_exposure_rating": 1.7,
+    "overall_rating": 4.3,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "sports-fitness-wellness",
+    "title": "Match Official, Referee & Technical Delegate",
+    "slug": "sports-official-referee",
+    "is_featured": false,
+    "description": "Enforces official rules of play, safety protocols, fair competition integrity, and match reporting across domestic and national tournaments.",
+    "entry_salary_min": 300000,
+    "entry_salary_max": 650000,
+    "mid_salary_min": 850000,
+    "mid_salary_max": 1800000,
+    "education_requirements": "Physical Education / Sports background + graded federation refereeing exams & fitness tests",
+    "skills_json": [
+      "Official Rulebook Mastery",
+      "Split-Second Judgment",
+      "Fitness Conditioning",
+      "Match Administration"
+    ],
+    "certifications_json": [
+      "National Sports Federation Level 1/2/3 Referee Badge"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Official Rulebook Mastery and Split-Second Judgment during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: Physical Education / Sports background + graded federation refereeing exams & fitness tests.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Fitness Conditioning and Match Administration.",
+      "Earn recognized credentials (National Sports Federation Level 1/2/3 Referee Badge) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Sports, Fitness & Wellness."
+    ],
+    "stress_level": "High",
+    "work_timings": "Tournament schedules",
+    "work_environment": "Sports Field / Stadium",
+    "future_demand_rating": 4.1,
+    "automation_exposure_rating": 1.5,
+    "overall_rating": 4.1,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "sports-fitness-wellness",
+    "title": "Sports Equipment & Wearables R&D Technologist",
+    "slug": "sports-tech-specialist",
+    "is_featured": false,
+    "description": "Tests footwear impact absorption, protective gear ergonomics, and athlete IMU/GPS sensor accuracy.",
+    "entry_salary_min": 450000,
+    "entry_salary_max": 850000,
+    "mid_salary_min": 1100000,
+    "mid_salary_max": 2200000,
+    "education_requirements": "B.Tech Mechanical / Electronics / Sports Technology + biomechanics lab experience",
+    "skills_json": [
+      "Wearable Sensor Calibration",
+      "Material Impact Testing",
+      "Kinematics Data",
+      "Prototyping"
+    ],
+    "certifications_json": [
+      "Sports Tech Lab Training",
+      "Python Biomechanics Analytics"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Wearable Sensor Calibration and Material Impact Testing during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: B.Tech Mechanical / Electronics / Sports Technology + biomechanics lab experience.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Kinematics Data and Prototyping.",
+      "Earn recognized credentials (Sports Tech Lab Training, Python Biomechanics Analytics) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Sports, Fitness & Wellness."
+    ],
+    "stress_level": "Low",
+    "work_timings": "8-9 hrs/day",
+    "work_environment": "Laboratory / Field",
+    "future_demand_rating": 4.5,
+    "automation_exposure_rating": 2.0,
+    "overall_rating": 4.4,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "sports-fitness-wellness",
+    "title": "Grassroots Sports Talent Scout & Academy Coordinator",
+    "slug": "sports-talent-scout",
+    "is_featured": false,
+    "description": "Organizes district/school fitness batteries, evaluates motor-skill benchmarks, and helps promising youth join Khelo India / SAI pathways.",
+    "entry_salary_min": 320000,
+    "entry_salary_max": 620000,
+    "mid_salary_min": 800000,
+    "mid_salary_max": 1650000,
+    "education_requirements": "B.P.E.S / B.P.Ed + NSNIS Coaching / Talent Identification Training",
+    "skills_json": [
+      "Motor Skill Testing",
+      "NSRS Athlete Profiling",
+      "Youth Safeguarding",
+      "Scouting Reports"
+    ],
+    "certifications_json": [
+      "SAI Talent Scouting Orientation",
+      "NIS Coaching Diploma"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Motor Skill Testing and NSRS Athlete Profiling during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: B.P.E.S / B.P.Ed + NSNIS Coaching / Talent Identification Training.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Youth Safeguarding and Scouting Reports.",
+      "Earn recognized credentials (SAI Talent Scouting Orientation, NIS Coaching Diploma) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Sports, Fitness & Wellness."
+    ],
+    "stress_level": "Moderate",
+    "work_timings": "Tournament & travel schedule",
+    "work_environment": "Sports Field / Academy",
+    "future_demand_rating": 4.3,
+    "automation_exposure_rating": 1.3,
+    "overall_rating": 4.3,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "government-civil-services-public-administration",
+    "title": "Indian Economic Service / Indian Statistical Service Officer",
+    "slug": "ies-iss-officer",
+    "is_featured": false,
+    "description": "Advises central ministries on macroeconomic forecasting, welfare program evaluation, inflation monitoring, and national statistical surveys.",
+    "entry_salary_min": 850000,
+    "entry_salary_max": 1250000,
+    "mid_salary_min": 1600000,
+    "mid_salary_max": 2600000,
+    "education_requirements": "Master's in Economics / Econometrics / Statistics + UPSC IES/ISS Examination",
+    "skills_json": [
+      "Macroeconomic Modeling",
+      "Econometrics",
+      "Survey Methodology",
+      "Fiscal Policy Briefs"
+    ],
+    "certifications_json": [
+      "UPSC IES / ISS Selection",
+      "NIFM / NSSTA Academy Induction"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Macroeconomic Modeling and Econometrics during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: Master's in Economics / Econometrics / Statistics + UPSC IES/ISS Examination.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Survey Methodology and Fiscal Policy Briefs.",
+      "Earn recognized credentials (UPSC IES / ISS Selection, NIFM / NSSTA Academy Induction) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Government, Civil Services & Public Administration."
+    ],
+    "stress_level": "Moderate",
+    "work_timings": "8-9 hrs/day",
+    "work_environment": "Office",
+    "future_demand_rating": 4.5,
+    "automation_exposure_rating": 1.9,
+    "overall_rating": 4.6,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "government-civil-services-public-administration",
+    "title": "Digital Governance & E-Gov Product Specialist",
+    "slug": "digital-governance-specialist",
+    "is_featured": false,
+    "description": "Implements public digital infrastructure (DPI), citizen portals, grievance workflows, and accessible e-governance systems.",
+    "entry_salary_min": 550000,
+    "entry_salary_max": 950000,
+    "mid_salary_min": 1200000,
+    "mid_salary_max": 2400000,
+    "education_requirements": "B.Tech / MPP / MBA + experience in NeGD / NIC / state IT governance missions",
+    "skills_json": [
+      "Citizen UX & Accessibility",
+      "DPI & Aadhaar/UPI Standards",
+      "Public Procurement",
+      "Data Privacy Compliance"
+    ],
+    "certifications_json": [
+      "NeGD e-Governance Training",
+      "ITIL / Agile Public Delivery"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Citizen UX & Accessibility and DPI & Aadhaar/UPI Standards during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: B.Tech / MPP / MBA + experience in NeGD / NIC / state IT governance missions.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Public Procurement and Data Privacy Compliance.",
+      "Earn recognized credentials (NeGD e-Governance Training, ITIL / Agile Public Delivery) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Government, Civil Services & Public Administration."
+    ],
+    "stress_level": "Moderate",
+    "work_timings": "8-9 hrs/day",
+    "work_environment": "Office / Hybrid",
+    "future_demand_rating": 4.7,
+    "automation_exposure_rating": 2.2,
+    "overall_rating": 4.5,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "government-civil-services-public-administration",
+    "title": "Public Sector Enterprise (PSU) HR & Administration Officer",
+    "slug": "psu-administration-officer",
+    "is_featured": false,
+    "description": "Manages industrial relations, compliance, talent recruitment, and public-sector operational governance at Maharatna/Navratna PSUs.",
+    "entry_salary_min": 650000,
+    "entry_salary_max": 1100000,
+    "mid_salary_min": 1400000,
+    "mid_salary_max": 2400000,
+    "education_requirements": "Graduate + MBA/PGDM in HR/Public Admin + UGC-NET / CLAT / GATE PSU recruitment tests",
+    "skills_json": [
+      "Public Sector HR Policy",
+      "RTI & Vigilance Compliance",
+      "Labor Regulations",
+      "Union Relations"
+    ],
+    "certifications_json": [
+      "UGC-NET Labor Welfare / HR",
+      "IIPA Public Administration Modules"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Public Sector HR Policy and RTI & Vigilance Compliance during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: Graduate + MBA/PGDM in HR/Public Admin + UGC-NET / CLAT / GATE PSU recruitment tests.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Labor Regulations and Union Relations.",
+      "Earn recognized credentials (UGC-NET Labor Welfare / HR, IIPA Public Administration Modules) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Government, Civil Services & Public Administration."
+    ],
+    "stress_level": "Low",
+    "work_timings": "8-9 hrs/day",
+    "work_environment": "Office",
+    "future_demand_rating": 4.4,
+    "automation_exposure_rating": 1.7,
+    "overall_rating": 4.5,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "government-civil-services-public-administration",
+    "title": "Defense & Armed Forces Commissioned Officer (CDS / AFCAT / NDA)",
+    "slug": "armed-forces-commissioned-officer",
+    "is_featured": false,
+    "description": "Leads tactical operations, logistics, engineering units, and national security readiness across the Indian Army, Navy, or Air Force.",
+    "entry_salary_min": 800000,
+    "entry_salary_max": 1250000,
+    "mid_salary_min": 1600000,
+    "mid_salary_max": 2600000,
+    "education_requirements": "10+2 (NDA) or Graduation (CDS / AFCAT / Technical Entries) + SSB Interview & Medicals",
+    "skills_json": [
+      "Tactical Leadership",
+      "Crisis & Logistics Command",
+      "Physical Endurance",
+      "Strategic Discipline"
+    ],
+    "certifications_json": [
+      "UPSC NDA / CDS / AFCAT Commission",
+      "IMA / OTA / INA / AFA Academy Training"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Tactical Leadership and Crisis & Logistics Command during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: 10+2 (NDA) or Graduation (CDS / AFCAT / Technical Entries) + SSB Interview & Medicals.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Physical Endurance and Strategic Discipline.",
+      "Earn recognized credentials (UPSC NDA / CDS / AFCAT Commission, IMA / OTA / INA / AFA Academy Training) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Government, Civil Services & Public Administration."
+    ],
+    "stress_level": "High",
+    "work_timings": "24x7 Service Commitment",
+    "work_environment": "Field / Base / Operations",
+    "future_demand_rating": 4.6,
+    "automation_exposure_rating": 1.3,
+    "overall_rating": 4.8,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "government-civil-services-public-administration",
+    "title": "Urban & Social Audit Evaluator",
+    "slug": "social-audit-evaluator",
+    "is_featured": false,
+    "description": "Conducts independent field verification and transparency audits of public education, rural employment, and healthcare welfare schemes.",
+    "entry_salary_min": 420000,
+    "entry_salary_max": 750000,
+    "mid_salary_min": 950000,
+    "mid_salary_max": 1800000,
+    "education_requirements": "Bachelor's/Master's in Public Policy, Social Work, Economics, or Law",
+    "skills_json": [
+      "Field Social Audits",
+      "RTI & Accountability",
+      "Beneficiary Interviews",
+      "Audit Reporting"
+    ],
+    "certifications_json": [
+      "IIPA Social Audit Training",
+      "TISS Governance Monitoring Modules"
+    ],
+    "roadmap_json": [
+      "Build foundational capability in Field Social Audits and RTI & Accountability during school, diploma, or early undergraduate study.",
+      "Complete structured formal preparation: Bachelor's/Master's in Public Policy, Social Work, Economics, or Law.",
+      "Gain practical exposure through studios, internships, fieldwork, or projects applying Beneficiary Interviews and Audit Reporting.",
+      "Earn recognized credentials (IIPA Social Audit Training, TISS Governance Monitoring Modules) and compile documented work or exam readiness.",
+      "Begin in entry-level practitioner roles and grow into specialist or leadership tracks within Government, Civil Services & Public Administration."
+    ],
+    "stress_level": "Moderate",
+    "work_timings": "8-9 hrs/day",
+    "work_environment": "Field / Office",
+    "future_demand_rating": 4.3,
+    "automation_exposure_rating": 1.6,
+    "overall_rating": 4.3,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-06"
+  },
+  {
+    "sector_slug": "civil-engineering-construction",
+    "title": "Urban & Regional Planner",
+    "slug": "urban-regional-planner",
+    "is_featured": false,
+    "description": "Designs sustainable urban neighborhoods, zoning policies, and public transit corridors.",
+    "entry_salary_min": 400000,
+    "entry_salary_max": 750000,
+    "mid_salary_min": 950000,
+    "mid_salary_max": 1800000,
+    "education_requirements": "B.Plan / B.Arch + M.Plan",
+    "skills_json": [
+      "GIS",
+      "Land Use Zoning",
+      "Transit Planning",
+      "Smart City Frameworks"
+    ],
+    "certifications_json": [
+      "ITPI Membership"
+    ],
+    "roadmap_json": [
+      "Build foundational knowledge in GIS, Land Use Zoning during school or early diploma/degree coursework.",
+      "Complete formal education: B.Plan / B.Arch + M.Plan.",
+      "Build practical projects or internships applying Transit Planning, Smart City Frameworks.",
+      "Earn relevant credentials (ITPI Membership) and prepare a portfolio or placement readiness.",
+      "Enter junior roles and advance toward senior specialist tracks in Civil Engineering & Construction."
+    ],
+    "stress_level": "Low",
+    "work_timings": "8 hrs/day",
+    "work_environment": "Office",
+    "future_demand_rating": 4.3,
+    "automation_exposure_rating": 2.1,
+    "overall_rating": 4.3,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-01"
+  },
+  {
+    "sector_slug": "civil-engineering-construction",
+    "title": "Green Building Consultant",
+    "slug": "green-building-consultant",
+    "is_featured": false,
+    "description": "Advises developers on energy-efficient, low-carbon, and sustainable building certifications.",
+    "entry_salary_min": 400000,
+    "entry_salary_max": 750000,
+    "mid_salary_min": 1000000,
+    "mid_salary_max": 1900000,
+    "education_requirements": "B.Arch / B.Tech Civil",
+    "skills_json": [
+      "Energy Modeling",
+      "LEED / GRIHA",
+      "Solar Integration",
+      "Water Efficiency"
+    ],
+    "certifications_json": [
+      "IGBC AP",
+      "LEED AP"
+    ],
+    "roadmap_json": [
+      "Build foundational knowledge in Energy Modeling, LEED / GRIHA during school or early diploma/degree coursework.",
+      "Complete formal education: B.Arch / B.Tech Civil.",
+      "Build practical projects or internships applying Solar Integration, Water Efficiency.",
+      "Earn relevant credentials (IGBC AP, LEED AP) and prepare a portfolio or placement readiness.",
+      "Enter junior roles and advance toward senior specialist tracks in Civil Engineering & Construction."
+    ],
+    "stress_level": "Low",
+    "work_timings": "8 hrs/day",
+    "work_environment": "Office",
+    "future_demand_rating": 4.5,
+    "automation_exposure_rating": 2.0,
+    "overall_rating": 4.4,
+    "source": "PATHMATE Structured Career Reference (Estimated)",
+    "verification_status": "pathmate_estimate",
+    "last_verified_at": "2026-12-01"
+  },
+  {
+    "sector_slug": "law-public-services",
+    "title": "Public Policy Analyst",
+    "slug": "public-policy-analyst",
+    "is_featured": false,
+    "description": "Evaluates government schemes, drafts policy briefs, and measures socio-economic impact.",
+    "entry_salary_min": 450000,
+    "entry_salary_max": 880000,
+    "mid_salary_min": 1100000,
+    "mid_salary_max": 2100000,
+    "education_requirements": "BA/B.Sc/B.Tech + Master's in Public Policy (MPP)",
+    "skills_json": [
+      "Policy Research",
+      "Econometrics",
+      "Legislative Analysis",
+      "Stakeholder Briefs"
+    ],
+    "certifications_json": [
+      "MPP / Policy Fellowship"
+    ],
+    "roadmap_json": [
+      "Build foundational knowledge in Policy Research, Econometrics during school or early diploma/degree coursework.",
+      "Complete formal education: BA/B.Sc/B.Tech + Master's in Public Policy (MPP).",
+      "Build practical projects or internships applying Legislative Analysis, Stakeholder Briefs.",
+      "Earn relevant credentials (MPP / Policy Fellowship) and prepare a portfolio or placement readiness.",
+      "Enter junior roles and advance toward senior specialist tracks in Law & Public Services."
+    ],
+    "stress_level": "Moderate",
+    "work_timings": "8-9 hrs/day",
+    "work_environment": "Office",
+    "future_demand_rating": 4.4,
+    "automation_exposure_rating": 2.2,
+    "overall_rating": 4.3,
     "source": "PATHMATE Structured Career Reference (Estimated)",
     "verification_status": "pathmate_estimate",
     "last_verified_at": "2026-12-01"

@@ -45,14 +45,14 @@ document.addEventListener("DOMContentLoaded", function () {
         window.PATHMATE.showToast(res.message || "OTP sent!", "success");
         if (hint) {
           hint.textContent = res.message || "OTP sent. Check your inbox (valid for 10 minutes).";
-          hint.style.color = "var(--accent-emerald)";
+          hint.style.color = "var(--accent-success)";
         }
         startCooldown(60);
       } catch (err) {
         window.PATHMATE.showToast(err.message || "Could not send OTP.", "error");
         if (hint) {
           hint.textContent = err.message || "Could not send OTP.";
-          hint.style.color = "var(--accent-rose)";
+          hint.style.color = "var(--accent-danger)";
         }
         sendOtpBtn.disabled = false;
         sendOtpBtn.textContent = origText;
@@ -86,6 +86,36 @@ document.addEventListener("DOMContentLoaded", function () {
       if (btn) {
         btn.disabled = true;
         btn.innerHTML = '<span class="spinner"></span> Creating account...';
+      }
+    });
+  }
+
+  var forgotForm = document.getElementById("forgot-password-form");
+  if (forgotForm) {
+    forgotForm.addEventListener("submit", function () {
+      var btn = document.getElementById("forgot-submit-btn");
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner"></span> Sending link...';
+      }
+    });
+  }
+
+  var resetForm = document.getElementById("reset-password-form");
+  if (resetForm) {
+    resetForm.addEventListener("submit", function (e) {
+      var pw = document.getElementById("reset-password");
+      var cpw = document.getElementById("reset-confirm-password");
+      if (pw && cpw && pw.value !== cpw.value) {
+        e.preventDefault();
+        window.PATHMATE.showToast("Passwords do not match.", "error");
+        cpw.focus();
+        return;
+      }
+      var btn = document.getElementById("reset-submit-btn");
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner"></span> Updating password...';
       }
     });
   }

@@ -18,7 +18,8 @@ explore_bp = Blueprint("explore", __name__)
 def index():
     """Display all career sectors with PATHMATE estimated assessment ratings."""
     sectors = Sector.query.order_by(Sector.id.asc()).all()
-    return render_template("sectors/explore.html", sectors=sectors)
+    total_careers = Career.query.count()
+    return render_template("sectors/explore.html", sectors=sectors, total_careers=total_careers)
 
 
 @explore_bp.route("/sectors/<slug>")

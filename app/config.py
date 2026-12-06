@@ -97,6 +97,7 @@ class BaseConfig:
     OTP_EXPIRY_MINUTES = 10
     OTP_RESEND_COOLDOWN_SECONDS = 60
     OTP_MAX_ATTEMPTS = 5
+    PASSWORD_RESET_EXPIRY_MINUTES = 20
 
 
 class DevelopmentConfig(BaseConfig):

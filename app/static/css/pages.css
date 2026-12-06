@@ -670,6 +670,18 @@
 
 .step-pane.is-active {
   display: block;
+  animation: stepPaneEnter 200ms var(--ease-calm);
+}
+
+@keyframes stepPaneEnter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @media (max-width: 680px) {
@@ -1767,11 +1779,15 @@
 }
 
 .profile-interest-grid {
-  grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(165px, 100%), 1fr));
+  grid-auto-rows: 1fr;
+  align-items: stretch;
   gap: 0.58rem;
 }
 
 .profile-option-card {
+  height: 100%;
+  min-height: 56px;
   padding: 0.62rem 0.78rem;
   font-size: 0.86rem;
   border-color: var(--border-subtle);
@@ -2160,5 +2176,418 @@ html.pathmate-intro-leaving .pm-opening-overlay {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
+  }
+}
+
+/* Auth Enhancements & Error Cards */
+.auth-icon-badge {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--bg-pill);
+  border: 1px solid var(--border-accent);
+  color: var(--accent-primary);
+  display: grid;
+  place-items: center;
+  margin-bottom: 1.05rem;
+}
+
+.auth-title {
+  font-size: 1.55rem;
+  margin-bottom: 0.35rem;
+}
+
+.auth-subtitle {
+  font-size: 0.93rem;
+  margin-bottom: 1.35rem;
+  color: var(--text-secondary);
+}
+
+.auth-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.auth-inline-link {
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--accent-primary);
+}
+
+.auth-inline-link:hover {
+  text-decoration: underline;
+}
+
+.auth-submit-btn {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.auth-footer-note {
+  text-align: center;
+  margin: 1.3rem 0 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.auth-status-box {
+  margin-bottom: 1.25rem;
+}
+
+.error-card {
+  text-align: center;
+}
+
+.error-code-badge {
+  margin-bottom: 0.75rem;
+}
+
+.error-desc {
+  margin-bottom: 1.4rem;
+}
+
+/* Redesigned Categorized FAQ Workspace */
+.faq-workspace {
+  padding: 2.25rem 0 3.5rem;
+}
+
+.faq-container {
+  max-width: 920px;
+}
+
+.faq-header {
+  margin-bottom: 1.75rem;
+}
+
+.faq-subtitle {
+  max-width: 60ch;
+  margin: 0 auto;
+}
+
+.faq-controls-panel {
+  padding: 1.15rem 1.25rem;
+  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  background: var(--bg-elevated);
+}
+
+.faq-search-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.faq-search-wrap {
+  position: relative;
+  flex: 1 1 280px;
+  display: flex;
+  align-items: center;
+}
+
+.faq-search-wrap > .icon {
+  position: absolute;
+  left: 0.9rem;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.faq-search-input {
+  padding-left: 2.5rem;
+  padding-right: 2.4rem;
+}
+
+.faq-search-clear {
+  position: absolute;
+  right: 0.35rem;
+  min-height: 30px;
+  padding: 0.25rem 0.4rem;
+}
+
+.faq-meta-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.faq-category-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.faq-category-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.faq-cat-pill {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-weight: 500;
+  min-height: 36px;
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-full);
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.faq-cat-pill:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-accent);
+  color: var(--text-primary);
+}
+
+.faq-cat-pill.is-active {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  border-color: var(--btn-primary-bg);
+  font-weight: 600;
+}
+
+.faq-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 2.15rem;
+}
+
+.faq-category-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.faq-category-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.faq-category-title .icon {
+  color: var(--accent-primary);
+}
+
+.faq-category-count {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.faq-item {
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.faq-item.is-open {
+  border-color: var(--border-accent);
+  box-shadow: var(--shadow-sm);
+}
+
+.faq-trigger {
+  padding: 1.05rem 1.25rem;
+  transition: background-color var(--transition-fast);
+}
+
+.faq-trigger:hover {
+  background: var(--bg-card-hover);
+}
+
+.faq-trigger-text {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.faq-num-badge {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0.52rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-pill);
+  border: 1px solid var(--border-accent);
+  color: var(--accent-primary);
+  flex-shrink: 0;
+}
+
+.faq-question-label {
+  font-weight: 600;
+  font-size: 0.98rem;
+  line-height: 1.42;
+  color: var(--text-primary);
+}
+
+.accordion-panel.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  opacity: 0;
+  padding: 0 1.25rem;
+  transition: grid-template-rows 240ms var(--ease-calm), padding 240ms var(--ease-calm),
+    opacity 200ms ease, visibility 240ms ease;
+}
+
+.accordion-item.is-open .accordion-panel.faq-panel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  opacity: 1;
+  padding: 0 1.25rem 1.2rem;
+}
+
+.accordion-panel-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.faq-answer-text {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.66;
+}
+
+.faq-answer-list {
+  margin: 0.65rem 0 0;
+  padding-left: 1.35rem;
+  color: var(--text-secondary);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 0.32rem 1.25rem;
+}
+
+.faq-answer-list li {
+  line-height: 1.5;
+}
+
+.faq-inline-action {
+  margin: 0.7rem 0 0;
+}
+
+.faq-inline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.faq-empty-state {
+  margin-top: 1.5rem;
+}
+
+.faq-contact-card {
+  margin-top: 2.5rem;
+  padding: 1.65rem 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  background: var(--bg-subtle);
+}
+
+.faq-contact-copy {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.faq-contact-title {
+  font-size: 1.25rem;
+  margin-bottom: 0.3rem;
+}
+
+.faq-contact-desc {
+  margin: 0;
+  font-size: 0.93rem;
+}
+
+.faq-contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  flex-shrink: 0;
+}
+
+/* Legal / Privacy Policy Page */
+.legal-container {
+  max-width: 860px;
+}
+
+.legal-card {
+  padding: 1.85rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.legal-section h2 {
+  font-size: 1.12rem;
+  margin-bottom: 0.45rem;
+}
+
+.legal-section p {
+  margin: 0;
+  line-height: 1.68;
+}
+
+@media (max-width: 560px) {
+  .faq-controls-panel {
+    padding: 0.95rem;
+  }
+  .faq-category-nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 0.15rem;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .faq-trigger {
+    padding: 0.95rem 1rem;
+  }
+  .faq-trigger-text {
+    align-items: flex-start;
+    gap: 0.6rem;
+  }
+  .accordion-panel.faq-panel,
+  .accordion-item.is-open .accordion-panel.faq-panel {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .faq-contact-card {
+    padding: 1.25rem;
+  }
+  .faq-contact-actions {
+    width: 100%;
+  }
+  .faq-contact-actions .btn {
+    flex: 1 1 auto;
+  }
+  .legal-card {
+    padding: 1.3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step-pane.is-active,
+  .accordion-panel.faq-panel {
+    animation: none;
+    transition: none;
   }
 }
