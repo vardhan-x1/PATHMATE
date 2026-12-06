@@ -38,7 +38,7 @@ PATHMATE is a career guidance web application designed to help students explore 
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/YOUR-USERNAME/PATHMATE.git
+   git clone https://github.com/vardhanx1-lgtm/PATHMATE.git
    cd PATHMATE
    ```
 
