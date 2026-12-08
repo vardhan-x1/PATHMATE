@@ -36,18 +36,18 @@
           <h2 class="card-title" style="font-size:1.18rem;">{{ sector.name }}</h2>
           <p class="card-desc">{{ sector.short_description }}</p>
 
-          <div style="display:flex;flex-direction:column;gap:0.42rem;font-size:0.84rem;">
+          <div style="display:flex;flex-direction:column;gap:0.5rem;font-size:0.84rem;font-variant-numeric:tabular-nums;">
             <div style="display:flex;justify-content:space-between;">
               <span style="color:var(--text-muted);">Estimated Future Demand</span>
-              <strong>{{ "%.1f"|format(sector.future_demand_rating) }} / 5</strong>
+              <strong style="font-weight:500;">{{ "%.1f"|format(sector.future_demand_rating) }} / 5</strong>
             </div>
             <div style="display:flex;justify-content:space-between;">
               <span style="color:var(--text-muted);">Estimated Automation Exposure</span>
-              <strong>{{ "%.1f"|format(sector.automation_exposure_rating) }} / 5</strong>
+              <strong style="font-weight:500;">{{ "%.1f"|format(sector.automation_exposure_rating) }} / 5</strong>
             </div>
             <div style="display:flex;justify-content:space-between;">
               <span style="color:var(--text-muted);">Career Paths Available</span>
-              <strong>{{ sector.careers|length }} Paths</strong>
+              <strong style="font-weight:500;">{{ sector.careers|length }} Paths</strong>
             </div>
           </div>
 

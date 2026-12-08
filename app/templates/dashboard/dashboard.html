@@ -11,7 +11,7 @@
 <section id="home" class="dashboard-section dashboard-hero">
   <div class="container hero-grid">
     <div>
-      <span class="eyebrow">{{ icon('house', 14) }} Welcome, {{ current_user.username }}</span>
+      <span class="eyebrow">{{ icon('house', 14) }} Student Workspace · {{ current_user.username }}</span>
       <h1 class="hero-title dashboard-hero-title">
         Not all paths are written. Some are discovered.
       </h1>
@@ -214,7 +214,7 @@
           Filter institutions across India by career path, preferred course, state, city, college type, annual fee budget, and rating.
         </p>
         <div class="card-actions">
-          <span class="badge">100+ Verified Colleges</span>
+          <span class="badge">{{ total_colleges }} Listed Institutions</span>
           <span class="btn btn-primary btn-sm">Open College Finder {{ icon('arrow-right', 15, 'icon-arrow') }}</span>
         </div>
       </a>
@@ -262,7 +262,6 @@
             <div class="dashboard-orbit-sub">Career &amp; Educational Guidance</div>
           </div>
         </div>
-        <span class="badge badge-accent">Live Assistant</span>
       </div>
 
       <div class="dashboard-orbit-topics" role="tablist" aria-label="Sample Orbit AI guidance topics">
@@ -303,5 +302,5 @@
 {% endblock %}
 
 {% block extra_js %}
-<script src="{{ url_for('static', filename='js/dashboard.js', v='20261206d') }}"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js', v='20261209h') }}"></script>
 {% endblock %}

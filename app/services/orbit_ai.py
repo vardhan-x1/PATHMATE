@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import math
 import re
 import time
@@ -21,10 +22,36 @@ from app.models.scholarship import Scholarship
 from app.models.sector import Sector
 from app.models.user import utcnow
 
+_ORIGINAL_REQUESTS_POST = requests.post
+_HTTP_SESSION = requests.Session()
+
 OFF_TOPIC_REFUSAL = (
-    "I'm Orbit AI, your career and education assistant. "
-    "I can help you explore career paths, educational opportunities, skills, and study plans. "
-    "Please ask me a career- or education-related question."
+    "I'm Orbit AI, your PATHMATE career and education buddy—ask me anything "
+    "career- or education-related, like roadmaps, colleges, skills, or scholarships."
+)
+
+_CASUAL_PHRASES = {
+    "hi", "hii", "hiii", "hey", "heyy", "hello", "hola", "namaste", "yo", "sup",
+    "hey there", "hi there", "hello there", "hi orbit", "hey orbit", "hello orbit",
+    "good morning", "good afternoon", "good evening",
+    "thanks", "thank you", "thankyou", "thx", "ty", "thanks a lot", "thank you so much",
+    "ok", "okay", "k", "kk", "cool", "nice", "great", "awesome", "alright", "got it",
+    "bye", "goodbye", "see ya", "see you",
+    "how are you", "how are you doing", "whats up", "what's up",
+}
+
+_IDENTITY_PATTERNS = (
+    r"^(?:what|who)\s+are\s+you\??$",
+    r"^what\s+is\s+orbit(?:\s+ai)?\??$",
+    r"^tell\s+me\s+about\s+yourself\??$",
+    r"^what\s+can\s+you\s+do\??$",
+)
+
+_DETAILED_MARKERS = (
+    "roadmap", "step by step", "step-by-step", "detailed", "in detail",
+    "thoroughly", "study plan", "preparation plan", "prep plan", "compare",
+    "comparison", "difference between", "full guide", "complete guide",
+    "syllabus", "curriculum", "month by month", "week by week", "break down",
 )
 
 CAREER_EDU_KEYWORDS = {
@@ -51,7 +78,9 @@ CAREER_EDU_KEYWORDS = {
     "choose", "find", "explore", "recommend", "suggest", "scope", "future", "opportunity", "opportunities",
     "engineer", "engineering", "developer", "scientist", "doctor", "nurse",
     "architect", "architecture", "urban", "planning", "designer", "analyst", "manager", "research", "lawyer",
-    "agriculture", "cloud", "cybersecurity", "ai", "ml", "data", "software",
+    "agriculture", "cloud", "computing", "cybersecurity", "cyber", "security", "networking",
+    "linux", "python", "java", "sql", "aws", "azure", "devops", "frontend", "backend", "fullstack",
+    "ai", "ml", "data", "software",
     "medicine", "healthcare", "finance", "accounting", "marketing", "robotics",
     "media", "journalism", "film", "cinema", "communication", "broadcast", "cinematography", "screenwriting",
     "aviation", "aerospace", "space", "pilot", "cpl", "avionics", "isro", "aeronautical", "drone", "uav",
@@ -125,6 +154,29 @@ def render_markdown_safe(text: str) -> Markup:
     return Markup(cleaned)
 
 
+def _normalize_casual(text: str) -> str:
+    return re.sub(r"[!?.,]+$", "", (text or "").strip().lower()).strip()
+
+
+def _is_casual_or_identity(prompt: str) -> bool:
+    norm = _normalize_casual(prompt)
+    if not norm:
+        return False
+    if norm in _CASUAL_PHRASES:
+        return True
+    return any(re.match(pat, norm) for pat in _IDENTITY_PATTERNS)
+
+
+def _classify_prompt_mode(prompt: str) -> str:
+    """Classify prompt into 'casual', 'detailed', or 'standard' for response length & token tuning."""
+    if _is_casual_or_identity(prompt):
+        return "casual"
+    lower = (prompt or "").strip().lower()
+    if any(marker in lower for marker in _DETAILED_MARKERS) or re.search(r"\bvs\.?\b", lower):
+        return "detailed"
+    return "standard"
+
+
 def is_in_career_education_scope(prompt: str, has_prior_context: bool = False) -> bool:
     """Determine whether a user message falls within Orbit AI's career & education scope."""
     text = (prompt or "").strip().lower()
@@ -135,11 +187,13 @@ def is_in_career_education_scope(prompt: str, has_prior_context: bool = False) -
         if re.search(pattern, text):
             return False
 
+    if _is_casual_or_identity(text):
+        return True
+
     tokens = set(re.findall(r"[a-z0-9.+]+", text))
     if tokens & CAREER_EDU_KEYWORDS:
         return True
 
-    # Allow natural conversational replies & preference answers within an active session
     if has_prior_context:
         for pattern in FOLLOWUP_OFF_TOPIC_PATTERNS:
             if re.search(pattern, text):
@@ -147,17 +201,22 @@ def is_in_career_education_scope(prompt: str, has_prior_context: bool = False) -
         if len(tokens) <= 24:
             return True
 
-    # Short greetings are welcomed back to career topics
-    if tokens <= {"hi", "hello", "hey", "hii"}:
-        return True
-
     return False
 
 
-def _gather_database_context(prompt: str) -> str:
-    """Query structured PATHMATE records relevant to terms in the prompt."""
-    stop = {"what", "how", "can", "for", "the", "and", "with", "best", "should", "love", "like", "subject"}
-    words = [w for w in re.findall(r"[a-zA-Z0-9]{3,}", prompt.lower()) if w not in stop]
+def _gather_database_context(prompt: str, prior_messages: list[dict] | None = None) -> str:
+    """Query structured PATHMATE records relevant to terms in the prompt (and immediate context)."""
+    stop = {
+        "what", "how", "can", "for", "the", "and", "with", "best", "should",
+        "love", "like", "subject", "about", "give", "detailed", "tell", "need",
+    }
+    search_text = prompt.lower()
+    words = [w for w in re.findall(r"[a-zA-Z0-9]{3,}", search_text) if w not in stop]
+    if len(words) <= 2 and prior_messages:
+        prior_text = " ".join(m["content"] for m in prior_messages[-2:] if m.get("role") == "user")
+        extra = [w for w in re.findall(r"[a-zA-Z0-9]{3,}", prior_text.lower()) if w not in stop and w not in words]
+        words.extend(extra[:3])
+
     snippets: list[str] = []
 
     if words:
@@ -165,41 +224,40 @@ def _gather_database_context(prompt: str) -> str:
             Career.title.ilike(f"%{w}%") | Career.description.ilike(f"%{w}%")
             for w in words[:4]
         ]
-        careers = Career.query.filter(or_(*filters)).limit(4).all()
+        careers = Career.query.filter(or_(*filters)).limit(3).all()
         for c in careers:
             snippets.append(
-                f"Career '{c.title}' (Sector: {c.sector.name if c.sector else ''}): "
-                f"Estimated entry India salary {c.entry_salary_min:,}-{c.entry_salary_max:,} INR/yr, "
-                f"mid-level {c.mid_salary_min:,}-{c.mid_salary_max:,} INR/yr; "
-                f"Education: {c.education_requirements}; Skills: {', '.join((c.skills_json or [])[:6])}."
+                f"Career '{c.title}' ({c.sector.name if c.sector else ''}): "
+                f"Est. entry {c.entry_salary_min:,}-{c.entry_salary_max:,} INR/yr, "
+                f"mid {c.mid_salary_min:,}-{c.mid_salary_max:,} INR/yr; "
+                f"Ed: {c.education_requirements}; Skills: {', '.join((c.skills_json or [])[:5])}."
             )
 
         sec_filters = [
             Sector.name.ilike(f"%{w}%") | Sector.short_description.ilike(f"%{w}%")
             for w in words[:4]
         ]
-        sectors = Sector.query.filter(or_(*sec_filters)).limit(3).all()
+        sectors = Sector.query.filter(or_(*sec_filters)).limit(2).all()
         for s in sectors:
             snippets.append(
-                f"Sector '{s.name}': PATHMATE estimated rating {s.overall_rating}/5, "
-                f"future demand estimate {s.future_demand_rating}/5. {s.short_description}"
+                f"Sector '{s.name}': est. rating {s.overall_rating}/5, "
+                f"demand {s.future_demand_rating}/5. {s.short_description}"
             )
 
         col_filters = [College.name.ilike(f"%{w}%") | College.city.ilike(f"%{w}%") for w in words[:3]]
-        colleges = College.query.filter(or_(*col_filters)).limit(3).all()
+        colleges = College.query.filter(or_(*col_filters)).limit(2).all()
         for col in colleges:
             snippets.append(
                 f"College '{col.name}' ({col.location}, {col.college_type}): "
-                f"Approx annual fee {col.annual_fee_min:,}-{col.annual_fee_max:,} INR "
-                f"[{col.verification_status}]."
+                f"Approx fee {col.annual_fee_min:,}-{col.annual_fee_max:,} INR [{col.verification_status}]."
             )
 
         sch_filters = [Scholarship.name.ilike(f"%{w}%") for w in words[:3]]
-        scholarships = Scholarship.query.filter(or_(*sch_filters)).limit(3).all()
+        scholarships = Scholarship.query.filter(or_(*sch_filters)).limit(2).all()
         for sch in scholarships:
             snippets.append(
-                f"Scholarship '{sch.name}' by {sch.provider}: {sch.award_summary}; "
-                f"Portal: {sch.official_application_url} [{sch.verification_status}]."
+                f"Scholarship '{sch.name}' ({sch.provider}): {sch.award_summary}; "
+                f"Portal: {sch.official_application_url}."
             )
 
     sector_names = [s.name for s in Sector.query.order_by(Sector.id.asc()).all()]
@@ -209,10 +267,10 @@ def _gather_database_context(prompt: str) -> str:
     return "\n".join(snippets)
 
 
-_AI_REQUEST_TIMEOUT_SECONDS = 18
+_AI_REQUEST_TIMEOUT_SECONDS = 12
 _AI_MAX_RETRIES = 2
 _AI_BASE_BACKOFF_SECONDS = 0.5
-_AI_MAX_BACKOFF_WAIT_SECONDS = 4.0
+_AI_MAX_BACKOFF_WAIT_SECONDS = 2.0
 _TRANSIENT_HTTP_STATUSES = {500, 502, 503, 504}
 _QUOTA_EXHAUSTION_MARKERS = (
     "exceeded your current quota",
@@ -415,18 +473,77 @@ def _map_provider_error(
     )
 
 
-def _build_gemini_endpoint(base_url: str, model: str) -> str:
-    """Resolve Gemini generateContent endpoint cleanly from optional base URL and model."""
+def _build_gemini_endpoint(base_url: str, model: str, stream: bool = False) -> str:
+    """Resolve Gemini generateContent or streamGenerateContent endpoint from base URL and model."""
+    action = "streamGenerateContent" if stream else "generateContent"
+    suffix = "?alt=sse" if stream else ""
     cleaned = (base_url or "").strip().rstrip("/")
     if not cleaned:
-        return f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+        return f"https://generativelanguage.googleapis.com/v1beta/models/{model}:{action}{suffix}"
     if ":generatecontent" in cleaned.lower():
-        return cleaned
+        if stream:
+            cleaned = re.sub(r":generatecontent$", f":{action}", cleaned, flags=re.IGNORECASE)
+        return f"{cleaned}{suffix}"
     if cleaned.endswith("/models"):
-        return f"{cleaned}/{model}:generateContent"
+        return f"{cleaned}/{model}:{action}{suffix}"
     if cleaned.endswith(("/v1", "/v1beta", "/v1alpha")):
-        return f"{cleaned}/models/{model}:generateContent"
-    return f"{cleaned}/v1beta/models/{model}:generateContent"
+        return f"{cleaned}/models/{model}:{action}{suffix}"
+    return f"{cleaned}/v1beta/models/{model}:{action}{suffix}"
+
+
+def _generation_params(mode: str) -> tuple[float, int]:
+    """Return (temperature, max_output_tokens) tuned for prompt complexity."""
+    if mode == "casual":
+        return 0.5, 96
+    if mode == "detailed":
+        return 0.4, 850
+    return 0.4, 320
+
+
+def _build_system_prompt(mode: str, db_context: str = "", has_prior: bool = False) -> str:
+    """Build a compact, conversational system prompt tailored to the message type."""
+    if mode == "casual":
+        return (
+            "You are Orbit AI, a friendly, natural career and education buddy at PATHMATE.\n"
+            "Reply like a warm, concise human mentor.\n"
+            "- Greetings, thanks, and casual check-ins: reply in 1 short sentence matching the user's vibe "
+            '(e.g. "Hey! 👋 What\'s up?", "Hello! How can I help?", "You\'re welcome! 😊").\n'
+            "- If asked who/what you are: reply in 1 sentence that you're Orbit AI, their career and education buddy at PATHMATE.\n"
+            "- Never list capabilities, sectors, or features unless the user explicitly asks what you can do.\n"
+            "- Never use Markdown headings, bullet points, or bold text for casual messages.\n"
+            + ("- Conversation is already active; do not repeat your introduction." if has_prior else "")
+        )
+
+    length_rule = (
+        "- Provide a structured, detailed answer using clear Markdown headings and concise bullets."
+        if mode == "detailed"
+        else "- Simple questions: answer directly in 1–3 sentences. Normal questions: keep it concise and readable without excessive bolding or headings."
+    )
+    continuity_rule = (
+        "- Ongoing chat: answer follow-ups directly using conversation history; never re-introduce yourself."
+        if has_prior
+        else "- Jump straight into the answer without a greeting or self-introduction."
+    )
+    context_block = f"\n\nPATHMATE Reference Data:\n{db_context}" if db_context else ""
+
+    return (
+        "You are Orbit AI, a friendly, conversational career and education buddy at PATHMATE.\n"
+        "Scope: career paths, education pathways, colleges, scholarships, skills, certifications, study plans, and interviews. "
+        "If off-topic, respond briefly and naturally, then steer back to career or education.\n"
+        "Style:\n"
+        "- Sound natural and direct. Never repeat the user's question or add generic wrap-up conclusions.\n"
+        f"{continuity_rule}\n"
+        f"{length_rule}\n"
+        "- Never invent official rankings, exact cutoffs, verified deadlines, or guaranteed salaries; frame salaries and demand as estimates."
+        f"{context_block}"
+    )
+
+
+def _select_post_fn():
+    """Use pooled keep-alive Session in production while honoring test monkeypatches of requests.post."""
+    if requests.post is not _ORIGINAL_REQUESTS_POST:
+        return requests.post
+    return _HTTP_SESSION.post
 
 
 def _send_provider_request(
@@ -436,10 +553,14 @@ def _send_provider_request(
     api_key: str,
     system_prompt: str,
     messages: list[dict],
+    temperature: float = 0.4,
+    max_output_tokens: int = 320,
+    stream: bool = False,
 ):
     """Execute one HTTP call to the configured AI provider."""
+    post_fn = _select_post_fn()
     if provider == "gemini":
-        endpoint = _build_gemini_endpoint(base_url, model)
+        endpoint = _build_gemini_endpoint(base_url, model, stream=stream)
         contents = [
             {
                 "role": "model" if m["role"] == "assistant" else "user",
@@ -451,35 +572,40 @@ def _send_provider_request(
             "system_instruction": {"parts": [{"text": system_prompt}]},
             "contents": contents,
             "generationConfig": {
-                "temperature": 0.4,
-                "maxOutputTokens": 900,
+                "temperature": temperature,
+                "maxOutputTokens": max_output_tokens,
             },
         }
-        return requests.post(
-            endpoint,
-            headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
-            json=payload,
-            timeout=_AI_REQUEST_TIMEOUT_SECONDS,
-        )
+        req_kwargs = {
+            "headers": {"Content-Type": "application/json", "x-goog-api-key": api_key},
+            "json": payload,
+            "timeout": _AI_REQUEST_TIMEOUT_SECONDS,
+        }
+        if stream:
+            req_kwargs["stream"] = True
+        return post_fn(endpoint, **req_kwargs)
 
     endpoint = (base_url.rstrip("/") if base_url else "https://api.openai.com/v1") + "/chat/completions"
     oai_messages = [{"role": "system", "content": system_prompt}] + [
         {"role": m["role"], "content": m["content"]} for m in messages
     ]
-    return requests.post(
-        endpoint,
-        headers={
+    req_kwargs = {
+        "headers": {
             "Content-Type": "application/json",
             "Authorization": f"Bearer {api_key}",
         },
-        json={
+        "json": {
             "model": model,
             "messages": oai_messages,
-            "temperature": 0.4,
-            "max_tokens": 900,
+            "temperature": temperature,
+            "max_tokens": max_output_tokens,
+            **({"stream": True} if stream else {}),
         },
-        timeout=_AI_REQUEST_TIMEOUT_SECONDS,
-    )
+        "timeout": _AI_REQUEST_TIMEOUT_SECONDS,
+    }
+    if stream:
+        req_kwargs["stream"] = True
+    return post_fn(endpoint, **req_kwargs)
 
 
 def _extract_reply_text(provider: str, model: str, data: dict, duration_ms: int, attempts: int) -> tuple[bool, str, int, dict]:
@@ -511,13 +637,23 @@ def _extract_reply_text(provider: str, model: str, data: dict, duration_ms: int,
     return True, reply_text, 200, {}
 
 
-def _call_external_ai(system_prompt: str, messages: list[dict]) -> tuple[bool, str, int, dict]:
-    """Send chat completion request to Gemini or OpenAI-compatible endpoint with bounded transient retries."""
+def _resolve_provider_config() -> tuple[str, str, str, str]:
     provider = (current_app.config.get("ORBIT_AI_PROVIDER") or "gemini").lower()
     api_key = (current_app.config.get("ORBIT_AI_API_KEY") or "").strip()
     raw_model = (current_app.config.get("ORBIT_AI_MODEL") or "gemini-3.5-flash-lite").strip()
     model = raw_model[7:] if raw_model.startswith("models/") else raw_model
     base_url = (current_app.config.get("ORBIT_AI_BASE_URL") or "").strip()
+    return provider, api_key, model, base_url
+
+
+def _call_external_ai(
+    system_prompt: str,
+    messages: list[dict],
+    temperature: float = 0.4,
+    max_output_tokens: int = 320,
+) -> tuple[bool, str, int, dict]:
+    """Send chat completion request to Gemini or OpenAI-compatible endpoint with bounded transient retries."""
+    provider, api_key, model, base_url = _resolve_provider_config()
 
     if not api_key:
         _log_ai_event("error", provider, model, 503, "MISSING_API_KEY", 0, 0, "ORBIT_AI_API_KEY is missing")
@@ -532,7 +668,16 @@ def _call_external_ai(system_prompt: str, messages: list[dict]) -> tuple[bool, s
     for attempt in range(_AI_MAX_RETRIES + 1):
         attempts_so_far = attempt + 1
         try:
-            resp = _send_provider_request(provider, model, base_url, api_key, system_prompt, messages)
+            resp = _send_provider_request(
+                provider,
+                model,
+                base_url,
+                api_key,
+                system_prompt,
+                messages,
+                temperature=temperature,
+                max_output_tokens=max_output_tokens,
+            )
             duration_ms = int((time.monotonic() - started) * 1000)
 
             if resp.status_code == 200:
@@ -641,7 +786,6 @@ def _call_external_ai(system_prompt: str, messages: list[dict]) -> tuple[bool, s
                 {"retryable": True, "error_type": "NETWORK_ERROR"},
             )
 
-    duration_ms = int((time.monotonic() - started) * 1000)
     return (
         False,
         "The Gemini AI service is temporarily unavailable. Please try again shortly.",
@@ -650,12 +794,12 @@ def _call_external_ai(system_prompt: str, messages: list[dict]) -> tuple[bool, s
     )
 
 
-def process_orbit_message(
+def _prepare_orbit_turn(
     user,
     prompt: str,
     conversation_id: int | None = None,
 ) -> tuple[bool, dict, int]:
-    """Validate, persist, and answer a user prompt via Orbit AI."""
+    """Validate input, resolve conversation, fetch bounded history, and check scope."""
     cleaned = (prompt or "").strip()
     if not cleaned:
         return False, {"error": "Please enter a question for Orbit AI."}, 400
@@ -673,13 +817,18 @@ def process_orbit_message(
         db.session.add(conv)
         db.session.flush()
 
+    recent_rows = (
+        OrbitMessage.query.filter_by(conversation_id=conv.id)
+        .order_by(OrbitMessage.id.desc())
+        .limit(6)
+        .all()
+    )
     prior_messages = [
         {"role": m.role, "content": m.content}
-        for m in conv.messages[-8:]
+        for m in reversed(recent_rows)
     ]
     has_prior = len(prior_messages) > 0
 
-    # Persist user message
     user_msg = OrbitMessage(conversation_id=conv.id, role="user", content=cleaned)
     db.session.add(user_msg)
 
@@ -693,30 +842,57 @@ def process_orbit_message(
         return (
             True,
             {
-                "conversation_id": conv.id,
-                "title": conv.title,
-                "reply": OFF_TOPIC_REFUSAL,
-                "reply_html": str(render_markdown_safe(OFF_TOPIC_REFUSAL)),
                 "refused": True,
+                "response": {
+                    "conversation_id": conv.id,
+                    "title": conv.title,
+                    "reply": OFF_TOPIC_REFUSAL,
+                    "reply_html": str(render_markdown_safe(OFF_TOPIC_REFUSAL)),
+                    "refused": True,
+                },
             },
             200,
         )
 
-    db_context = _gather_database_context(cleaned)
-    system_prompt = (
-        "You are Orbit AI, PATHMATE's friendly, encouraging, and accurate career and education assistant. "
-        "ONLY answer questions related to career guidance, career paths, educational qualifications, college selection, "
-        "skills development, career roadmaps, certifications, study plans, scholarships, interview preparation, and educational opportunities. "
-        "Politely refuse any off-topic question. "
-        "Format responses cleanly using structured Markdown headings (##, ###), bullet lists, bold terms, and tables where helpful. "
-        "Never invent official college rankings, verified scholarship deadlines, exact cutoffs, or guaranteed salaries. "
-        "Always clearly frame salaries and demand outlooks as estimates.\n\n"
-        f"Structured PATHMATE Context:\n{db_context}"
-    )
-
+    mode = _classify_prompt_mode(cleaned)
+    db_context = "" if mode == "casual" else _gather_database_context(cleaned, prior_messages=prior_messages)
+    system_prompt = _build_system_prompt(mode, db_context=db_context, has_prior=has_prior)
+    temperature, max_output_tokens = _generation_params(mode)
     recent_history = prior_messages + [{"role": "user", "content": cleaned}]
 
-    ok, reply_or_error, status, meta = _call_external_ai(system_prompt, recent_history)
+    return (
+        True,
+        {
+            "refused": False,
+            "conv": conv,
+            "system_prompt": system_prompt,
+            "recent_history": recent_history,
+            "temperature": temperature,
+            "max_output_tokens": max_output_tokens,
+        },
+        200,
+    )
+
+
+def process_orbit_message(
+    user,
+    prompt: str,
+    conversation_id: int | None = None,
+) -> tuple[bool, dict, int]:
+    """Validate, persist, and answer a user prompt via Orbit AI."""
+    ok, prep, status = _prepare_orbit_turn(user, prompt, conversation_id)
+    if not ok:
+        return False, prep, status
+    if prep["refused"]:
+        return True, prep["response"], 200
+
+    conv = prep["conv"]
+    ok, reply_or_error, status, meta = _call_external_ai(
+        prep["system_prompt"],
+        prep["recent_history"],
+        temperature=prep["temperature"],
+        max_output_tokens=prep["max_output_tokens"],
+    )
     if not ok:
         db.session.rollback()
         err_payload = {"error": reply_or_error, "retryable": bool(meta.get("retryable", False))}
@@ -744,3 +920,157 @@ def process_orbit_message(
         },
         200,
     )
+
+
+def _extract_stream_delta(provider: str, data: dict) -> str:
+    """Extract incremental text delta from a Gemini or OpenAI SSE payload."""
+    if provider == "gemini":
+        candidates = data.get("candidates") or []
+        if not candidates:
+            return ""
+        parts = (candidates[0].get("content") or {}).get("parts") or []
+        return "".join(p.get("text", "") for p in parts if isinstance(p, dict))
+    choices = data.get("choices") or []
+    if not choices:
+        return ""
+    return (choices[0].get("delta") or {}).get("content") or ""
+
+
+def stream_orbit_message(user, prompt: str, conversation_id: int | None = None):
+    """Yield (event_name, payload_dict) SSE events for progressive Orbit AI replies."""
+    ok, prep, status = _prepare_orbit_turn(user, prompt, conversation_id)
+    if not ok:
+        yield "error", {"ok": False, "status": status, "error": prep.get("error", "Orbit AI error."), "retryable": False}
+        return
+
+    if prep["refused"]:
+        resp_data = prep["response"]
+        yield "chunk", {
+            "delta": resp_data["reply"],
+            "conversation_id": resp_data["conversation_id"],
+            "title": resp_data["title"],
+        }
+        yield "done", {"ok": True, **resp_data}
+        return
+
+    conv = prep["conv"]
+    provider, api_key, model, base_url = _resolve_provider_config()
+    if not api_key:
+        db.session.rollback()
+        _log_ai_event("error", provider, model, 503, "MISSING_API_KEY", 0, 0, "ORBIT_AI_API_KEY is missing")
+        yield "error", {
+            "ok": False,
+            "status": 503,
+            "error": "Orbit AI is not configured on the server yet (missing ORBIT_AI_API_KEY). Please verify server configuration.",
+            "retryable": False,
+        }
+        return
+
+    started = time.monotonic()
+    resp = None
+    try:
+        resp = _send_provider_request(
+            provider,
+            model,
+            base_url,
+            api_key,
+            prep["system_prompt"],
+            prep["recent_history"],
+            temperature=prep["temperature"],
+            max_output_tokens=prep["max_output_tokens"],
+            stream=True,
+        )
+        duration_ms = int((time.monotonic() - started) * 1000)
+
+        if resp.status_code != 200:
+            error_type, detail, retry_after = _parse_provider_error(resp)
+            _, err_msg, err_status, meta = _map_provider_error(
+                resp.status_code, provider, model, error_type, detail, retry_after, duration_ms, 1
+            )
+            db.session.rollback()
+            yield "error", {
+                "ok": False,
+                "status": err_status,
+                "error": err_msg,
+                "retryable": bool(meta.get("retryable", False)),
+                **({"retry_after": retry_after} if retry_after is not None else {}),
+            }
+            return
+
+        chunks: list[str] = []
+        resp.encoding = "utf-8"
+        for raw_line in resp.iter_lines(decode_unicode=False):
+            if not raw_line:
+                continue
+            if isinstance(raw_line, bytes):
+                raw_line = raw_line.decode("utf-8", errors="replace")
+            line = raw_line.strip()
+            if not line.startswith("data:"):
+                continue
+            data_str = line[5:].strip()
+            if not data_str or data_str == "[DONE]":
+                continue
+            try:
+                parsed = json.loads(data_str)
+            except (ValueError, TypeError):
+                continue
+            delta = _extract_stream_delta(provider, parsed)
+            if delta:
+                chunks.append(delta)
+                yield "chunk", {
+                    "delta": delta,
+                    "conversation_id": conv.id,
+                    "title": conv.title,
+                }
+
+        full_reply = "".join(chunks).strip()
+        total_ms = int((time.monotonic() - started) * 1000)
+        if not full_reply:
+            db.session.rollback()
+            _log_ai_event("warning", provider, model, 200, "EMPTY_STREAM", total_ms, 1, "empty streamed reply")
+            yield "error", {
+                "ok": False,
+                "status": 502,
+                "error": "Orbit AI returned an empty response. Please try rephrasing.",
+                "retryable": True,
+            }
+            return
+
+        assistant_msg = OrbitMessage(conversation_id=conv.id, role="assistant", content=full_reply)
+        db.session.add(assistant_msg)
+        conv.updated_at = utcnow()
+        db.session.commit()
+        _log_ai_event("info", provider, model, 200, "OK_STREAM", total_ms, 1, "success")
+
+        yield "done", {
+            "ok": True,
+            "conversation_id": conv.id,
+            "title": conv.title,
+            "reply": full_reply,
+            "reply_html": str(render_markdown_safe(full_reply)),
+            "refused": False,
+        }
+
+    except requests.Timeout as exc:
+        db.session.rollback()
+        duration_ms = int((time.monotonic() - started) * 1000)
+        _log_ai_event("error", provider, model, "TIMEOUT", type(exc).__name__, duration_ms, 1, "stream timed out")
+        yield "error", {
+            "ok": False,
+            "status": 504,
+            "error": "Orbit AI timed out waiting for a response from Gemini. Please try again.",
+            "retryable": True,
+        }
+    except requests.RequestException as exc:
+        db.session.rollback()
+        duration_ms = int((time.monotonic() - started) * 1000)
+        _log_ai_event("error", provider, model, "NETWORK_ERROR", type(exc).__name__, duration_ms, 1, "stream connection failure")
+        yield "error", {
+            "ok": False,
+            "status": 503,
+            "error": "Unable to connect to the Gemini AI service due to a network error. Please check your connection and try again.",
+            "retryable": True,
+        }
+    finally:
+        if resp is not None and hasattr(resp, "close"):
+            resp.close()

@@ -503,3 +503,131 @@ def test_orbit_ai_followup_subject_reply_in_scope_not_refused(app, client, monke
     assert "Biology" in second_data["reply"]
     assert "15 sectors:" in captured_payloads[1]["system_instruction"]["parts"][0]["text"]
     assert len(captured_payloads[1]["contents"]) == 3
+
+
+def test_orbit_ai_conversational_modes_token_limits_and_followup_context(app, client, monkeypatch):
+    """Verify casual, standard, and detailed prompt tuning plus follow-up context grounding."""
+    with app.app_context():
+        create_user()
+    csrf = login_user_client(client)
+
+    app.config["ORBIT_AI_PROVIDER"] = "gemini"
+    app.config["ORBIT_AI_API_KEY"] = "test-orbit-key"
+    captured_payloads = []
+    canned_replies = {
+        "hey": "Hey! 👋 What's up?",
+        "hello": "Hello! How can I help?",
+        "what are you?": "I'm Orbit AI, your career and education buddy at PATHMATE.",
+        "what is cloud computing?": "Cloud computing lets you run apps, storage, and databases over the internet instead of local servers.",
+        "give me a detailed cloud security roadmap": "## Cloud Security Roadmap\n1. Linux & Networking\n2. IAM & Cloud Foundations",
+        "what about certifications?": "Start with AWS Cloud Practitioner or Azure Fundamentals, then target AWS Security Specialty.",
+        "thanks": "You're welcome! 😊",
+    }
+
+    def fake_post(url, headers=None, json=None, timeout=12):
+        captured_payloads.append(json)
+        user_text = json["contents"][-1]["parts"][0]["text"]
+        mock_resp = MagicMock()
+        mock_resp.status_code = 200
+        mock_resp.json.return_value = {
+            "candidates": [{"content": {"parts": [{"text": canned_replies[user_text]}]}}]
+        }
+        return mock_resp
+
+    monkeypatch.setattr("app.services.orbit_ai.requests.post", fake_post)
+
+    conv_id = None
+    sequence = [
+        ("hey", 96),
+        ("hello", 96),
+        ("what are you?", 96),
+        ("what is cloud computing?", 320),
+        ("give me a detailed cloud security roadmap", 850),
+        ("what about certifications?", 320),
+        ("thanks", 96),
+    ]
+
+    for prompt_text, expected_max_tokens in sequence:
+        body = {"prompt": prompt_text}
+        if conv_id is not None:
+            body["conversation_id"] = conv_id
+        resp = client.post("/api/orbit-ai/message", json=body, headers={"X-CSRFToken": csrf})
+        assert resp.status_code == 200
+        data = resp.get_json()
+        assert data["refused"] is False
+        assert data["reply"] == canned_replies[prompt_text]
+        conv_id = data["conversation_id"]
+
+        payload = captured_payloads[-1]
+        assert payload["generationConfig"]["maxOutputTokens"] == expected_max_tokens
+
+    # Casual greeting must NOT include bulky sector list or markdown heading instructions
+    hey_sys = captured_payloads[0]["system_instruction"]["parts"][0]["text"]
+    assert "15 sectors:" not in hey_sys
+    assert "Never list capabilities" in hey_sys
+
+    # Follow-up "what about certifications?" keeps Cloud Security DB context from prior turn
+    cert_sys = captured_payloads[5]["system_instruction"]["parts"][0]["text"]
+    assert "Cloud Security" in cert_sys
+    assert "Ongoing chat" in cert_sys
+    # History is bounded (<= 6 prior + 1 current = 7)
+    assert len(captured_payloads[6]["contents"]) == 7
+
+
+def test_orbit_ai_sse_streaming_endpoint(app, client, monkeypatch):
+    """Verify /api/orbit-ai/stream emits SSE chunk/done events, persists messages, and refuses off-topic."""
+    with app.app_context():
+        create_user()
+    csrf = login_user_client(client)
+
+    app.config["ORBIT_AI_PROVIDER"] = "gemini"
+    app.config["ORBIT_AI_API_KEY"] = "test-orbit-key"
+
+    sse_lines = [
+        'data: {"candidates":[{"content":{"parts":[{"text":"Hey! "}]}}]}',
+        'data: {"candidates":[{"content":{"parts":[{"text":"What\'s up?"}]}}]}',
+    ]
+    seen_urls = []
+
+    def fake_stream_post(url, headers=None, json=None, timeout=12, stream=False):
+        seen_urls.append((url, stream))
+        mock_resp = MagicMock()
+        mock_resp.status_code = 200
+        mock_resp.iter_lines.return_value = iter(sse_lines)
+        return mock_resp
+
+    monkeypatch.setattr("app.services.orbit_ai.requests.post", fake_stream_post)
+
+    resp = client.post(
+        "/api/orbit-ai/stream",
+        json={"prompt": "hey"},
+        headers={"X-CSRFToken": csrf},
+    )
+    assert resp.status_code == 200
+    assert "text/event-stream" in resp.content_type
+    raw_body = resp.data.decode("utf-8")
+    assert "event: chunk" in raw_body
+    assert "event: done" in raw_body
+    assert "Hey! What's up?" in raw_body
+    assert seen_urls[0][1] is True
+    assert ":streamGenerateContent?alt=sse" in seen_urls[0][0]
+
+    with app.app_context():
+        msgs = OrbitMessage.query.order_by(OrbitMessage.id.asc()).all()
+        assert len(msgs) == 2
+        assert msgs[0].content == "hey"
+        assert msgs[1].content == "Hey! What's up?"
+
+    # Off-topic on stream endpoint must refuse without calling Gemini
+    def fail_if_called(*args, **kwargs):
+        raise AssertionError("Stream should not call Gemini for off-topic prompt")
+
+    monkeypatch.setattr("app.services.orbit_ai.requests.post", fail_if_called)
+    off_resp = client.post(
+        "/api/orbit-ai/stream",
+        json={"prompt": "Where can I find the best food in Hyderabad?"},
+        headers={"X-CSRFToken": csrf},
+    )
+    assert off_resp.status_code == 200
+    off_body = off_resp.data.decode("utf-8")
+    assert '"refused": true' in off_body

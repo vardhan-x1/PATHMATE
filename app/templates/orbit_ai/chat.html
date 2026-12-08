@@ -14,7 +14,6 @@
         </p>
       </div>
       <div class="orbit-mini-emblem" aria-hidden="true">
-        <span class="orbit-mini-ring"></span>
         {{ icon('orbit', 20) }}
       </div>
     </div>
@@ -145,7 +144,7 @@
           </button>
         </div>
 
-        <form id="orbit-form" class="orbit-composer" data-send-url="{{ url_for('orbit_ai.send_message') }}">
+        <form id="orbit-form" class="orbit-composer" data-send-url="{{ url_for('orbit_ai.send_message') }}" data-stream-url="{{ url_for('orbit_ai.stream_message') }}">
           <div class="orbit-composer-box">
             <label for="orbit-input" class="sr-only">Ask a career or education question</label>
             <textarea
@@ -153,7 +152,7 @@
               class="orbit-composer-input"
               rows="1"
               maxlength="1500"
-              placeholder="Ask about career roadmaps, skills, colleges, or study plans..."
+              placeholder="Ask about career roadmaps, skills, colleges, or study plans"
               required
             ></textarea>
             <button type="submit" id="orbit-send-btn" class="btn btn-primary btn-sm orbit-send-btn" aria-label="Send message">

@@ -11,10 +11,13 @@
   <link rel="icon" type="image/png" sizes="512x512" href="{{ url_for('static', filename='pathmate-favicon-512.png') }}">
   <link rel="apple-touch-icon" sizes="512x512" href="{{ url_for('static', filename='pathmate-favicon-512.png') }}">
   <script src="{{ url_for('static', filename='js/theme-init.js') }}"></script>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css', v='20261206') }}">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css', v='20261206') }}">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css', v='20261206') }}">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/pages.css', v='20261206') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css', v='20261209') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css', v='20261209j') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css', v='20261209i') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/pages.css', v='20261209j') }}">
   {% block extra_css %}{% endblock %}
 </head>
 <body>
@@ -79,7 +82,7 @@
               type="search"
               id="custom-select-search-input"
               class="form-control select-search-input district-search-input"
-              placeholder="Search options..."
+              placeholder="Search options"
               autocomplete="off"
             >
             <button

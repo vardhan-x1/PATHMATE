@@ -2,39 +2,47 @@
 
 /* Hero & Index */
 .hero {
-  padding: 4.5rem 0 3.75rem;
+  padding: 5rem 0 4.5rem;
 }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: 1.08fr 0.92fr;
   gap: 3rem;
   align-items: center;
 }
 
+.hero-grid > * {
+  min-width: 0;
+}
+
 .hero-title {
-  font-size: clamp(2.15rem, 4.1vw, 3.25rem);
-  letter-spacing: -0.03em;
-  margin-bottom: 0.85rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 4.4vw, 3.6rem);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
 }
 
 .hero-tagline {
-  font-size: clamp(1.12rem, 1.9vw, 1.4rem);
-  font-weight: 600;
+  font-size: clamp(1.06rem, 1.7vw, 1.25rem);
+  font-weight: 500;
   color: var(--text-primary);
-  margin-bottom: 0.8rem;
+  margin-bottom: 0.75rem;
 }
 
 .hero-support {
-  font-size: 1.02rem;
-  max-width: 56ch;
+  font-size: 1rem;
+  max-width: 52ch;
+  line-height: 1.65;
   margin-bottom: 1.75rem;
 }
 
 .hero-cta-group {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.85rem;
+  gap: 0.75rem;
   align-items: center;
 }
 
@@ -274,9 +282,11 @@
 .workflow-step-num {
   font-family: var(--font-mono);
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
   color: var(--accent-primary);
-  letter-spacing: 0.04em;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 @media (max-width: 900px) {
@@ -343,8 +353,11 @@
 }
 
 .dashboard-hero-title {
-  font-size: clamp(1.95rem, 3.5vw, 2.75rem);
-  line-height: 1.18;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 3.8vw, 3.1rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
 }
 
 .dashboard-hero-meta {
@@ -354,12 +367,13 @@
   gap: 0.65rem;
   margin-top: 1.45rem;
   font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
   color: var(--text-muted);
 }
 
 .dashboard-hero-meta strong {
   color: var(--text-primary);
-  font-weight: 650;
+  font-weight: 500;
 }
 
 .dashboard-meta-dot {
@@ -418,9 +432,9 @@
 
 .dash-stagger-grid > * {
   opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 320ms var(--ease-calm), transform 320ms var(--ease-calm),
-    border-color var(--transition-base), background-color var(--transition-base), box-shadow var(--transition-base);
+  transform: translateY(6px);
+  transition: opacity 280ms var(--ease-calm), transform 280ms var(--ease-calm),
+    border-color var(--transition-base), background-color var(--transition-base);
 }
 
 .dash-stagger-grid.is-visible > * {
@@ -436,7 +450,6 @@
 
 .dash-stagger-grid.is-visible > *:hover {
   transition-delay: 0ms;
-  transform: translateY(-2px);
 }
 
 .pathway-card {
@@ -448,7 +461,8 @@
 }
 
 .pathway-card:hover .card-icon {
-  transform: scale(1.04);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
 }
 
 /* Dashboard Orbit AI Showcase */
@@ -578,7 +592,7 @@
 }
 
 .dashboard-orbit-reply-heading {
-  font-weight: 650;
+  font-weight: 500;
   color: var(--accent-primary);
   margin-bottom: 0.4rem;
 }
@@ -695,8 +709,8 @@
 
 /* Filter Bar (Colleges / Sectors) */
 .filter-panel {
-  padding: 1.45rem;
-  margin-bottom: 1.85rem;
+  padding: 1.5rem;
+  margin-bottom: 1.75rem;
 }
 
 .filter-grid {
@@ -705,18 +719,34 @@
   gap: 1rem;
 }
 
+.filter-actions-cell {
+  grid-column: span 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
 @media (max-width: 960px) {
   .filter-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .filter-actions-cell {
+    grid-column: span 1;
+    justify-content: stretch;
   }
 }
 
 @media (max-width: 680px) {
   .filter-panel {
-    padding: 1.1rem;
+    padding: 1rem;
   }
   .filter-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .filter-actions-cell {
+    grid-column: auto;
   }
 }
 
@@ -1000,24 +1030,15 @@
 
 .orbit-mini-emblem {
   position: relative;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
   background: var(--bg-elevated);
   border: 1px solid var(--border-accent);
   color: var(--accent-primary);
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  box-shadow: var(--shadow-sm);
-}
-
-.orbit-mini-ring {
-  position: absolute;
-  inset: -6px;
-  border-radius: 50%;
-  border: 1px dashed var(--border-accent);
-  animation: spinSlow 34s linear infinite;
 }
 
 .orbit-layout {
@@ -1034,8 +1055,6 @@
   flex-direction: column;
   gap: 0.75rem;
   background: var(--bg-elevated);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
 }
 
 .orbit-sidebar-actions {
@@ -1058,11 +1077,9 @@
 }
 
 .orbit-sidebar-label {
-  font-size: 0.72rem;
-  font-weight: 700;
+  font-size: 0.78rem;
+  font-weight: 500;
   color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
 }
 
 .orbit-session-count {
@@ -1201,8 +1218,6 @@
   height: clamp(480px, calc(100vh - 15rem), 760px);
   overflow: hidden;
   background: var(--bg-elevated);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
 }
 
 .orbit-chat-header {
@@ -1242,7 +1257,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   font-size: 0.98rem;
-  font-weight: 650;
+  font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--text-primary);
 }
@@ -1312,7 +1327,7 @@
 
 .orbit-empty-title {
   font-size: clamp(1.32rem, 2.2vw, 1.62rem);
-  font-weight: 680;
+  font-weight: 600;
   letter-spacing: -0.025em;
   line-height: 1.25;
   margin-bottom: 0.5rem;
@@ -1489,33 +1504,33 @@
 }
 
 .markdown-body h1 {
-  font-size: 1.34rem;
-  font-weight: 700;
+  font-size: 1.32rem;
+  font-weight: 600;
   border-bottom: 1px solid var(--border-subtle);
   padding-bottom: 0.35rem;
   margin-top: 1.2rem;
 }
 
 .markdown-body h2 {
-  font-size: 1.16rem;
-  font-weight: 680;
+  font-size: 1.14rem;
+  font-weight: 600;
   color: var(--accent-primary);
 }
 
 .markdown-body h3 {
-  font-size: 1.03rem;
-  font-weight: 650;
+  font-size: 1.02rem;
+  font-weight: 500;
 }
 
 .markdown-body h4 {
   font-size: 0.96rem;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .markdown-body h5,
 .markdown-body h6 {
   font-size: 0.9rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-secondary);
 }
 
@@ -1527,7 +1542,7 @@
 
 .markdown-body strong {
   color: var(--text-primary);
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .markdown-body em {
@@ -1669,8 +1684,8 @@
 .orbit-composer-box {
   display: flex;
   align-items: flex-end;
-  gap: 0.65rem;
-  padding: 0.5rem 0.55rem 0.5rem 1rem;
+  gap: 0.5rem;
+  padding: 0.5rem 0.5rem 0.5rem 1rem;
   border-radius: 14px;
   border: 1px solid var(--border-strong);
   background: var(--bg-input);
@@ -1712,9 +1727,9 @@
 
 .orbit-send-btn {
   flex-shrink: 0;
-  min-height: 38px;
-  padding: 0.45rem 1rem;
-  border-radius: var(--radius-md);
+  min-height: 36px;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
 }
 
 .orbit-composer-hint {
@@ -1861,8 +1876,8 @@
 
 .profile-username {
   font-size: clamp(1.38rem, 2.2vw, 1.68rem);
-  font-weight: 700;
-  letter-spacing: -0.025em;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   line-height: 1.2;
   margin-bottom: 0.3rem;
   overflow-wrap: anywhere;
@@ -2008,8 +2023,8 @@
 }
 
 .profile-panel-title {
-  font-size: 1.16rem;
-  font-weight: 650;
+  font-size: 1.14rem;
+  font-weight: 600;
   margin: 0;
   display: inline-flex;
   align-items: center;
@@ -2101,10 +2116,8 @@
 
 .profile-matched-label {
   display: block;
-  font-size: 0.76rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.055em;
+  font-size: 0.82rem;
+  font-weight: 500;
   color: var(--text-muted);
   margin-bottom: 0.6rem;
 }
@@ -2116,23 +2129,20 @@
 }
 
 .profile-matched-badges .badge {
-  transition: transform var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
 }
 
 .profile-matched-badges .badge:hover {
-  transform: translateY(-1px);
   border-color: var(--accent-primary);
 }
 
 .profile-saved-card {
-  transition: transform var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
 }
 
 .profile-saved-card:hover {
-  transform: translateY(-2px);
   border-color: var(--border-accent);
   background: var(--bg-card-hover);
-  box-shadow: var(--shadow-md);
 }
 
 .profile-saved-badge {
@@ -2265,8 +2275,10 @@
   background: var(--bg-pill);
   border: 1px solid var(--border-accent);
   color: var(--accent-primary);
-  font-size: 0.76rem;
-  font-weight: 700;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -2293,16 +2305,16 @@
 }
 
 .modal-stat-label {
-  font-size: 0.76rem;
+  font-size: 0.8rem;
+  font-weight: 500;
   color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   margin-bottom: 0.25rem;
 }
 
 .modal-stat-value {
   font-size: 0.94rem;
-  font-weight: 600;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
   color: var(--text-primary);
 }
 
@@ -2351,8 +2363,8 @@ html.pathmate-intro-leaving .pm-opening-overlay {
 .pm-opening-wordmark {
   font-family: var(--font-sans);
   font-size: clamp(1.24rem, 3.2vw, 1.5rem);
-  font-weight: 700;
-  letter-spacing: 0.14em;
+  font-weight: 600;
+  letter-spacing: 0.1em;
   color: var(--text-primary);
   opacity: 0;
   transform: translateY(10px);
@@ -2619,8 +2631,8 @@ html.pathmate-intro-leaving .pm-opening-overlay {
   align-items: center;
   gap: 0.55rem;
   font-size: 1.05rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   margin: 0;
   color: var(--text-primary);
 }
@@ -2631,7 +2643,8 @@ html.pathmate-intro-leaving .pm-opening-overlay {
 
 .faq-category-count {
   font-size: 0.78rem;
-  font-weight: 600;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
   color: var(--text-muted);
 }
 
@@ -2664,7 +2677,8 @@ html.pathmate-intro-leaving .pm-opening-overlay {
 .faq-num-badge {
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
   padding: 0.2rem 0.52rem;
   border-radius: var(--radius-sm);
   background: var(--bg-pill);

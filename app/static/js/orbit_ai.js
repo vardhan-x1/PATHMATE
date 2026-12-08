@@ -387,7 +387,7 @@ document.addEventListener("DOMContentLoaded", function () {
       '<span class="orbit-thread-title">' + esc(title) + "</span>" +
       "</button>" +
       '<button type="button" class="orbit-thread-delete" data-conv-id="' + id + '" data-delete-url="/api/orbit-ai/conversations/' + id + '" aria-label="Delete conversation ' + esc(title) + '" title="Delete conversation">' +
-      '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>' +
+      '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>' +
       "</button>";
     threadList.prepend(item);
     syncDeleteAllState();
@@ -419,6 +419,102 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  async function consumeSseStream(streamUrl, prompt, targetConvId, loadingBubble) {
+    var meta = document.querySelector('meta[name="csrf-token"]');
+    var csrfToken = meta ? meta.getAttribute("content") : "";
+    var response = await fetch(streamUrl, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "text/event-stream",
+        "X-CSRFToken": csrfToken,
+      },
+      body: JSON.stringify({
+        prompt: prompt,
+        conversation_id: targetConvId,
+      }),
+    });
+
+    var contentType = response.headers.get("Content-Type") || "";
+    if (!response.ok && contentType.indexOf("text/event-stream") === -1) {
+      var errJson = null;
+      try {
+        errJson = await response.json();
+      } catch (e) {
+        errJson = { ok: false, error: "Request failed." };
+      }
+      var err = new Error((errJson && errJson.error) || "Request failed.");
+      err.status = response.status;
+      err.payload = errJson;
+      throw err;
+    }
+
+    if (!response.body || typeof response.body.getReader !== "function") {
+      return null;
+    }
+
+    var reader = response.body.getReader();
+    var decoder = new TextDecoder("utf-8");
+    var buffer = "";
+    var accumulated = "";
+    var streamBubble = null;
+    var finalPayload = null;
+
+    function processBlock(block) {
+      var eventName = "message";
+      var dataLines = [];
+      block.split(/\r?\n/).forEach(function (line) {
+        if (line.indexOf("event:") === 0) {
+          eventName = line.slice(6).trim();
+        } else if (line.indexOf("data:") === 0) {
+          dataLines.push(line.slice(5).trim());
+        }
+      });
+      if (!dataLines.length) return;
+      var payload = JSON.parse(dataLines.join("\n"));
+
+      if (eventName === "chunk") {
+        if (loadingBubble && loadingBubble.parentNode) loadingBubble.remove();
+        if (!streamBubble) {
+          streamBubble = appendBubble("assistant", "", "");
+        }
+        accumulated += payload.delta || "";
+        streamBubble.innerHTML = renderSafeMarkdown(accumulated);
+        messagesEl.scrollTop = messagesEl.scrollHeight;
+      } else if (eventName === "done") {
+        if (loadingBubble && loadingBubble.parentNode) loadingBubble.remove();
+        if (!streamBubble) {
+          streamBubble = appendBubble("assistant", payload.reply, payload.reply_html);
+        } else {
+          setAssistantBubbleContent(streamBubble, payload.reply, payload.reply_html);
+        }
+        finalPayload = payload;
+      } else if (eventName === "error") {
+        if (loadingBubble && loadingBubble.parentNode) loadingBubble.remove();
+        if (streamBubble && streamBubble.parentNode) streamBubble.remove();
+        var streamErr = new Error(payload.error || "Orbit AI error.");
+        streamErr.status = payload.status || 502;
+        streamErr.payload = payload;
+        throw streamErr;
+      }
+    }
+
+    while (true) {
+      var step = await reader.read();
+      if (step.done) break;
+      buffer += decoder.decode(step.value, { stream: true });
+      var parts = buffer.split(/\r?\n\r?\n/);
+      buffer = parts.pop() || "";
+      for (var p = 0; p < parts.length; p += 1) {
+        if (parts[p].trim()) processBlock(parts[p]);
+      }
+    }
+    if (buffer.trim()) {
+      processBlock(buffer);
+    }
+    return finalPayload;
+  }
+
   async function submitPrompt(promptText, opts) {
     if (isSubmitting) return;
     var options = opts || {};
@@ -445,19 +541,26 @@ document.addEventListener("DOMContentLoaded", function () {
     messagesEl.scrollTop = messagesEl.scrollHeight;
 
     try {
-      var res = await window.PATHMATE.apiFetch(form.getAttribute("data-send-url"), {
-        method: "POST",
-        body: JSON.stringify({
-          prompt: prompt,
-          conversation_id: targetConvId,
-        }),
-      });
-      loadingBubble.remove();
-      appendBubble("assistant", res.reply, res.reply_html);
+      var streamUrl = form.getAttribute("data-stream-url");
+      var res = null;
+      if (streamUrl && window.ReadableStream && window.TextDecoder) {
+        res = await consumeSseStream(streamUrl, prompt, targetConvId, loadingBubble);
+      }
+      if (!res) {
+        res = await window.PATHMATE.apiFetch(form.getAttribute("data-send-url"), {
+          method: "POST",
+          body: JSON.stringify({
+            prompt: prompt,
+            conversation_id: targetConvId,
+          }),
+        });
+        loadingBubble.remove();
+        appendBubble("assistant", res.reply, res.reply_html);
+      }
       upsertSidebarThread(res.conversation_id, res.title);
       setActiveConvId(res.conversation_id, res.title);
     } catch (err) {
-      loadingBubble.remove();
+      if (loadingBubble && loadingBubble.parentNode) loadingBubble.remove();
       var payload = (err && err.payload) || {};
       var isNetworkOrTransient =
         typeof payload.retryable === "boolean"
@@ -570,7 +673,7 @@ document.addEventListener("DOMContentLoaded", function () {
         lastFailedRequest = null;
         hideError();
         var conv = res.conversation;
-        renderEmptyChatState("New session started. Ask me about career paths, study plans, certifications, colleges, or scholarships!");
+        renderEmptyChatState("New session started. Ask about career paths, study plans, certifications, colleges, or scholarships.");
         upsertSidebarThread(conv.id, conv.title);
         setActiveConvId(conv.id, conv.title);
       } catch (err) {

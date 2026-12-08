@@ -42,7 +42,7 @@ document.addEventListener("DOMContentLoaded", function () {
           method: "POST",
           body: JSON.stringify({ email: email }),
         });
-        window.PATHMATE.showToast(res.message || "OTP sent!", "success");
+        window.PATHMATE.showToast(res.message || "OTP sent.", "success");
         if (hint) {
           hint.textContent = res.message || "OTP sent. Check your inbox (valid for 10 minutes).";
           hint.style.color = "var(--accent-success)";

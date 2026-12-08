@@ -70,7 +70,7 @@ College — PATHMATE{% endblock %} {% block content %}
             id="cf-course"
             name="course"
             class="form-control"
-            placeholder="e.g. B.Tech, MBBS,"
+            placeholder="e.g. B.Tech, MBBS"
           />
         </div>
 
@@ -153,18 +153,10 @@ College — PATHMATE{% endblock %} {% block content %}
           </select>
         </div>
 
-        <div
-          style="
-            display: flex;
-            flex-wrap: wrap;
-            align-items: flex-end;
-            gap: 0.5rem;
-          "
-        >
+        <div class="filter-actions-cell">
           <button
             type="submit"
             class="btn btn-primary"
-            style="flex: 1"
             id="cf-submit-btn"
           >
             {{ icon('search', 15) }} Match Colleges
@@ -189,7 +181,7 @@ College — PATHMATE{% endblock %} {% block content %}
           type="search"
           id="college-search-input"
           class="form-control directory-search-input"
-          placeholder="Search colleges, cities, courses..."
+          placeholder="Search colleges, cities, or courses"
           autocomplete="off"
         />
         <button
@@ -406,7 +398,7 @@ College — PATHMATE{% endblock %} {% block content %}
             type="search"
             id="district-search-input"
             class="form-control district-search-input"
-            placeholder="Search districts..."
+            placeholder="Search districts"
             autocomplete="off"
           />
           <button

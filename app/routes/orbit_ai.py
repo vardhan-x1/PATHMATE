@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
-from flask import Blueprint, jsonify, render_template, request
+import json
+
+from flask import Blueprint, Response, jsonify, render_template, request, stream_with_context
 from flask_login import current_user, login_required
 
 from app.extensions import db, limiter
 from app.models.orbit import OrbitConversation, OrbitMessage
-from app.services.orbit_ai import process_orbit_message, render_markdown_safe
+from app.services.orbit_ai import process_orbit_message, render_markdown_safe, stream_orbit_message
 
 orbit_ai_bp = Blueprint("orbit_ai", __name__)
 
@@ -68,6 +70,34 @@ def send_message():
             resp.headers["Retry-After"] = str(data["retry_after"])
         return resp
     return jsonify({"ok": True, **data}), status
+
+
+@orbit_ai_bp.route("/api/orbit-ai/stream", methods=["POST"])
+@login_required
+@limiter.limit(max_requests=15, window_seconds=60, key_prefix="orbit_ai_msg")
+def stream_message():
+    """Stream an Orbit AI reply progressively over Server-Sent Events."""
+    payload = request.get_json(silent=True) or {}
+    prompt = payload.get("prompt", "")
+    conv_id = payload.get("conversation_id")
+    if conv_id is not None:
+        try:
+            conv_id = int(conv_id)
+        except (TypeError, ValueError):
+            conv_id = None
+
+    def event_stream():
+        for event_name, event_payload in stream_orbit_message(current_user, prompt, conv_id):
+            yield f"event: {event_name}\ndata: {json.dumps(event_payload)}\n\n"
+
+    return Response(
+        stream_with_context(event_stream()),
+        mimetype="text/event-stream",
+        headers={
+            "Cache-Control": "no-cache",
+            "X-Accel-Buffering": "no",
+        },
+    )
 
 
 @orbit_ai_bp.route("/api/orbit-ai/new", methods=["POST"])

@@ -445,7 +445,25 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   if (stateSelect) {
+    var initParams = new URLSearchParams(window.location.search || "");
+    var preState = (initParams.get("state") || "").trim();
+    if (preState) {
+      var matchOpt = Array.from(stateSelect.options).find(function (opt) {
+        return opt.value.toLowerCase() === preState.toLowerCase();
+      });
+      if (matchOpt) {
+        stateSelect.value = matchOpt.value;
+        if (window.PATHMATE && window.PATHMATE.CustomSelectModal) {
+          window.PATHMATE.CustomSelectModal.syncTrigger(stateSelect);
+        }
+      }
+    }
+
     syncDistrictTriggerState();
+    if (preState && stateSelect.value) {
+      runSearch();
+    }
+
     stateSelect.addEventListener("change", async function () {
       var nextState = stateSelect.value;
       if (cityInput) cityInput.value = "";

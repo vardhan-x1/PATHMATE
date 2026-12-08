@@ -63,7 +63,7 @@ def login():
             return render_template("auth/login.html", email=canonical_email, next_url=next_url), 401
 
         login_user(user)
-        flash(f"Welcome back, {user.username}!", "success")
+        flash(f"Signed in as {user.username}.", "success")
         if _is_safe_next_url(next_url):
             return redirect(next_url)
         return redirect(url_for("dashboard.index"))
@@ -143,7 +143,7 @@ def register():
         db.session.add(user)
         db.session.commit()
 
-        flash("Account created and email verified! Please log in.", "success")
+        flash("Account created and email verified. Please log in.", "success")
         return redirect(url_for("auth.login"))
 
     return render_template("auth/register.html", form_data={})

@@ -76,7 +76,7 @@ document.addEventListener("DOMContentLoaded", function () {
             otp: (otpInput.value || "").trim(),
           }),
         });
-        window.PATHMATE.showToast(res.message || "Email updated!", "success");
+        window.PATHMATE.showToast(res.message || "Email updated.", "success");
         setTimeout(function () { window.location.reload(); }, 900);
       } catch (err) {
         window.PATHMATE.showToast(err.message || "Verification failed.", "error");
