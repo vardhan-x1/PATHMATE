@@ -10,6 +10,9 @@ class OrbitConversation(db.Model):
     """Per-user Orbit AI chat thread."""
 
     __tablename__ = "orbit_conversations"
+    __table_args__ = (
+        db.Index("ix_orbit_conversations_user_updated", "user_id", "updated_at"),
+    )
 
     id = db.Column(db.Integer, primary_key=True)
     user_id = db.Column(
@@ -37,6 +40,9 @@ class OrbitMessage(db.Model):
     """Individual user or assistant turn in an OrbitConversation."""
 
     __tablename__ = "orbit_messages"
+    __table_args__ = (
+        db.Index("ix_orbit_messages_conv_created", "conversation_id", "created_at"),
+    )
 
     id = db.Column(db.Integer, primary_key=True)
     conversation_id = db.Column(

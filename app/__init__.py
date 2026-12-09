@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
+import gzip
 import os
 from datetime import datetime, timezone
 
 from flask import Flask, jsonify, redirect, render_template, request, url_for
+from flask_login import current_user
 from flask_wtf.csrf import CSRFError
+from werkzeug.middleware.proxy_fix import ProxyFix
 
 from app.config import CONFIG_MAP, build_engine_options, normalize_database_url
 from app.extensions import csrf, db, login_manager, migrate
@@ -63,6 +66,13 @@ def create_app(config_name: str | None = None) -> Flask:
 
     app = Flask(__name__, instance_relative_config=True)
     app.config.from_object(config_cls)
+    if resolved_env == "production" and not app.config.get("TESTING"):
+        secret = (app.config.get("SECRET_KEY") or "").strip()
+        if not secret or secret == "pathmate-dev-secret-change-me":
+            raise RuntimeError(
+                "SECRET_KEY environment variable must be set to a strong unique value in production."
+            )
+        app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
     if not app.config.get("TESTING"):
         resolved_uri = normalize_database_url()
         app.config["SQLALCHEMY_DATABASE_URI"] = resolved_uri
@@ -160,9 +170,9 @@ def create_app(config_name: str | None = None) -> Flask:
             "current_year": max(2026, datetime.now(timezone.utc).year),
         }
 
-    # Security headers
+    # Security, safe caching & gzip compression headers
     @app.after_request
-    def apply_security_headers(response):
+    def apply_response_optimizations(response):
         response.headers.setdefault("X-Content-Type-Options", "nosniff")
         response.headers.setdefault("X-Frame-Options", "SAMEORIGIN")
         response.headers.setdefault(
@@ -179,8 +189,49 @@ def create_app(config_name: str | None = None) -> Flask:
             "img-src 'self' data:; "
             "font-src 'self' data: https://fonts.gstatic.com; "
             "connect-src 'self'; "
+            "base-uri 'self'; "
+            "form-action 'self'; "
+            "object-src 'none'; "
             "frame-ancestors 'self';",
         )
+        if resolved_env == "production":
+            response.headers.setdefault(
+                "Strict-Transport-Security", "max-age=31536000; includeSubDomains"
+            )
+
+        # Caching policy: static assets cached cleanly; private/auth pages never cached cross-user
+        if request.path.startswith("/static/"):
+            if "v" in request.args or resolved_env == "production":
+                response.headers["Cache-Control"] = "public, max-age=86400"
+        elif current_user.is_authenticated or request.path.startswith("/api/"):
+            response.headers.setdefault("Cache-Control", "private, no-cache, no-store")
+            response.headers.add("Vary", "Cookie")
+
+        # Gzip compress eligible responses when requested by client (excludes SSE streams & small payloads)
+        accept_enc = request.headers.get("Accept-Encoding", "").lower()
+        content_type = (response.content_type or "").lower()
+        is_compressible = (
+            response.status_code == 200
+            and not response.direct_passthrough
+            and "gzip" in accept_enc
+            and "Content-Encoding" not in response.headers
+            and "text/event-stream" not in content_type
+            and (
+                content_type.startswith("text/")
+                or "application/json" in content_type
+                or "javascript" in content_type
+                or "image/svg+xml" in content_type
+            )
+        )
+        if is_compressible:
+            raw_body = response.get_data()
+            if len(raw_body) > 1024:
+                compressed = gzip.compress(raw_body, compresslevel=5)
+                if len(compressed) < len(raw_body):
+                    response.set_data(compressed)
+                    response.headers["Content-Encoding"] = "gzip"
+                    response.headers["Content-Length"] = str(len(compressed))
+                    response.headers.add("Vary", "Accept-Encoding")
         return response
 
     # Error handlers

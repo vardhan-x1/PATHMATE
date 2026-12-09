@@ -4,29 +4,49 @@ from __future__ import annotations
 
 from flask import Blueprint, jsonify, render_template, request
 from flask_login import current_user, login_required
+from sqlalchemy.exc import IntegrityError
 
-from app.extensions import db
+from app.extensions import db, get_json_dict
 from app.models.saved_items import SavedScholarship
 from app.models.scholarship import Scholarship
-from app.services.scholarship_matching import SCHOLARSHIP_FORM_OPTIONS, match_scholarships
+from app.services.college_matching import paginate_list
+from app.services.scholarship_matching import (
+    SCHOLARSHIP_FORM_OPTIONS,
+    match_scholarships,
+    search_scholarships_catalog,
+)
 
 scholarships_bp = Blueprint("scholarships", __name__)
+DEFAULT_SCHOLARSHIPS_PER_PAGE = 24
+
+
+def _user_saved_scholarship_ids() -> set[int]:
+    return {
+        row[0]
+        for row in db.session.query(SavedScholarship.scholarship_id)
+        .filter(SavedScholarship.user_id == current_user.id)
+        .all()
+    }
 
 
 @scholarships_bp.route("/scholarships")
 @login_required
 def index():
-    """Render the Scholarship Finder questionnaire and directory."""
-    scholarships = Scholarship.query.order_by(Scholarship.name.asc()).all()
-    saved_ids = {
-        ss.scholarship_id
-        for ss in SavedScholarship.query.filter_by(user_id=current_user.id).all()
-    }
+    """Render the Scholarship Finder questionnaire and paginated directory."""
+    query_text = (request.args.get("q") or "").strip()
+    page = max(1, request.args.get("page", default=1, type=int))
+    per_page = max(1, min(request.args.get("per_page", default=DEFAULT_SCHOLARSHIPS_PER_PAGE, type=int), 100))
+
+    matched = search_scholarships_catalog(query_text)
+    page_items, pagination = paginate_list(matched, page=page, per_page=per_page)
+    saved_ids = _user_saved_scholarship_ids()
     return render_template(
         "scholarships/scholarships.html",
-        scholarships=scholarships,
+        scholarships=page_items,
+        pagination=pagination,
         options=SCHOLARSHIP_FORM_OPTIONS,
         saved_scholarship_ids=saved_ids,
+        initial_query=query_text,
     )
 
 
@@ -34,28 +54,33 @@ def index():
 @login_required
 def match_api():
     """Run deterministic eligibility matching against structured scholarship rules."""
-    payload = request.get_json(silent=True) or {}
+    payload = get_json_dict()
     results = match_scholarships(payload)
-    saved_ids = {
-        ss.scholarship_id
-        for ss in SavedScholarship.query.filter_by(user_id=current_user.id).all()
-    }
+    saved_ids = _user_saved_scholarship_ids()
     for sch in results:
         sch["is_saved"] = sch["id"] in saved_ids
-    return jsonify({"ok": True, "scholarships": results})
+    return jsonify({"ok": True, "scholarships": results, "total": len(results)})
 
 
 @scholarships_bp.route("/api/scholarships/all")
 @login_required
 def all_api():
-    """Return all scholarships JSON."""
-    scholarships = Scholarship.query.order_by(Scholarship.name.asc()).all()
-    saved_ids = {
-        ss.scholarship_id
-        for ss in SavedScholarship.query.filter_by(user_id=current_user.id).all()
-    }
-    items = [s.to_dict(is_saved=(s.id in saved_ids)) for s in scholarships]
-    return jsonify({"ok": True, "scholarships": items})
+    """Return all scholarships JSON (supports optional text query and pagination)."""
+    query_text = (request.args.get("q") or "").strip()
+    items = search_scholarships_catalog(query_text)
+    saved_ids = _user_saved_scholarship_ids()
+
+    if "page" in request.args or "per_page" in request.args:
+        page = max(1, request.args.get("page", default=1, type=int))
+        per_page = max(1, min(request.args.get("per_page", default=DEFAULT_SCHOLARSHIPS_PER_PAGE, type=int), 100))
+        page_items, pagination = paginate_list(items, page=page, per_page=per_page)
+        for sch in page_items:
+            sch["is_saved"] = sch["id"] in saved_ids
+        return jsonify({"ok": True, "scholarships": page_items, "pagination": pagination, "total": pagination["total"]})
+
+    for sch in items:
+        sch["is_saved"] = sch["id"] in saved_ids
+    return jsonify({"ok": True, "scholarships": items, "total": len(items)})
 
 
 @scholarships_bp.route("/api/scholarships/<slug>")
@@ -89,5 +114,8 @@ def toggle_save_scholarship(scholarship_id: int):
         return jsonify({"ok": True, "saved": False, "message": "Removed from saved items"})
 
     db.session.add(SavedScholarship(user_id=current_user.id, scholarship_id=sch.id))
-    db.session.commit()
+    try:
+        db.session.commit()
+    except IntegrityError:
+        db.session.rollback()
     return jsonify({"ok": True, "saved": True, "message": "Scholarship saved successfully"})

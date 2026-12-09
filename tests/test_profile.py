@@ -116,11 +116,20 @@ def test_save_and_remove_bookmarks(app, client):
     assert college_save["saved"] is True and college_save["message"] == "College saved successfully"
     assert sch_save["saved"] is True and sch_save["message"] == "Scholarship saved successfully"
 
-    prof = client.get("/profile")
-    assert prof.status_code == 200
-    assert b"Saved Careers (1)" in prof.data
-    assert b"Saved Colleges (1)" in prof.data
-    assert b"Saved Scholarships (1)" in prof.data
+    assert client.get("/profile").status_code == 404
+
+    acc = client.get("/account-settings")
+    assert acc.status_code == 200
+    assert b"Account Details" in acc.data
+    assert b"Appearance &amp; Theme Preferences" in acc.data
+    assert b"Account Security &amp; Password" in acc.data
+
+    saved_page = client.get("/saved")
+    assert saved_page.status_code == 200
+    assert b"Saved Information" in saved_page.data
+    assert b'data-saved-count="colleges">1</span>' in saved_page.data
+    assert b'data-saved-count="scholarships">1</span>' in saved_page.data
+    assert b'data-saved-count="careers">1</span>' in saved_page.data
 
     # Toggle unsave via bookmark endpoints returns unified message
     col_unsave = client.post(f"/api/colleges/{college_id}/save", headers={"X-CSRFToken": csrf}).get_json()

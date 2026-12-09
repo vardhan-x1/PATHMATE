@@ -1,20 +1,21 @@
 {% extends "base.html" %}
 {% from "components/ui_macros.html" import empty_state %}
-{% set nav_mode = 'profile' %}
-{% block title %}Profile — PATHMATE{% endblock %}
+{% set nav_mode = 'subpage' %}
+{% block title %}Account Settings — PATHMATE{% endblock %}
 
 {% block content %}
-<section class="section-compact profile-workspace">
+<section class="section-compact settings-workspace">
   <div class="container">
-    <!-- Profile Header Card -->
+    <!-- Identity Header -->
     <div class="glass-panel profile-header-card">
       <div class="profile-identity">
         <div class="avatar-btn avatar-lg profile-avatar" aria-hidden="true">{{ current_user.avatar_letter }}</div>
         <div class="profile-identity-meta">
+          <span class="eyebrow" style="margin-bottom:0.35rem;">{{ icon('sliders-horizontal', 13) }} Account Settings</span>
           <h1 class="profile-username">{{ current_user.username }}</h1>
           <p class="profile-email-row">
             <span class="profile-email-text">{{ current_user.email }}</span>
-            <span class="badge badge-success">{{ icon('badge-check', 12) }} Verified</span>
+            <span class="badge badge-success">{{ icon('badge-check', 12) }} Verified Email</span>
           </p>
           {% if profile and (profile.education_level or profile.current_course) %}
             <p class="profile-edu-line">
@@ -26,31 +27,22 @@
       </div>
 
       <div class="profile-header-actions">
-        <a href="{{ url_for('dashboard.index') }}" class="btn btn-secondary btn-sm">{{ icon('house', 15) }} Dashboard Home</a>
+        <a href="{{ url_for('profile.saved') }}" class="btn btn-secondary btn-sm">{{ icon('bookmark', 15) }} Saved Information</a>
         <form method="POST" action="{{ url_for('auth.logout') }}" class="profile-logout-form">
           <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-          <button type="submit" class="btn btn-danger btn-sm">{{ icon('log-out', 15) }} Logout</button>
+          <button type="submit" class="btn btn-danger btn-sm">{{ icon('log-out', 15) }} Log Out</button>
         </form>
       </div>
     </div>
 
-    <!-- Profile Tabs -->
-    <div class="profile-tabs" role="tablist" aria-label="Profile sections">
-      <button type="button" class="btn btn-secondary btn-sm profile-tab-btn is-active" data-profile-tab="overview">{{ icon('contact-round', 15) }} Overview &amp; Preferences</button>
-      <button type="button" class="btn btn-secondary btn-sm profile-tab-btn" data-profile-tab="saved-careers">{{ icon('bookmark', 15) }} Saved Careers ({{ saved_careers|length }})</button>
-      <button type="button" class="btn btn-secondary btn-sm profile-tab-btn" data-profile-tab="saved-colleges">{{ icon('school', 15) }} Saved Colleges ({{ saved_colleges|length }})</button>
-      <button type="button" class="btn btn-secondary btn-sm profile-tab-btn" data-profile-tab="saved-scholarships">{{ icon('award', 15) }} Saved Scholarships ({{ saved_scholarships|length }})</button>
-      <button type="button" class="btn btn-secondary btn-sm profile-tab-btn" data-profile-tab="security">{{ icon('shield-check', 15) }} Account Security</button>
-    </div>
-
-    <!-- Tab 1: Overview & Profile Editing -->
-    <div class="profile-pane is-active" data-profile-pane="overview">
-      <div class="grid grid-2 profile-overview-grid">
+    <div class="grid grid-2 settings-layout-grid">
+      <!-- Left Column: Account Details & Academic Profile -->
+      <div class="settings-col">
         <form method="POST" action="{{ url_for('profile.update_profile') }}" class="glass-panel profile-panel">
           <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
           <div class="profile-panel-head">
             <h2 class="profile-panel-title">
-              {{ icon('contact-round', 18) }} Edit Profile &amp; Education
+              {{ icon('contact-round', 18) }} Account Details &amp; Academic Profile
             </h2>
           </div>
 
@@ -87,7 +79,7 @@
           </div>
 
           <div class="form-group">
-            <span class="form-label">{{ icon('compass', 14) }} Interests</span>
+            <span class="form-label">{{ icon('compass', 14) }} Profile Interests</span>
             <div class="option-grid profile-interest-grid">
               {% set user_interests = (profile.interests_json if profile and profile.interests_json else []) %}
               {% for item in interest_options %}
@@ -106,15 +98,39 @@
           </div>
 
           <div class="profile-form-actions">
-            <button type="submit" class="btn btn-primary">Save Profile Changes</button>
+            <button type="submit" class="btn btn-primary">Save Account Changes</button>
           </div>
         </form>
 
+        <!-- Appearance & Theme Preferences -->
+        <div class="glass-panel profile-panel">
+          <div class="profile-panel-head profile-panel-head--stacked">
+            <h2 class="profile-panel-title">
+              {{ icon('sun', 18) }} Appearance &amp; Theme Preferences
+            </h2>
+            <p class="profile-security-note">
+              Choose your preferred visual theme for this browser. Your setting takes effect immediately across all pages.
+            </p>
+          </div>
+
+          <div class="settings-theme-options" role="group" aria-label="Theme preference">
+            <button type="button" class="btn btn-secondary settings-theme-btn" data-theme-choice="dark">
+              {{ icon('moon', 16) }} Dark Sage (Default)
+            </button>
+            <button type="button" class="btn btn-secondary settings-theme-btn" data-theme-choice="light">
+              {{ icon('sun', 16) }} Light Paper
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Preferences Summary, Password, Verified Email -->
+      <div class="settings-col">
         <!-- Questionnaire Preferences Summary -->
         <div class="glass-panel profile-panel">
           <div class="profile-panel-head">
             <h2 class="profile-panel-title">
-              {{ icon('list-check', 18) }} Questionnaire Preferences
+              {{ icon('list-check', 18) }} Career Questionnaire Preferences
             </h2>
             <a href="{{ url_for('interests.index') }}" class="btn btn-secondary btn-sm">Update Preferences</a>
           </div>
@@ -165,89 +181,16 @@
               </div>
             {% endif %}
           {% else %}
-            {{ empty_state('No Questionnaire Completed Yet', 'Take the deterministic interest questionnaire to save your preferences and view matched career sectors here.', 'compass', url_for('interests.index'), 'Take Questionnaire') }}
+            {{ empty_state('No Questionnaire Completed Yet', 'Complete the interest questionnaire to save your career preferences and view matched sectors here.', 'compass', url_for('interests.index'), 'Take Questionnaire') }}
           {% endif %}
         </div>
-      </div>
-    </div>
 
-    <!-- Tab 2: Saved Careers -->
-    <div class="profile-pane" data-profile-pane="saved-careers">
-      {% if saved_careers %}
-        <div class="grid grid-3 profile-saved-grid">
-          {% for sc in saved_careers %}
-            <article class="glass-panel card profile-saved-card" data-saved-card>
-              <span class="badge badge-accent profile-saved-badge">{{ sc.career.sector.name }}</span>
-              <h3 class="card-title">{{ sc.career.title }}</h3>
-              <p class="card-desc">Entry Salary: {{ sc.career.entry_salary_min|lpa }} – {{ sc.career.entry_salary_max|lpa }}</p>
-              <div class="card-actions">
-                <a href="{{ url_for('explore.sector_detail', slug=sc.career.sector.slug, career=sc.career.slug) }}#career-{{ sc.career.slug }}" class="btn btn-secondary btn-sm">Open</a>
-                <button type="button" class="btn btn-danger btn-sm js-remove-saved" data-remove-url="{{ url_for('profile.remove_saved_career', career_id=sc.career.id) }}">
-                  {{ icon('trash-2', 14) }} Remove
-                </button>
-              </div>
-            </article>
-          {% endfor %}
-        </div>
-      {% else %}
-        {{ empty_state('No Saved Careers', 'Bookmark careers from any sector page to review them quickly here.', 'bookmark', url_for('explore.index'), 'Explore Sectors') }}
-      {% endif %}
-    </div>
-
-    <!-- Tab 3: Saved Colleges -->
-    <div class="profile-pane" data-profile-pane="saved-colleges">
-      {% if saved_colleges %}
-        <div class="grid grid-3 profile-saved-grid">
-          {% for col_item in saved_colleges %}
-            <article class="glass-panel card profile-saved-card" data-saved-card>
-              <span class="badge profile-saved-badge">{{ col_item.college.college_type }}</span>
-              <h3 class="card-title">{{ col_item.college.name }}</h3>
-              <p class="card-desc">{{ col_item.college.location }} &middot; Approx {{ col_item.college.annual_fee_min|inr }} – {{ col_item.college.annual_fee_max|inr }}/yr</p>
-              <div class="card-actions">
-                <a href="{{ col_item.college.official_website }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Website {{ icon('external-link', 13) }}</a>
-                <button type="button" class="btn btn-danger btn-sm js-remove-saved" data-remove-url="{{ url_for('profile.remove_saved_college', college_id=col_item.college.id) }}">
-                  {{ icon('trash-2', 14) }} Remove
-                </button>
-              </div>
-            </article>
-          {% endfor %}
-        </div>
-      {% else %}
-        {{ empty_state('No Saved Colleges', 'Save colleges in Find College to compare them later.', 'school', url_for('colleges.index'), 'Find Colleges') }}
-      {% endif %}
-    </div>
-
-    <!-- Tab 4: Saved Scholarships -->
-    <div class="profile-pane" data-profile-pane="saved-scholarships">
-      {% if saved_scholarships %}
-        <div class="grid grid-2 profile-saved-grid">
-          {% for sch_item in saved_scholarships %}
-            <article class="glass-panel card profile-saved-card" data-saved-card>
-              <span class="badge badge-accent profile-saved-badge">{{ sch_item.scholarship.provider }}</span>
-              <h3 class="card-title">{{ sch_item.scholarship.name }}</h3>
-              <p class="card-desc">{{ sch_item.scholarship.award_summary }}</p>
-              <div class="card-actions">
-                <a href="{{ sch_item.scholarship.official_application_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Official Portal {{ icon('external-link', 13) }}</a>
-                <button type="button" class="btn btn-danger btn-sm js-remove-saved" data-remove-url="{{ url_for('profile.remove_saved_scholarship', scholarship_id=sch_item.scholarship.id) }}">
-                  {{ icon('trash-2', 14) }} Remove
-                </button>
-              </div>
-            </article>
-          {% endfor %}
-        </div>
-      {% else %}
-        {{ empty_state('No Saved Scholarships', 'Bookmark scholarships in Scholarship Finder to keep track of required documents and deadlines.', 'award', url_for('scholarships.index'), 'Find Scholarships') }}
-      {% endif %}
-    </div>
-
-    <!-- Tab 5: Account Security (Password Change & Email Change OTP) -->
-    <div class="profile-pane" data-profile-pane="security">
-      <div class="grid grid-2 profile-security-grid">
+        <!-- Account Security: Change Password -->
         <form method="POST" action="{{ url_for('profile.change_password') }}" class="glass-panel profile-panel">
           <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
           <div class="profile-panel-head">
             <h2 class="profile-panel-title">
-              {{ icon('lock-keyhole', 18) }} Change Password
+              {{ icon('lock-keyhole', 18) }} Account Security &amp; Password
             </h2>
           </div>
 
@@ -271,6 +214,7 @@
           </div>
         </form>
 
+        <!-- Account Security: Verified Email Update -->
         <div class="glass-panel profile-panel">
           <div class="profile-panel-head profile-panel-head--stacked">
             <h2 class="profile-panel-title">
@@ -307,5 +251,5 @@
 {% endblock %}
 
 {% block extra_js %}
-<script src="{{ url_for('static', filename='js/profile.js') }}"></script>
+<script defer data-page-script="1" src="{{ url_for('static', filename='js/profile.js', v='20261209m') }}"></script>
 {% endblock %}

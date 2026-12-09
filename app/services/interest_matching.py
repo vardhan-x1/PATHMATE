@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from app.extensions import db
+from app.extensions import clean_str, db
 from app.models.sector import Sector
 from app.models.user import InterestQuestionnaire, UserProfile, utcnow
 
@@ -73,27 +73,26 @@ QUESTIONNAIRE_OPTIONS = {
 }
 
 
+def _clean_str_list(raw: object) -> list[str]:
+    if not isinstance(raw, list):
+        return []
+    return [s.strip() for s in raw if isinstance(s, str) and s.strip()]
+
+
 def validate_questionnaire_payload(payload: dict) -> tuple[bool, str, dict]:
     """Validate and normalize raw questionnaire inputs."""
-    edu_level = (payload.get("education_level") or "").strip()
-    qualification = (payload.get("current_qualification") or "").strip()
-    preferred_subjects = [
-        s.strip() for s in (payload.get("preferred_subjects") or []) if isinstance(s, str) and s.strip()
-    ]
-    favorite_subject = (payload.get("favorite_subject") or "").strip()
-    interests = [
-        s.strip() for s in (payload.get("interests") or []) if isinstance(s, str) and s.strip()
-    ]
-    work_hours = [
-        s.strip() for s in (payload.get("work_hours") or []) if isinstance(s, str) and s.strip()
-    ]
-    stress_tolerance = (payload.get("stress_tolerance") or "").strip()
-    work_environments = [
-        s.strip() for s in (payload.get("work_environments") or []) if isinstance(s, str) and s.strip()
-    ]
-    salary_expectations = [
-        s.strip() for s in (payload.get("salary_expectations") or []) if isinstance(s, str) and s.strip()
-    ]
+    if not isinstance(payload, dict):
+        return False, "Invalid questionnaire payload.", {}
+
+    edu_level = clean_str(payload.get("education_level"), max_length=100)
+    qualification = clean_str(payload.get("current_qualification"), max_length=150)
+    preferred_subjects = _clean_str_list(payload.get("preferred_subjects"))
+    favorite_subject = clean_str(payload.get("favorite_subject"), max_length=100)
+    interests = _clean_str_list(payload.get("interests"))
+    work_hours = _clean_str_list(payload.get("work_hours"))
+    stress_tolerance = clean_str(payload.get("stress_tolerance"), max_length=32)
+    work_environments = _clean_str_list(payload.get("work_environments"))
+    salary_expectations = _clean_str_list(payload.get("salary_expectations"))
 
     if not edu_level:
         return False, "Please select your current education level.", {}

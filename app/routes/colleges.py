@@ -4,45 +4,71 @@ from __future__ import annotations
 
 from flask import Blueprint, jsonify, render_template, request
 from flask_login import current_user, login_required
+from sqlalchemy.exc import IntegrityError
 
 from app.extensions import db
 from app.models.college import College
 from app.models.saved_items import SavedCollege
-from app.services.college_matching import get_college_filter_options, search_colleges
+from app.services.college_matching import (
+    get_college_filter_options,
+    paginate_list,
+    search_colleges,
+)
 
 colleges_bp = Blueprint("colleges", __name__)
+DEFAULT_COLLEGES_PER_PAGE = 24
+
+
+def _user_saved_college_ids() -> set[int]:
+    return {
+        row[0]
+        for row in db.session.query(SavedCollege.college_id)
+        .filter(SavedCollege.user_id == current_user.id)
+        .all()
+    }
 
 
 @colleges_bp.route("/colleges")
 @login_required
 def index():
-    """Render the Find College page with deterministic filter controls."""
-    colleges = College.query.order_by(College.rating.desc(), College.name.asc()).all()
+    """Render the Find College page with deterministic filter controls and pagination."""
+    params = request.args.to_dict()
+    page = max(1, request.args.get("page", default=1, type=int))
+    per_page = max(1, min(request.args.get("per_page", default=DEFAULT_COLLEGES_PER_PAGE, type=int), 100))
+
+    matched = search_colleges(params)
+    page_items, pagination = paginate_list(matched, page=page, per_page=per_page)
     filters = get_college_filter_options()
-    saved_ids = {
-        sc.college_id
-        for sc in SavedCollege.query.filter_by(user_id=current_user.id).all()
-    }
+    saved_ids = _user_saved_college_ids()
     return render_template(
         "colleges/colleges.html",
-        colleges=colleges,
+        colleges=page_items,
+        pagination=pagination,
         filters=filters,
         saved_college_ids=saved_ids,
+        initial_query=(params.get("q") or "").strip(),
     )
 
 
 @colleges_bp.route("/api/colleges/search")
 @login_required
 def search_api():
-    """Return deterministically filtered and ranked colleges."""
-    results = search_colleges(request.args.to_dict())
-    saved_ids = {
-        sc.college_id
-        for sc in SavedCollege.query.filter_by(user_id=current_user.id).all()
-    }
+    """Return deterministically filtered and ranked colleges (optionally paginated)."""
+    params = request.args.to_dict()
+    results = search_colleges(params)
+    saved_ids = _user_saved_college_ids()
+
+    if "page" in request.args or "per_page" in request.args:
+        page = max(1, request.args.get("page", default=1, type=int))
+        per_page = max(1, min(request.args.get("per_page", default=DEFAULT_COLLEGES_PER_PAGE, type=int), 100))
+        page_items, pagination = paginate_list(results, page=page, per_page=per_page)
+        for col in page_items:
+            col["is_saved"] = col["id"] in saved_ids
+        return jsonify({"ok": True, "colleges": page_items, "pagination": pagination, "total": pagination["total"]})
+
     for col in results:
         col["is_saved"] = col["id"] in saved_ids
-    return jsonify({"ok": True, "colleges": results})
+    return jsonify({"ok": True, "colleges": results, "total": len(results)})
 
 
 @colleges_bp.route("/api/colleges/<slug>")
@@ -76,5 +102,8 @@ def toggle_save_college(college_id: int):
         return jsonify({"ok": True, "saved": False, "message": "Removed from saved items"})
 
     db.session.add(SavedCollege(user_id=current_user.id, college_id=college.id))
-    db.session.commit()
+    try:
+        db.session.commit()
+    except IntegrityError:
+        db.session.rollback()
     return jsonify({"ok": True, "saved": True, "message": "College saved successfully"})

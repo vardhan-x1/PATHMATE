@@ -1,24 +1,29 @@
-"""Student Profile routes: viewing, editing, password change, verified email change, saved items."""
+"""Account Settings & Saved Information routes (editing, password change, verified email change, saved items)."""
 
 from __future__ import annotations
 
 from email_validator import EmailNotValidError, validate_email
 from flask import Blueprint, flash, jsonify, redirect, render_template, request, url_for
 from flask_login import current_user, login_required, login_user
+from sqlalchemy.orm import joinedload
 
-from app.extensions import db, limiter
+from app.extensions import clean_str, db, get_json_dict, limiter
+from app.models.career import Career
 from app.models.saved_items import SavedCareer, SavedCollege, SavedScholarship
-from app.models.user import InterestQuestionnaire, User, UserProfile, utcnow
+from app.models.user import InterestQuestionnaire, PasswordResetToken, User, UserProfile, utcnow
+from app.routes.auth import validate_password_strength
 from app.services.email_service import send_otp_email, verify_otp_code
 from app.services.interest_matching import QUESTIONNAIRE_OPTIONS
 
 profile_bp = Blueprint("profile", __name__)
 
+_VALID_SAVED_TABS = {"all", "colleges", "scholarships", "careers"}
 
-@profile_bp.route("/profile")
+
+@profile_bp.route("/account-settings")
 @login_required
-def index():
-    """Render the private user profile page."""
+def account_settings():
+    """Render the dedicated Account Settings page (profile details, preferences, security, theme)."""
     if current_user.profile is None:
         current_user.profile = UserProfile(user_id=current_user.id, interests_json=[])
         db.session.commit()
@@ -28,31 +33,49 @@ def index():
         .order_by(InterestQuestionnaire.updated_at.desc())
         .first()
     )
+
+    return render_template(
+        "account/account_settings.html",
+        profile=current_user.profile,
+        latest_questionnaire=latest_questionnaire,
+        education_levels=QUESTIONNAIRE_OPTIONS["education_levels"],
+        interest_options=QUESTIONNAIRE_OPTIONS["interests"],
+    )
+
+
+@profile_bp.route("/saved")
+@login_required
+def saved():
+    """Render the dedicated Saved Information page organized into Colleges, Scholarships, and Careers."""
+    active_tab = (request.args.get("tab") or "all").strip().lower()
+    if active_tab not in _VALID_SAVED_TABS:
+        active_tab = "all"
+
     saved_careers = (
-        SavedCareer.query.filter_by(user_id=current_user.id)
+        SavedCareer.query.options(joinedload(SavedCareer.career).joinedload(Career.sector))
+        .filter_by(user_id=current_user.id)
         .order_by(SavedCareer.created_at.desc())
         .all()
     )
     saved_colleges = (
-        SavedCollege.query.filter_by(user_id=current_user.id)
+        SavedCollege.query.options(joinedload(SavedCollege.college))
+        .filter_by(user_id=current_user.id)
         .order_by(SavedCollege.created_at.desc())
         .all()
     )
     saved_scholarships = (
-        SavedScholarship.query.filter_by(user_id=current_user.id)
+        SavedScholarship.query.options(joinedload(SavedScholarship.scholarship))
+        .filter_by(user_id=current_user.id)
         .order_by(SavedScholarship.created_at.desc())
         .all()
     )
 
     return render_template(
-        "profile/profile.html",
-        profile=current_user.profile,
-        latest_questionnaire=latest_questionnaire,
+        "saved/saved.html",
+        active_tab=active_tab,
         saved_careers=saved_careers,
         saved_colleges=saved_colleges,
         saved_scholarships=saved_scholarships,
-        education_levels=QUESTIONNAIRE_OPTIONS["education_levels"],
-        interest_options=QUESTIONNAIRE_OPTIONS["interests"],
     )
 
 
@@ -60,29 +83,34 @@ def index():
 @login_required
 def update_profile():
     """Update username, education information, location, interests, and bio."""
-    username = (request.form.get("username") or "").strip()
+    username = clean_str(request.form.get("username"), max_length=100)
     if len(username) < 2 or len(username) > 64:
         flash("Username must be between 2 and 64 characters.", "error")
-        return redirect(url_for("profile.index"))
+        return redirect(url_for("profile.account_settings"))
 
     if current_user.profile is None:
         current_user.profile = UserProfile(user_id=current_user.id)
 
-    current_user.username = username
-    current_user.profile.education_level = (request.form.get("education_level") or "").strip() or None
-    current_user.profile.current_course = (request.form.get("current_course") or "").strip() or None
-    current_user.profile.state = (request.form.get("state") or "").strip() or None
-    current_user.profile.city = (request.form.get("city") or "").strip() or None
-    current_user.profile.interests_json = [
-        i.strip() for i in request.form.getlist("interests") if i.strip()
+    allowed_interests = set(QUESTIONNAIRE_OPTIONS["interests"])
+    selected_interests = [
+        i.strip()
+        for i in request.form.getlist("interests")
+        if isinstance(i, str) and i.strip() in allowed_interests
     ]
-    current_user.profile.bio = (request.form.get("bio") or "").strip()[:500] or None
+
+    current_user.username = username
+    current_user.profile.education_level = clean_str(request.form.get("education_level"), max_length=100) or None
+    current_user.profile.current_course = clean_str(request.form.get("current_course"), max_length=150) or None
+    current_user.profile.state = clean_str(request.form.get("state"), max_length=100) or None
+    current_user.profile.city = clean_str(request.form.get("city"), max_length=100) or None
+    current_user.profile.interests_json = selected_interests
+    current_user.profile.bio = clean_str(request.form.get("bio"), max_length=500) or None
     current_user.profile.updated_at = utcnow()
     current_user.updated_at = utcnow()
 
     db.session.commit()
-    flash("Profile updated successfully.", "success")
-    return redirect(url_for("profile.index"))
+    flash("Account settings updated successfully.", "success")
+    return redirect(url_for("profile.account_settings"))
 
 
 @profile_bp.route("/profile/password", methods=["POST"])
@@ -95,23 +123,24 @@ def change_password():
 
     if not current_user.check_password(current_pw):
         flash("Current password is incorrect.", "error")
-        return redirect(url_for("profile.index"))
+        return redirect(url_for("profile.account_settings"))
 
-    if len(new_pw) < 8:
-        flash("New password must be at least 8 characters long.", "error")
-        return redirect(url_for("profile.index"))
+    pw_err = validate_password_strength(new_pw, confirm_pw)
+    if pw_err:
+        flash(pw_err, "error")
+        return redirect(url_for("profile.account_settings"))
 
-    if new_pw != confirm_pw:
-        flash("New password and confirmation do not match.", "error")
-        return redirect(url_for("profile.index"))
-
+    now = utcnow()
     current_user.set_password(new_pw)
     current_user.session_version = (current_user.session_version or 1) + 1
-    current_user.updated_at = utcnow()
+    current_user.updated_at = now
+    PasswordResetToken.query.filter_by(user_id=current_user.id, used_at=None).update(
+        {"used_at": now}
+    )
     db.session.commit()
     login_user(current_user._get_current_object())
     flash("Password updated successfully.", "success")
-    return redirect(url_for("profile.index"))
+    return redirect(url_for("profile.account_settings"))
 
 
 @profile_bp.route("/api/profile/email/send-otp", methods=["POST"])
@@ -119,8 +148,8 @@ def change_password():
 @limiter.limit(max_requests=5, window_seconds=120, key_prefix="email_change_otp")
 def send_email_change_otp():
     """Send an OTP to verify a user's requested new email address."""
-    data = request.get_json(silent=True) or {}
-    raw_email = (data.get("new_email") or "").strip()
+    data = get_json_dict()
+    raw_email = clean_str(data.get("new_email"), max_length=255)
     try:
         canonical_email = validate_email(raw_email, check_deliverability=False).normalized.lower()
     except EmailNotValidError:
@@ -140,11 +169,12 @@ def send_email_change_otp():
 
 @profile_bp.route("/api/profile/email/verify", methods=["POST"])
 @login_required
+@limiter.limit(max_requests=10, window_seconds=300, key_prefix="email_change_verify")
 def verify_email_change():
     """Verify OTP and commit the user's new verified email identifier."""
-    data = request.get_json(silent=True) or {}
-    raw_email = (data.get("new_email") or "").strip()
-    otp = (data.get("otp") or "").strip()
+    data = get_json_dict()
+    raw_email = clean_str(data.get("new_email"), max_length=255)
+    otp = clean_str(data.get("otp"), max_length=12)
 
     try:
         canonical_email = validate_email(raw_email, check_deliverability=False).normalized.lower()

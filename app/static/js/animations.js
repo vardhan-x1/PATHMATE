@@ -1,8 +1,10 @@
-/* Scroll Reveal & Reduced-Motion Aware Animations */
+/* Scroll Reveal & Reduced-Motion Aware Animations (Supports Direct & PJAX Swaps) */
 
 (function () {
-  document.addEventListener("DOMContentLoaded", function () {
-    var reveals = Array.from(document.querySelectorAll(".reveal"));
+  var activeObserver = null;
+
+  function initAnimations() {
+    var reveals = Array.from(document.querySelectorAll(".reveal, .reveal-stagger"));
     if (!reveals.length) return;
 
     var reducedMotion =
@@ -20,12 +22,16 @@
       return;
     }
 
-    var observer = new IntersectionObserver(
+    if (activeObserver) {
+      activeObserver.disconnect();
+    }
+
+    activeObserver = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
             entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
+            activeObserver.unobserve(entry.target);
           }
         });
       },
@@ -33,25 +39,33 @@
     );
 
     reveals.forEach(function (el) {
+      if (el.classList.contains("is-visible")) return;
       var rect = el.getBoundingClientRect();
       if (rect.top < window.innerHeight + 120) {
         el.classList.add("is-visible");
       } else {
-        observer.observe(el);
+        activeObserver.observe(el);
       }
     });
 
-    // Ensure anchor jumps (e.g. Dashboard navbar links) never show unrevealed sections
+    // Ensure anchor jumps never show unrevealed sections
     document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+      if (link.getAttribute("data-pm-anim-bound") === "1") return;
+      link.setAttribute("data-pm-anim-bound", "1");
       link.addEventListener("click", function () {
         var targetId = link.getAttribute("href").slice(1);
         var target = targetId ? document.getElementById(targetId) : null;
         if (target) {
-          target.querySelectorAll(".reveal").forEach(function (el) {
+          target.querySelectorAll(".reveal, .reveal-stagger").forEach(function (el) {
             el.classList.add("is-visible");
           });
         }
       });
     });
-  });
+  }
+
+  if (window.PATHMATE) {
+    window.PATHMATE.initAnimations = initAnimations;
+  }
+  document.addEventListener("DOMContentLoaded", initAnimations);
 })();

@@ -18,7 +18,8 @@ def test_protected_routes_require_login(client):
         "/colleges",
         "/scholarships",
         "/orbit-ai",
-        "/profile",
+        "/account-settings",
+        "/saved",
     ]
     for path in protected_pages:
         resp = client.get(path, follow_redirects=False)

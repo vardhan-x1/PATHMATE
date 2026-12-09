@@ -51,6 +51,9 @@ def build_engine_options(database_uri: str) -> dict:
     options: dict = {
         "pool_pre_ping": True,
         "pool_recycle": 300,
+        "pool_size": 5,
+        "max_overflow": 10,
+        "pool_timeout": 10,
     }
     parsed = urlparse(database_uri)
     query_params = parse_qs(parsed.query)
@@ -68,7 +71,8 @@ class BaseConfig:
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     SQLALCHEMY_ENGINE_OPTIONS = build_engine_options(SQLALCHEMY_DATABASE_URI)
 
-    # Security & cookies
+    # Static & cookie configuration
+    SEND_FILE_MAX_AGE_DEFAULT = 86400
     SESSION_COOKIE_HTTPONLY = True
     SESSION_COOKIE_SAMESITE = "Lax"
     REMEMBER_COOKIE_HTTPONLY = True
@@ -94,6 +98,7 @@ class BaseConfig:
 
     # Application constants
     SUPPORT_EMAIL = "pathmate.help@gmail.com"
+    APP_BASE_URL = (os.environ.get("APP_BASE_URL") or "").strip().rstrip("/")
     OTP_EXPIRY_MINUTES = 10
     OTP_RESEND_COOLDOWN_SECONDS = 60
     OTP_MAX_ATTEMPTS = 5
@@ -129,6 +134,7 @@ class ProductionConfig(BaseConfig):
     DEBUG = False
     SESSION_COOKIE_SECURE = True
     REMEMBER_COOKIE_SECURE = True
+    PREFERRED_URL_SCHEME = "https"
 
 
 CONFIG_MAP = {

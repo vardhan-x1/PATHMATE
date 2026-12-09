@@ -1,8 +1,9 @@
 /* Multi-Step Interest Questionnaire & Deterministic Results Rendering */
 
-document.addEventListener("DOMContentLoaded", function () {
+window.PATHMATE.registerPage("#interest-form", function () {
   var form = document.getElementById("interest-form");
-  if (!form) return;
+  if (!form || form.getAttribute("data-pm-init") === "1") return;
+  form.setAttribute("data-pm-init", "1");
 
   var currentStep = 1;
   var totalSteps = 4;

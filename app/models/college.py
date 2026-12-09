@@ -21,18 +21,20 @@ def infer_education_levels(courses: list[str]) -> list[str]:
         k in joined
         for k in (
             "b.tech", "b.e.", "mbbs", "bds", "bpt", "b.sc", "b.com", "bba", "bms",
-            "bca", "b.des", "b.arch", "b.plan", "b.pharm", "ba llb", "bba llb",
-            "llb", "b.a.", "bfa", "b.v.sc", "b.f.sc", "b.optom", "bhm", "bs ",
-            "bs-ms", "ipm", "ipl", "b.chem", "integrated", "b.p.ed", "b.p.e.s",
+            "bca", "b.des", "b.ftech", "b.f.tech", "b.arch", "b.plan", "b.pharm",
+            "ba llb", "bba llb", "llb", "b.a.", "b.a ", "bfa", "b.v.sc", "b.f.sc",
+            "b.optom", "bhm", "bhmct", "bs ", "bs-ms", "bsw", "b.el.ed", "ipm",
+            "ipl (", "b.chem", "integrated", "b.p.ed", "b.p.e.s", "pharm.d",
         )
     ):
         levels.append("Undergraduate")
     if any(
         k in joined
         for k in (
-            "m.tech", "m.sc", "mba", "pgdm", "pgp", "md/ms", "dm/mch", "llm",
-            "m.des", "m.pharm", "ms (pharm)", "mpp", "mha", "m.a.", "dual degree",
-            "m.arch", "m.plan", "mfa", "m.p.ed", "m.p.e.s", "pg diploma", "apppa",
+            "m.tech", "m.sc", "m.s.", "mba", "pgdm", "pgp", "md/ms", "dm/mch", "llm",
+            "m.des", "m.pharm", "ms (pharm)", "m.s. (pharm)", "mpp", "mha", "mhm",
+            "m.com", "m.a.", "dual degree", "m.arch", "m.plan", "mfa", "m.p.ed",
+            "m.p.e.s", "pg diploma", "apppa",
         )
     ):
         levels.append("Postgraduate")
@@ -62,7 +64,7 @@ class College(db.Model):
     college_type = db.Column(db.String(64), nullable=False, index=True)
     admission_requirements = db.Column(db.Text, nullable=False)
     description = db.Column(db.Text, nullable=False)
-    rating = db.Column(db.Float, nullable=False)
+    rating = db.Column(db.Float, nullable=False, index=True)
     official_website = db.Column(db.String(255), nullable=False)
     source = db.Column(db.String(255), nullable=False)
     verification_status = db.Column(

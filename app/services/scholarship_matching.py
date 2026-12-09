@@ -2,7 +2,11 @@
 
 from __future__ import annotations
 
+import math
+
+from app.extensions import clean_str
 from app.models.scholarship import Scholarship
+from app.services.cache_service import get_or_set
 
 SCHOLARSHIP_FORM_OPTIONS = {
     "education_levels": [
@@ -73,41 +77,99 @@ def _course_matches(user_course: str, allowed_courses: list[str]) -> bool:
     return False
 
 
-def match_scholarships(payload: dict) -> list[dict]:
-    """Deterministically evaluate potential scholarship eligibility with explanations."""
-    edu_level = (payload.get("education_level") or "").strip()
-    course = (payload.get("current_course") or "").strip()
-    state = (payload.get("state") or "").strip()
-    college_type = (payload.get("college_type") or "").strip()
-    category = (payload.get("category") or "").strip()
-    gender = (payload.get("gender") or "").strip()
-    has_disability = bool(payload.get("has_disability") in (True, "true", "on", "1"))
-    assistance_types = [
-        a.strip() for a in (payload.get("assistance_types") or []) if isinstance(a, str) and a.strip()
+def get_public_scholarships_catalog() -> list[dict]:
+    """Return cached public list of scholarship dicts with precomputed search tokens."""
+
+    def _load() -> list[dict]:
+        scholarships = Scholarship.query.order_by(Scholarship.name.asc()).all()
+        catalog: list[dict] = []
+        for sch in scholarships:
+            d = sch.to_dict(is_saved=False)
+            elig = d.get("eligibility") or {}
+            parts = [
+                d.get("name", ""),
+                d.get("provider", ""),
+                d.get("description", ""),
+                d.get("award_summary", ""),
+                d.get("deadline", ""),
+                " ".join(d.get("education_levels") or []),
+                " ".join(d.get("courses") or []),
+                " ".join(elig.get("categories") or []),
+                " ".join(elig.get("states") or []),
+                " ".join(elig.get("college_types") or []),
+                " ".join(elig.get("assistance_types") or []),
+                elig.get("gender") or "",
+                elig.get("application_frequency") or "",
+                "pwd disability differently abled" if elig.get("disability_required") else "",
+                f"min {elig.get('min_percentage')}% percentage merit" if elig.get("min_percentage") is not None else "",
+                f"income limit {d.get('family_income_limit')}" if d.get("family_income_limit") is not None else "",
+            ]
+            d["search_blob"] = " ".join(parts).lower()
+            catalog.append(d)
+        return catalog
+
+    return get_or_set("public:scholarships_catalog", _load)
+
+
+def search_scholarships_catalog(query_text: str = "") -> list[dict]:
+    """Return copy of cached scholarships filtered by optional multi-token search query."""
+    catalog = get_public_scholarships_catalog()
+    raw = (query_text or "").strip().lower()
+    if not raw:
+        return [dict(item) for item in catalog]
+    tokens = [tok for tok in raw.split() if tok]
+    return [
+        dict(item)
+        for item in catalog
+        if all(tok in item["search_blob"] for tok in tokens)
     ]
 
+
+def match_scholarships(payload: dict) -> list[dict]:
+    """Deterministically evaluate potential scholarship eligibility with explanations."""
+    if not isinstance(payload, dict):
+        payload = {}
+
+    edu_level = clean_str(payload.get("education_level"), max_length=100)
+    course = clean_str(payload.get("current_course"), max_length=150)
+    state = clean_str(payload.get("state"), max_length=100)
+    college_type = clean_str(payload.get("college_type"), max_length=64)
+    category = clean_str(payload.get("category"), max_length=64)
+    gender = clean_str(payload.get("gender"), max_length=32)
+    has_disability = bool(payload.get("has_disability") in (True, "true", "on", "1"))
+    raw_assistance = payload.get("assistance_types")
+    assistance_types = (
+        [a.strip() for a in raw_assistance if isinstance(a, str) and a.strip()]
+        if isinstance(raw_assistance, list)
+        else []
+    )
+
     try:
-        percentage = float(payload.get("percentage")) if payload.get("percentage") not in (None, "") else None
+        raw_pct = payload.get("percentage")
+        percentage = float(raw_pct) if raw_pct not in (None, "") else None
+        if percentage is not None and (not math.isfinite(percentage) or percentage < 0 or percentage > 100):
+            percentage = None
     except (TypeError, ValueError):
         percentage = None
 
     try:
         raw_income = payload.get("income_range")
-        income = int(float(raw_income)) if raw_income not in (None, "") else None
+        income_f = float(raw_income) if raw_income not in (None, "") else None
+        income = int(income_f) if income_f is not None and math.isfinite(income_f) and income_f >= 0 else None
     except (TypeError, ValueError):
         income = None
 
-    scholarships = Scholarship.query.order_by(Scholarship.name.asc()).all()
+    scholarships = get_public_scholarships_catalog()
     results: list[dict] = []
 
     for sch in scholarships:
-        criteria = sch.eligibility_json or {}
+        criteria = sch.get("eligibility") or {}
         matched_reasons: list[str] = []
         missing_info: list[str] = []
         disqualified = False
 
         # 1. Education level
-        allowed_levels = [lvl.lower() for lvl in (sch.education_levels_json or [])]
+        allowed_levels = [lvl.lower() for lvl in (sch.get("education_levels") or [])]
         if allowed_levels and "all" not in allowed_levels:
             if not edu_level:
                 missing_info.append("Education level not provided")
@@ -119,7 +181,7 @@ def match_scholarships(payload: dict) -> list[dict]:
             matched_reasons.append("Covers your education stage")
 
         # 2. Course match
-        allowed_courses = sch.courses_json or []
+        allowed_courses = sch.get("courses") or []
         if allowed_courses and not any(c.lower() == "all" for c in allowed_courses):
             if not course:
                 missing_info.append("Current course/stream not provided")
@@ -139,13 +201,14 @@ def match_scholarships(payload: dict) -> list[dict]:
                 matched_reasons.append(f"Academic score ({percentage}%) meets >= {min_pct}% threshold")
 
         # 4. Family income ceiling
-        if sch.family_income_limit is not None:
+        income_limit = sch.get("family_income_limit")
+        if income_limit is not None:
             if income is None:
-                missing_info.append(f"Requires annual family income verification (<= ₹{sch.family_income_limit:,})")
-            elif income > sch.family_income_limit:
+                missing_info.append(f"Requires annual family income verification (<= ₹{income_limit:,})")
+            elif income > income_limit:
                 disqualified = True
             else:
-                matched_reasons.append(f"Income range falls within ₹{sch.family_income_limit:,} ceiling")
+                matched_reasons.append(f"Income range falls within ₹{income_limit:,} ceiling")
 
         # 5. State restriction
         allowed_states = [s.lower() for s in (criteria.get("states") or [])]
@@ -211,7 +274,7 @@ def match_scholarships(payload: dict) -> list[dict]:
             else "Potential Match (Additional Verification Needed)"
         )
 
-        item_dict = sch.to_dict()
+        item_dict = dict(sch)
         item_dict["match_score"] = match_score
         item_dict["eligibility_status"] = eligibility_status
         item_dict["matched_reasons"] = matched_reasons or ["Meets baseline criteria provided"]

@@ -1,9 +1,13 @@
-/* Find College JS: Deterministic Search, Modal, Bookmark Toggle */
+/* Find College JS: Deterministic Search, Pagination, Skeleton Loading, Modal, Bookmark Toggle */
 
-document.addEventListener("DOMContentLoaded", function () {
+window.PATHMATE.registerPage("#college-filter-form", function () {
   var form = document.getElementById("college-filter-form");
+  if (!form || form.getAttribute("data-pm-init") === "1") return;
+  form.setAttribute("data-pm-init", "1");
+
   var grid = document.getElementById("colleges-grid");
   var countEl = document.getElementById("college-count");
+  var paginationEl = document.getElementById("colleges-pagination");
   var emptyEl = document.getElementById("colleges-empty");
   var emptyTextEl = document.getElementById("colleges-empty-text");
   var searchInput = document.getElementById("college-search-input");
@@ -26,28 +30,37 @@ document.addEventListener("DOMContentLoaded", function () {
   var activeCollege = null;
   var districtsDataCache = null;
   var pendingDistrict = "";
+  var currentPage = Number((paginationEl && paginationEl.getAttribute("data-page")) || 1);
+  var perPage = Number((paginationEl && paginationEl.getAttribute("data-per-page")) || 24);
+  var searchTimer = null;
+  var searchRequestSeq = 0;
 
-  var directorySearch = window.PATHMATE.bindDirectorySearch({
-    input: searchInput,
-    clearBtn: searchClearBtn,
-    grid: grid,
-    countEl: countEl,
-    searchAttr: "data-college-search",
-    onUpdate: function (state) {
-      if (!emptyEl) return;
-      if (state.visibleCount > 0) {
-        emptyEl.style.display = "none";
-        return;
-      }
-      if (emptyTextEl) {
-        emptyTextEl.textContent =
-          state.rawQuery && state.totalCards > 0
-            ? 'No colleges matched "' + state.rawQuery + '". Try another college name, city, state, or course.'
-            : "No colleges matched your active filters. Try widening your budget or selecting another state.";
-      }
-      emptyEl.style.display = "block";
-    },
-  });
+  function renderPagination(meta) {
+    if (!paginationEl) return;
+    if (!meta || meta.total_pages <= 1) {
+      paginationEl.innerHTML = "";
+      return;
+    }
+    paginationEl.innerHTML =
+      '<button type="button" class="btn btn-secondary btn-sm js-page-btn" data-page="' + (meta.page - 1) + '"' + (meta.has_prev ? "" : " disabled") + ">Previous</button>" +
+      '<span class="pm-pagination-info">Page ' + meta.page + " of " + meta.total_pages + " (" + meta.total + " total)</span>" +
+      '<button type="button" class="btn btn-secondary btn-sm js-page-btn" data-page="' + (meta.page + 1) + '"' + (meta.has_next ? "" : " disabled") + ">Next</button>";
+  }
+
+  function updateCountAndEmpty(visibleOrTotal, rawQuery) {
+    if (countEl) countEl.textContent = String(visibleOrTotal);
+    if (!emptyEl) return;
+    if (visibleOrTotal > 0) {
+      emptyEl.style.display = "none";
+      return;
+    }
+    if (emptyTextEl) {
+      emptyTextEl.textContent = rawQuery
+        ? 'No colleges matched "' + rawQuery + '". Try another college name, city, state, or course.'
+        : "No colleges matched your active filters. Try widening your budget or selecting another state.";
+    }
+    emptyEl.style.display = "block";
+  }
 
   function deriveAcronym(name) {
     var stop = { of: 1, and: 1, for: 1, the: 1, in: 1, at: 1, on: 1, to: 1 };
@@ -90,20 +103,32 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function badgeHtml(status) {
     var svg = window.PATHMATE.svgIcon;
+    if (status === "verified_portal" || status === "portal_reference") {
+      return '<span class="badge badge-success">' + svg("badge-check", 13) + " Official Portal Reference</span>";
+    }
     if (status === "institutional_reference") {
       return '<span class="badge badge-accent">' + svg("badge-check", 13) + " Institutional Reference</span>";
     }
-    return '<span class="badge badge-warning">' + svg("info", 13) + " Sample / Unverified Data</span>";
+    if (status === "unverified") {
+      return '<span class="badge">' + svg("info", 13) + " Unverified Record</span>";
+    }
+    return '<span class="badge">' + svg("info", 13) + " Reference Record</span>";
   }
 
-  function renderColleges(colleges) {
+  function isVerifiedStatus(status) {
+    return status === "institutional_reference" || status === "portal_reference" || status === "verified_portal";
+  }
+
+  function renderColleges(colleges, paginationMeta) {
     var esc = window.PATHMATE.escapeHtml;
     var inr = window.PATHMATE.formatINR;
     var svg = window.PATHMATE.svgIcon;
+    var rawQ = searchInput ? searchInput.value.trim() : "";
 
     if (!colleges.length) {
       grid.innerHTML = "";
-      directorySearch.filter();
+      renderPagination(paginationMeta);
+      updateCountAndEmpty(0, rawQ);
       return;
     }
 
@@ -111,6 +136,9 @@ document.addEventListener("DOMContentLoaded", function () {
       .map(function (c) {
         var coursesPreview = (c.courses || []).slice(0, 3).join(", ");
         var searchBlob = esc(buildCollegeSearchText(c));
+        var dateLabel = isVerifiedStatus(c.verification_status)
+          ? "Verified: " + esc(c.last_verified_at)
+          : "Verification pending";
         return (
           '<article class="glass-panel glass-panel-interactive card" data-college-search="' + searchBlob + '">' +
           '<div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">' +
@@ -127,14 +155,16 @@ document.addEventListener("DOMContentLoaded", function () {
           badgeHtml(c.verification_status) +
           "</div>" +
           '<div class="card-actions">' +
-          '<span style="font-size:0.78rem;color:var(--text-muted);">Verified: ' + esc(c.last_verified_at) + "</span>" +
+          '<span style="font-size:0.78rem;color:var(--text-muted);">' + dateLabel + "</span>" +
           '<button type="button" class="btn btn-primary btn-sm js-open-college-modal" data-detail-url="/api/colleges/' + encodeURIComponent(c.slug) + '">View Details</button>' +
           "</div>" +
           "</article>"
         );
       })
       .join("");
-    directorySearch.filter();
+    renderPagination(paginationMeta);
+    var totalShown = paginationMeta && typeof paginationMeta.total === "number" ? paginationMeta.total : colleges.length;
+    updateCountAndEmpty(totalShown, rawQ);
   }
 
   function toggleCollegeSave(collegeId, url) {
@@ -153,11 +183,14 @@ document.addEventListener("DOMContentLoaded", function () {
       activeCollege = c;
       var esc = window.PATHMATE.escapeHtml;
       var inr = window.PATHMATE.formatINR;
+      var modalStatusLabel = isVerifiedStatus(c.verification_status)
+        ? "Verified: " + c.last_verified_at
+        : "Unverified Record";
 
       document.getElementById("college-modal-type").textContent = c.college_type + " · Rating " + Number(c.rating).toFixed(1) + "/5";
       document.getElementById("college-modal-title").textContent = c.name;
-      document.getElementById("college-modal-source").textContent = "Source: " + c.source + " · Verified: " + c.last_verified_at;
-      document.getElementById("college-modal-website").href = c.official_website;
+      document.getElementById("college-modal-source").textContent = "Source: " + c.source + " · " + modalStatusLabel;
+      document.getElementById("college-modal-website").href = window.PATHMATE.safeHttpUrl(c.official_website);
       window.PATHMATE.syncModalSaveButton(modalSaveBtn, Boolean(c.is_saved), "College");
 
       var coursesHtml = (c.courses || [])
@@ -172,11 +205,10 @@ document.addEventListener("DOMContentLoaded", function () {
         '<div class="modal-stat"><div class="modal-stat-label">Approximate Annual Fee</div><div class="modal-stat-value">' + inr(c.annual_fee_min) + " – " + inr(c.annual_fee_max) + "</div></div>" +
         '<div class="modal-stat"><div class="modal-stat-label">PATHMATE Rating</div><div class="modal-stat-value">' + Number(c.rating).toFixed(1) + " / 5.0</div></div>" +
         '<div class="modal-stat"><div class="modal-stat-label">Verification Status</div><div class="modal-stat-value">' + badgeHtml(c.verification_status) + "</div></div>" +
-        '<div class="modal-stat"><div class="modal-stat-label">Source Reference</div><div class="modal-stat-value"><a href="' + esc(c.source_url || c.official_website) + '" target="_blank" rel="noopener noreferrer">' + esc(c.source) + "</a></div></div>" +
+        '<div class="modal-stat"><div class="modal-stat-label">Source Reference</div><div class="modal-stat-value"><a href="' + esc(window.PATHMATE.safeHttpUrl(c.source_url || c.official_website)) + '" target="_blank" rel="noopener noreferrer">' + esc(c.source) + "</a></div></div>" +
         "</div>" +
         '<div style="margin-bottom:1rem;"><strong>Admission Requirements:</strong><p style="margin:0.3rem 0 0;">' + esc(c.admission_requirements) + "</p></div>" +
-        '<div style="margin-bottom:1rem;"><strong>Courses Offered:</strong><div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-top:0.45rem;">' + coursesHtml + "</div></div>" +
-        '<div class="disclaimer-box"><div><strong>Note:</strong> Fees, admission rules, and ratings are approximate reference figures. Verify directly on the official website.</div></div>';
+        '<div><strong>Courses Offered:</strong><div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-top:0.45rem;">' + coursesHtml + "</div></div>";
 
       window.PATHMATE.openModal("college-modal");
     } catch (err) {
@@ -480,26 +512,82 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  async function runSearch() {
+  async function runSearch(targetPage) {
     var formData = new FormData(form);
     var params = new URLSearchParams();
     formData.forEach(function (val, key) {
       if (String(val).trim()) params.append(key, String(val).trim());
     });
+    var qVal = searchInput ? searchInput.value.trim() : "";
+    if (qVal) params.set("q", qVal);
+    currentPage = Math.max(1, targetPage || 1);
+    params.set("page", String(currentPage));
+    params.set("per_page", String(perPage));
+
+    var seq = (searchRequestSeq += 1);
+    if (emptyEl) emptyEl.style.display = "none";
+    if (grid) {
+      grid.innerHTML = window.PATHMATE.skeletonCardsHtml(6);
+    }
+
     try {
       var res = await window.PATHMATE.apiFetch(
         form.getAttribute("data-search-url") + "?" + params.toString()
       );
-      renderColleges(res.colleges || []);
+      if (seq !== searchRequestSeq) return;
+      renderColleges(res.colleges || [], res.pagination || null);
     } catch (err) {
+      if (seq !== searchRequestSeq) return;
+      if (grid) grid.innerHTML = "";
       window.PATHMATE.showToast(err.message || "College search failed.", "error");
     }
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener("input", function () {
+      var raw = searchInput.value.trim();
+      if (searchClearBtn) searchClearBtn.style.display = raw.length ? "grid" : "none";
+      if (searchTimer) clearTimeout(searchTimer);
+      searchTimer = setTimeout(function () {
+        runSearch(1);
+      }, 200);
+    });
+    searchInput.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && searchInput.value.trim()) {
+        e.preventDefault();
+        searchInput.value = "";
+        if (searchClearBtn) searchClearBtn.style.display = "none";
+        runSearch(1);
+      }
+    });
+  }
+
+  if (searchClearBtn && searchInput) {
+    searchClearBtn.addEventListener("click", function () {
+      searchInput.value = "";
+      searchClearBtn.style.display = "none";
+      searchInput.focus();
+      runSearch(1);
+    });
+  }
+
+  if (paginationEl) {
+    paginationEl.addEventListener("click", function (e) {
+      var btn = e.target.closest(".js-page-btn");
+      if (!btn || btn.disabled) return;
+      var pageNum = Number(btn.getAttribute("data-page"));
+      if (pageNum >= 1) {
+        runSearch(pageNum);
+        var toolbar = document.querySelector(".directory-toolbar");
+        if (toolbar) toolbar.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
   }
 
   if (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      runSearch();
+      runSearch(1);
     });
   }
 
@@ -507,9 +595,19 @@ document.addEventListener("DOMContentLoaded", function () {
     resetBtn.addEventListener("click", function () {
       form.reset();
       if (cityInput) cityInput.value = "";
+      if (searchInput) searchInput.value = "";
+      if (searchClearBtn) searchClearBtn.style.display = "none";
       syncDistrictTriggerState();
-      directorySearch.reset(false);
-      runSearch();
+      runSearch(1);
     });
+  }
+
+  var urlInitParams = new URLSearchParams(window.location.search || "");
+  if (urlInitParams.get("open") === "district" && stateSelect) {
+    if (stateSelect.value) {
+      openDistrictModal(stateSelect.value);
+    } else if (window.PATHMATE && window.PATHMATE.CustomSelectModal) {
+      window.PATHMATE.CustomSelectModal.openForSelect(stateSelect);
+    }
   }
 });

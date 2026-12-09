@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+{% from "components/ui_macros.html" import empty_state %}
+{% set nav_mode = 'subpage' %}
+{% block title %}Saved Information — PATHMATE{% endblock %}
+
+{% block content %}
+{% set current_tab = active_tab|default('all') %}
+{% set total_saved = (saved_colleges|length) + (saved_scholarships|length) + (saved_careers|length) %}
+<section class="section-compact saved-workspace">
+  <div class="container">
+    <div class="section-header saved-header">
+      <div>
+        <span class="eyebrow">{{ icon('bookmark', 14) }} Personal Shortlists</span>
+        <h1 class="section-title">Saved Information</h1>
+        <p class="section-subtitle">
+          Manage your bookmarked colleges, scholarships, and career paths in one place.
+        </p>
+      </div>
+      <div class="saved-header-actions">
+        <a href="{{ url_for('colleges.index') }}" class="btn btn-secondary btn-sm">{{ icon('school', 15) }} Find Colleges</a>
+        <a href="{{ url_for('scholarships.index') }}" class="btn btn-secondary btn-sm">{{ icon('award', 15) }} Find Scholarships</a>
+        <a href="{{ url_for('explore.index') }}" class="btn btn-secondary btn-sm">{{ icon('binoculars', 15) }} Explore Careers</a>
+      </div>
+    </div>
+
+    <!-- Toolbar: Section Tabs & Search -->
+    <div class="saved-toolbar">
+      <div class="profile-tabs saved-tabs" role="tablist" aria-label="Saved categories">
+        <button type="button" class="btn btn-secondary btn-sm saved-tab-btn {{ 'is-active' if current_tab == 'all' }}" data-saved-tab="all">
+          {{ icon('layers', 15) }} All (<span data-saved-count="all">{{ total_saved }}</span>)
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm saved-tab-btn {{ 'is-active' if current_tab == 'colleges' }}" data-saved-tab="colleges">
+          {{ icon('school', 15) }} Saved Colleges (<span data-saved-count="colleges">{{ saved_colleges|length }}</span>)
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm saved-tab-btn {{ 'is-active' if current_tab == 'scholarships' }}" data-saved-tab="scholarships">
+          {{ icon('award', 15) }} Saved Scholarships (<span data-saved-count="scholarships">{{ saved_scholarships|length }}</span>)
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm saved-tab-btn {{ 'is-active' if current_tab == 'careers' }}" data-saved-tab="careers">
+          {{ icon('bookmark', 15) }} Saved Careers (<span data-saved-count="careers">{{ saved_careers|length }}</span>)
+        </button>
+      </div>
+
+      <div class="directory-search-wrap saved-search-wrap">
+        <label for="saved-search-input" class="sr-only">Search saved items</label>
+        {{ icon('search', 16) }}
+        <input
+          type="search"
+          id="saved-search-input"
+          class="form-control directory-search-input"
+          placeholder="Filter saved colleges, scholarships, or careers"
+          autocomplete="off"
+        >
+        <button
+          type="button"
+          id="saved-search-clear"
+          class="btn btn-ghost btn-sm directory-search-clear"
+          aria-label="Clear saved items search"
+          style="display:none;"
+        >
+          {{ icon('x', 15) }}
+        </button>
+      </div>
+    </div>
+
+    <div id="saved-search-empty" class="empty-state" style="display:none;margin-bottom:1.5rem;">
+      <div class="empty-state-icon">{{ icon('search', 24) }}</div>
+      <h3>No matching saved items</h3>
+      <p>Try a different keyword or clear the filter box above.</p>
+    </div>
+
+    <!-- Section 1: Saved Colleges -->
+    <div class="saved-section {{ 'is-hidden' if current_tab not in ('all', 'colleges') }}" data-saved-section="colleges">
+      <div class="saved-section-head">
+        <h2 class="saved-section-title">{{ icon('school', 18) }} Saved Colleges</h2>
+      </div>
+      {% if saved_colleges %}
+        <div class="grid grid-3 profile-saved-grid">
+          {% for col_item in saved_colleges %}
+            {% set c = col_item.college %}
+            <article class="glass-panel glass-panel-interactive card profile-saved-card" data-saved-card data-saved-group="colleges" data-saved-search="{{ (c.name ~ ' ' ~ c.location ~ ' ' ~ c.college_type ~ ' ' ~ (c.courses_json or [])|join(' '))|lower }}">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
+                <span class="badge profile-saved-badge">{{ c.college_type }}</span>
+                <span class="rating-pill">{{ icon('star', 13) }} {{ "%.1f"|format(c.rating) }}</span>
+              </div>
+              <h3 class="card-title">{{ c.name }}</h3>
+              <p class="card-desc">{{ c.location }} &middot; Approx {{ c.annual_fee_min|inr }} – {{ c.annual_fee_max|inr }}/yr</p>
+              <div class="card-actions">
+                <a href="{{ c.official_website }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Website {{ icon('external-link', 13) }}</a>
+                <button type="button" class="btn btn-danger btn-sm js-remove-saved" data-remove-url="{{ url_for('profile.remove_saved_college', college_id=c.id) }}">
+                  {{ icon('trash-2', 14) }} Remove
+                </button>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      {% else %}
+        {{ empty_state('No Saved Colleges', 'Bookmark colleges from Find College to compare fees, locations, and courses here.', 'school', url_for('colleges.index'), 'Browse Colleges') }}
+      {% endif %}
+    </div>
+
+    <!-- Section 2: Saved Scholarships -->
+    <div class="saved-section {{ 'is-hidden' if current_tab not in ('all', 'scholarships') }}" data-saved-section="scholarships">
+      <div class="saved-section-head">
+        <h2 class="saved-section-title">{{ icon('award', 18) }} Saved Scholarships</h2>
+      </div>
+      {% if saved_scholarships %}
+        <div class="grid grid-2 profile-saved-grid">
+          {% for sch_item in saved_scholarships %}
+            {% set s = sch_item.scholarship %}
+            <article class="glass-panel glass-panel-interactive card profile-saved-card" data-saved-card data-saved-group="scholarships" data-saved-search="{{ (s.name ~ ' ' ~ s.provider ~ ' ' ~ s.award_summary ~ ' ' ~ s.deadline)|lower }}">
+              <span class="badge badge-accent profile-saved-badge">{{ s.provider }}</span>
+              <h3 class="card-title">{{ s.name }}</h3>
+              <p class="card-desc">{{ s.award_summary }} &middot; Deadline: {{ s.deadline }}</p>
+              <div class="card-actions">
+                <a href="{{ s.official_application_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Official Portal {{ icon('external-link', 13) }}</a>
+                <button type="button" class="btn btn-danger btn-sm js-remove-saved" data-remove-url="{{ url_for('profile.remove_saved_scholarship', scholarship_id=s.id) }}">
+                  {{ icon('trash-2', 14) }} Remove
+                </button>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      {% else %}
+        {{ empty_state('No Saved Scholarships', 'Save matching schemes from Scholarship Finder to track required documents and deadlines.', 'award', url_for('scholarships.index'), 'Explore Scholarships') }}
+      {% endif %}
+    </div>
+
+    <!-- Section 3: Saved Careers -->
+    <div class="saved-section {{ 'is-hidden' if current_tab not in ('all', 'careers') }}" data-saved-section="careers">
+      <div class="saved-section-head">
+        <h2 class="saved-section-title">{{ icon('bookmark', 18) }} Saved Careers</h2>
+      </div>
+      {% if saved_careers %}
+        <div class="grid grid-3 profile-saved-grid">
+          {% for sc in saved_careers %}
+            {% set cr = sc.career %}
+            <article class="glass-panel glass-panel-interactive card profile-saved-card" data-saved-card data-saved-group="careers" data-saved-search="{{ (cr.title ~ ' ' ~ cr.sector.name ~ ' ' ~ (cr.skills_json or [])|join(' '))|lower }}">
+              <span class="badge badge-accent profile-saved-badge">{{ cr.sector.name }}</span>
+              <h3 class="card-title">{{ cr.title }}</h3>
+              <p class="card-desc">Entry Salary: {{ cr.entry_salary_min|lpa }} – {{ cr.entry_salary_max|lpa }}</p>
+              <div class="card-actions">
+                <a href="{{ url_for('explore.sector_detail', slug=cr.sector.slug, career=cr.slug) }}#career-{{ cr.slug }}" class="btn btn-secondary btn-sm">Open {{ icon('arrow-right', 13) }}</a>
+                <button type="button" class="btn btn-danger btn-sm js-remove-saved" data-remove-url="{{ url_for('profile.remove_saved_career', career_id=cr.id) }}">
+                  {{ icon('trash-2', 14) }} Remove
+                </button>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      {% else %}
+        {{ empty_state('No Saved Careers', 'Bookmark careers inside any Career Sector page to review roadmaps and salaries here.', 'bookmark', url_for('explore.index'), 'Explore Sectors') }}
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script defer data-page-script="1" src="{{ url_for('static', filename='js/profile.js', v='20261209m') }}"></script>
+{% endblock %}

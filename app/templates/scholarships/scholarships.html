@@ -1,5 +1,4 @@
 {% extends "base.html" %}
-{% from "components/disclaimer.html" import render_disclaimer %}
 {% from "components/ui_macros.html" import verification_badge %}
 {% set nav_mode = 'subpage' %}
 {% block title %}Scholarship Finder — PATHMATE{% endblock %}
@@ -146,7 +145,7 @@
     </form>
 
     <div class="directory-toolbar">
-      <h2 class="directory-title">Scholarships (<span id="scholarship-count">{{ scholarships|length }}</span>)</h2>
+      <h2 class="directory-title">Scholarships (<span id="scholarship-count">{{ pagination.total }}</span>)</h2>
       <div class="directory-search-wrap">
         <label for="scholarship-search-input" class="sr-only">Search scholarships</label>
         {{ icon('search', 17) }}
@@ -155,6 +154,7 @@
           id="scholarship-search-input"
           class="form-control directory-search-input"
           placeholder="Search scholarships, providers, or eligibility"
+          value="{{ initial_query|default('') }}"
           autocomplete="off"
         >
         <button
@@ -162,14 +162,14 @@
           id="scholarship-search-clear"
           class="btn btn-ghost btn-sm directory-search-clear"
           aria-label="Clear search"
-          style="display:none;"
+          style="display: {{ 'grid' if initial_query else 'none' }};"
         >
           {{ icon('x', 15) }}
         </button>
       </div>
     </div>
 
-    <div id="scholarships-grid" class="grid grid-2">
+    <div id="scholarships-grid" class="grid grid-2 reveal reveal-stagger">
       {% for item in scholarships %}
         {% set is_saved = item.id in saved_scholarship_ids %}
         {% set elig = item.eligibility_json or {} %}
@@ -233,14 +233,26 @@
       {% endfor %}
     </div>
 
-    <div id="scholarships-empty" class="empty-state" style="display:none;margin-top:1.5rem;">
+    <div
+      id="scholarships-pagination"
+      class="pm-pagination"
+      data-total="{{ pagination.total }}"
+      data-page="{{ pagination.page }}"
+      data-per-page="{{ pagination.per_page }}"
+      data-total-pages="{{ pagination.total_pages }}"
+      aria-label="Scholarships pagination"
+    >
+      {% if pagination.total_pages > 1 %}
+        <button type="button" class="btn btn-secondary btn-sm js-sch-page-btn" data-page="{{ pagination.page - 1 }}" {% if not pagination.has_prev %}disabled{% endif %}>Previous</button>
+        <span class="pm-pagination-info">Page {{ pagination.page }} of {{ pagination.total_pages }} ({{ pagination.total }} total)</span>
+        <button type="button" class="btn btn-secondary btn-sm js-sch-page-btn" data-page="{{ pagination.page + 1 }}" {% if not pagination.has_next %}disabled{% endif %}>Next</button>
+      {% endif %}
+    </div>
+
+    <div id="scholarships-empty" class="empty-state" style="display:{{ 'block' if not scholarships else 'none' }};margin-top:1.5rem;">
       <div class="empty-state-icon">{{ icon('award', 24) }}</div>
       <h3 id="scholarships-empty-title">No scholarships found</h3>
       <p id="scholarships-empty-text">No scholarships matched your search. Try another scholarship name, provider, category, or eligibility keyword.</p>
-    </div>
-
-    <div style="margin-top:2.25rem;">
-      {{ render_disclaimer("PATHMATE identifies potential eligibility based on general scheme criteria and does not award scholarships or confirm final eligibility. Always verify official guidelines, income ceilings, and deadlines on the official portal.") }}
     </div>
   </div>
 </section>
@@ -273,5 +285,5 @@
 {% endblock %}
 
 {% block extra_js %}
-<script src="{{ url_for('static', filename='js/scholarships.js') }}"></script>
+<script defer data-page-script="1" src="{{ url_for('static', filename='js/scholarships.js', v='20261209l') }}"></script>
 {% endblock %}

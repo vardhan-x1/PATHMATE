@@ -10,6 +10,7 @@ class SavedCareer(db.Model):
     __tablename__ = "saved_careers"
     __table_args__ = (
         db.UniqueConstraint("user_id", "career_id", name="uq_saved_careers_user_career"),
+        db.Index("ix_saved_careers_user_created", "user_id", "created_at"),
     )
 
     id = db.Column(db.Integer, primary_key=True)
@@ -29,6 +30,7 @@ class SavedCollege(db.Model):
     __tablename__ = "saved_colleges"
     __table_args__ = (
         db.UniqueConstraint("user_id", "college_id", name="uq_saved_colleges_user_college"),
+        db.Index("ix_saved_colleges_user_created", "user_id", "created_at"),
     )
 
     id = db.Column(db.Integer, primary_key=True)
@@ -50,6 +52,7 @@ class SavedScholarship(db.Model):
         db.UniqueConstraint(
             "user_id", "scholarship_id", name="uq_saved_scholarships_user_scholarship"
         ),
+        db.Index("ix_saved_scholarships_user_created", "user_id", "created_at"),
     )
 
     id = db.Column(db.Integer, primary_key=True)

@@ -1,5 +1,4 @@
 {% extends "base.html" %}
-{% from "components/disclaimer.html" import render_disclaimer %}
 {% set nav_mode = 'subpage' %}
 {% block title %}Interest Questionnaire — PATHMATE{% endblock %}
 
@@ -189,15 +188,11 @@
           </article>
         {% endfor %}
       </div>
-
-      <div style="margin-top:1.5rem;">
-        {{ render_disclaimer("Interest matching scores reflect weighted alignment with your stated preferences, not aptitude testing or guaranteed career success.") }}
-      </div>
     </div>
   </div>
 </section>
 {% endblock %}
 
 {% block extra_js %}
-<script src="{{ url_for('static', filename='js/interests.js') }}"></script>
+<script defer data-page-script="1" src="{{ url_for('static', filename='js/interests.js', v='20261209l') }}"></script>
 {% endblock %}

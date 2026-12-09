@@ -1,0 +1,579 @@
+{% extends "base.html" %}
+{% set nav_mode = 'subpage' if current_user.is_authenticated else 'public' %}
+{% block title %}Documentation — PATHMATE{% endblock %}
+{% block meta_description %}Complete PATHMATE documentation covering platform features, step-by-step user guide, Orbit AI, authentication, FAQs, privacy, security, limitations, and troubleshooting.{% endblock %}
+
+{% block content %}
+<section class="section-compact doc-workspace">
+  <div class="container doc-container">
+    <!-- Page Header -->
+    <header class="section-header doc-header reveal">
+      <span class="eyebrow">{{ icon('book-open-check', 14) }} Platform Reference &amp; Knowledge Base</span>
+      <h1 class="section-title doc-page-title">PATHMATE Documentation</h1>
+      <p class="section-subtitle doc-subtitle">
+        Complete guide to exploring career sectors, matching interests, discovering colleges and scholarships, using Orbit AI, managing your account, and reviewing frequently asked questions.
+      </p>
+      <div class="doc-stat-strip" aria-label="Platform scope summary">
+        <span class="badge badge-accent">{{ icon('compass', 13) }} {{ total_sectors }} Career Sectors</span>
+        <span class="badge badge-accent">{{ icon('route', 13) }} {{ total_careers }}+ Career Paths</span>
+        <span class="badge badge-accent">{{ icon('school', 13) }} {{ total_colleges }} Colleges</span>
+        <span class="badge badge-accent">{{ icon('award', 13) }} {{ total_scholarships }} Scholarships</span>
+        <span class="badge badge-accent">{{ icon('circle-help', 13) }} {{ total_faqs }} FAQs</span>
+      </div>
+    </header>
+
+    <!-- Mobile / Tablet Quick Jump Navigation -->
+    <nav class="doc-mobile-toc" aria-label="Documentation sections">
+      <a href="#doc-overview" class="doc-toc-pill is-active" data-doc-nav="doc-overview">Overview</a>
+      <a href="#doc-features" class="doc-toc-pill" data-doc-nav="doc-features">Features</a>
+      <a href="#doc-user-guide" class="doc-toc-pill" data-doc-nav="doc-user-guide">User Guide</a>
+      <a href="#doc-orbit-ai" class="doc-toc-pill" data-doc-nav="doc-orbit-ai">Orbit AI</a>
+      <a href="#doc-account-auth" class="doc-toc-pill" data-doc-nav="doc-account-auth">Account &amp; Auth</a>
+      <a href="#doc-faqs" class="doc-toc-pill" data-doc-nav="doc-faqs">FAQs</a>
+      <a href="#doc-limitations" class="doc-toc-pill" data-doc-nav="doc-limitations">Limitations</a>
+      <a href="#doc-privacy-security" class="doc-toc-pill" data-doc-nav="doc-privacy-security">Privacy &amp; Security</a>
+      <a href="#doc-troubleshooting" class="doc-toc-pill" data-doc-nav="doc-troubleshooting">Troubleshooting</a>
+      <a href="#doc-contact-support" class="doc-toc-pill" data-doc-nav="doc-contact-support">Contact</a>
+    </nav>
+
+    <div class="doc-layout">
+      <!-- Sticky Sidebar Navigation (Desktop) -->
+      <aside class="glass-panel doc-sidebar" aria-label="Documentation table of contents">
+        <div class="doc-sidebar-title">On This Page</div>
+        <nav class="doc-nav-list">
+          <a href="#doc-overview" class="doc-nav-link is-active" data-doc-nav="doc-overview">{{ icon('layers', 15) }} Overview</a>
+          <a href="#doc-features" class="doc-nav-link" data-doc-nav="doc-features">{{ icon('telescope', 15) }} Features</a>
+          <a href="#doc-user-guide" class="doc-nav-link" data-doc-nav="doc-user-guide">{{ icon('route', 15) }} Complete User Guide</a>
+          <a href="#doc-orbit-ai" class="doc-nav-link" data-doc-nav="doc-orbit-ai">{{ icon('orbit', 15) }} Orbit AI Documentation</a>
+          <a href="#doc-account-auth" class="doc-nav-link" data-doc-nav="doc-account-auth">{{ icon('lock-keyhole', 15) }} Account &amp; Authentication</a>
+          <a href="#doc-faqs" class="doc-nav-link" data-doc-nav="doc-faqs">{{ icon('circle-help', 15) }} FAQs ({{ total_faqs }})</a>
+          <a href="#doc-limitations" class="doc-nav-link" data-doc-nav="doc-limitations">{{ icon('info', 15) }} Warnings &amp; Limitations</a>
+          <a href="#doc-privacy-security" class="doc-nav-link" data-doc-nav="doc-privacy-security">{{ icon('shield-check', 15) }} Privacy &amp; Security</a>
+          <a href="#doc-troubleshooting" class="doc-nav-link" data-doc-nav="doc-troubleshooting">{{ icon('sliders-horizontal', 15) }} Troubleshooting</a>
+          <a href="#doc-contact-support" class="doc-nav-link" data-doc-nav="doc-contact-support">{{ icon('message-circle', 15) }} Contact &amp; Support</a>
+        </nav>
+      </aside>
+
+      <!-- Main Documentation Content -->
+      <div class="doc-main">
+        <!-- 1. Overview -->
+        <section id="doc-overview" class="glass-panel doc-section reveal">
+          <div class="doc-section-head">
+            <span class="doc-section-icon">{{ icon('layers', 18) }}</span>
+            <div>
+              <h2 class="doc-section-title">1. Overview</h2>
+              <p class="doc-section-kicker">What PATHMATE is, who it serves, and how it supports academic planning.</p>
+            </div>
+          </div>
+
+          <div class="doc-prose">
+            <p>
+              <strong>PATHMATE</strong> is a student career discovery and educational guidance web application built with Python and Flask. It combines deterministic career-sector matching, structured career roadmaps, Indian college discovery, rule-based scholarship eligibility checks, personal bookmarking, and a scope-restricted AI mentor (<strong>Orbit AI</strong>) in a single calm workspace.
+            </p>
+          </div>
+
+          <div class="grid grid-2 doc-card-grid">
+            <div class="doc-subcard">
+              <h3>Purpose &amp; Objectives</h3>
+              <ul>
+                <li>Replace scattered career searches with one centralized, structured student workspace.</li>
+                <li>Provide transparent, rule-based interest and scholarship matching with clear reasons rather than black-box guesses.</li>
+                <li>Connect career goals directly to Indian educational qualifications, colleges, fees, and funding options.</li>
+              </ul>
+            </div>
+            <div class="doc-subcard">
+              <h3>Who Can Use PATHMATE</h3>
+              <ul>
+                <li><strong>School Students (Class 10 &amp; 12):</strong> Exploring streams (MPC, BiPC, MEC, CEC) and post-school degree tracks.</li>
+                <li><strong>Diploma / Polytechnic Students:</strong> Exploring lateral-entry B.Tech pathways, skills, and diploma scholarships.</li>
+                <li><strong>Undergraduate &amp; Postgraduate Students:</strong> Comparing specializations, certifications, and career roadmaps.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="doc-callout">
+            {{ icon('compass', 18) }}
+            <div>
+              <strong>How PATHMATE Helps Students Explore Opportunities:</strong>
+              Start by identifying matching career sectors through the 4-step Interest Questionnaire, inspect individual career roadmaps and skill checklists, filter colleges by state, district, and annual fee budget, check potential scholarship eligibility, and consult Orbit AI whenever you need study plans or clarification.
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Features -->
+        <section id="doc-features" class="glass-panel doc-section reveal">
+          <div class="doc-section-head">
+            <span class="doc-section-icon">{{ icon('telescope', 18) }}</span>
+            <div>
+              <h2 class="doc-section-title">2. Features</h2>
+              <p class="doc-section-kicker">Every core capability currently implemented in PATHMATE.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-2 doc-card-grid">
+            <article class="doc-subcard">
+              <h3>{{ icon('house', 16) }} Student Dashboard</h3>
+              <p>
+                Signed-in users land on a 5-section workspace (<code>Home</code>, <code>Interests</code>, <code>Explore</code>, <code>Pathway</code>, and <code>Orbit AI</code>) featuring an interactive career-discovery SVG hub, top 6 interest sectors, 6 featured careers with direct sector deep-links, Pathway cards, and an interactive Orbit AI topic preview switcher.
+              </p>
+            </article>
+
+            <article class="doc-subcard">
+              <h3>{{ icon('compass', 16) }} Interest Questionnaire</h3>
+              <p>
+                A 4-step wizard covering Education, Interests, Work Style, and Salary Preferences. Scores all {{ total_sectors }} sectors deterministically (0–100%) using weighted matching across interests (42 pts), subjects (23 + 3 favorite bonus), work environment (14 pts), stress tolerance (9 pts), working hours (6 pts), and salary preferences (3 pts).
+              </p>
+            </article>
+
+            <article class="doc-subcard">
+              <h3>{{ icon('binoculars', 16) }} Career Sectors &amp; Roadmaps</h3>
+              <p>
+                Browse {{ total_sectors }} career sectors and {{ total_careers }}+ career paths. Sector pages provide estimated demand, automation exposure, opportunities, and stability ratings (1.0–5.0), live keyword search, stress-level and work-environment filters, and detailed modals with entry/mid-level Indian salary estimates, skills, certifications, and step-by-step roadmaps.
+              </p>
+            </article>
+
+            <article class="doc-subcard">
+              <h3>{{ icon('school', 16) }} College Discovery &amp; District Selection</h3>
+              <p>
+                Filter {{ total_colleges }} listed Indian institutions by Education Level, Sector, Career Path, Preferred Course, State, District, College Type (<code>Government</code>, <code>Autonomous</code>, <code>Private</code>, <code>Deemed</code>), Annual Fee Budget, and Minimum Rating. Includes an interactive State-to-District popup selector with district-to-city alias matching, instant keyword/acronym search, and detail modals.
+              </p>
+            </article>
+
+            <article class="doc-subcard">
+              <h3>{{ icon('award', 16) }} Scholarship Finder</h3>
+              <p>
+                Evaluate {{ total_scholarships }} scholarship schemes against your education level, course/stream, year of study, state, institution type, previous exam percentage, family income, assistance needed, and optional category/gender/PwD criteria. Displays matched reasons, missing/unconfirmed fields, typical required documents, deadlines, and official portal links.
+              </p>
+            </article>
+
+            <article class="doc-subcard">
+              <h3>{{ icon('bookmark', 16) }} Saved Information &amp; Account Settings</h3>
+              <p>
+                Bookmark careers, colleges, and scholarships directly from cards or detail modals. Manage your bookmarked items under <strong>Saved Information</strong> (with category tabs and search) and manage academic details, theme preferences, questionnaire history, password updates, and OTP-verified email changes under <strong>Account Settings</strong> from the top-right avatar menu.
+              </p>
+            </article>
+
+            <article class="doc-subcard">
+              <h3>{{ icon('orbit', 16) }} Orbit AI Workspace</h3>
+              <p>
+                Multi-session career and educational chat interface with real-time Server-Sent Events (SSE) streaming, safe Markdown formatting (headings, lists, tables, code blocks, links), starter prompts, individual and bulk session deletion, and database-grounded context.
+              </p>
+            </article>
+
+            <article class="doc-subcard">
+              <h3>{{ icon('sliders-horizontal', 16) }} Search, Theme &amp; Accessibility</h3>
+              <p>
+                Instant client-side directory search on Colleges, Scholarships, Sectors, and FAQs; Dark &amp; Light theme toggle persisted in browser storage; searchable popup selection modal across dropdowns; responsive mobile drawer; and full <code>prefers-reduced-motion</code> support.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <!-- 3. Complete User Guide -->
+        <section id="doc-user-guide" class="glass-panel doc-section reveal">
+          <div class="doc-section-head">
+            <span class="doc-section-icon">{{ icon('route', 18) }}</span>
+            <div>
+              <h2 class="doc-section-title">3. Complete User Guide</h2>
+              <p class="doc-section-kicker">Step-by-step walkthrough for every major feature on PATHMATE.</p>
+            </div>
+          </div>
+
+          <ol class="doc-steps-list">
+            <li>
+              <div class="doc-step-num">01</div>
+              <div class="doc-step-body">
+                <h3>Create &amp; Verify Your Account</h3>
+                <p>Open <strong>Login</strong> from the landing page and switch to <strong>Register</strong>. Enter a username (2–64 characters) and your email address, then click <strong>Send OTP</strong>. Enter the 6-digit verification code sent to your inbox within 10 minutes, choose a strong password (at least 8 characters with letters and numbers), and submit.</p>
+              </div>
+            </li>
+            <li>
+              <div class="doc-step-num">02</div>
+              <div class="doc-step-body">
+                <h3>Take the Interest Questionnaire</h3>
+                <p>From the Dashboard, click <strong>Find Your Path</strong> or navigate to <strong>Careers</strong>. Complete all 4 steps (Education, Interests, Work Style, and Salary Preferences) and click <strong>Calculate Matches</strong>. Review your ranked sector percentages and click <strong>Explore Sector</strong> on any match. Your responses and top results are saved automatically to your Account Settings preferences.</p>
+              </div>
+            </li>
+            <li>
+              <div class="doc-step-num">03</div>
+              <div class="doc-step-body">
+                <h3>Explore Sectors, Career Roadmaps &amp; Save Careers</h3>
+                <p>Visit <strong>Explore</strong> to compare all {{ total_sectors }} career sectors. Click a sector to view its careers, filter by <strong>Estimated Stress Level</strong> or <strong>Work Environment</strong>, or type a skill/title in the search box. Click <strong>View Details</strong> on any career card to inspect salary ranges, qualifications, skills, certifications, and its step-by-step roadmap, or click <strong>Save</strong> to bookmark it.</p>
+              </div>
+            </li>
+            <li>
+              <div class="doc-step-num">04</div>
+              <div class="doc-step-body">
+                <h3>Find Colleges Using Filters, State &amp; District Selection</h3>
+                <p>Open <strong>Colleges</strong> from the navbar or Dashboard Pathway section. Combine filters such as Education Level, Sector, Career Path, Preferred Course, College Type, Annual Fee Budget, and Minimum Rating. When you select a <strong>State</strong>, the <strong>District</strong> selector unlocks and opens a searchable popup of districts for that state. Use the live directory search bar to filter visible cards by name, acronym, city, or course, and click <strong>View Details</strong> or <strong>Save</strong>.</p>
+              </div>
+            </li>
+            <li>
+              <div class="doc-step-num">05</div>
+              <div class="doc-step-body">
+                <h3>Check Scholarship Eligibility</h3>
+                <p>Open <strong>Scholarships</strong>, fill in your Student Eligibility Profile (Education Level, Course/Stream, Year of Study, State, College Type, Previous Exam Percentage, Family Income, Assistance Needed, and optional Category/Gender/PwD flags), and click <strong>Check Potential Eligibility</strong>. Review matched reasons and any missing/unconfirmed requirements, open <strong>View Details</strong> for required documents, or click <strong>Show All Schemes</strong> to browse all entries.</p>
+              </div>
+            </li>
+            <li>
+              <div class="doc-step-num">06</div>
+              <div class="doc-step-body">
+                <h3>Consult Orbit AI &amp; Manage Saved Info &amp; Settings</h3>
+                <p>Open <strong>Orbit AI</strong> to start a new chat or click a starter prompt. Switch between saved sessions in the chat sidebar, clear the active chat, or delete threads anytime. Click your avatar in the top-right navbar to open the floating menu for <strong>Account Settings</strong> (academic profile, theme, password, email verification) or <strong>Saved Information</strong> (saved colleges, scholarships, and careers).</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <!-- 4. Orbit AI Documentation -->
+        <section id="doc-orbit-ai" class="glass-panel doc-section reveal">
+          <div class="doc-section-head">
+            <span class="doc-section-icon">{{ icon('orbit', 18) }}</span>
+            <div>
+              <h2 class="doc-section-title">4. Orbit AI Documentation</h2>
+              <p class="doc-section-kicker">How Orbit AI works, what it supports, and its built-in boundaries.</p>
+            </div>
+          </div>
+
+          <div class="doc-prose">
+            <p>
+              <strong>Orbit AI</strong> is PATHMATE's career and education guidance assistant. When you send a message, the backend extracts relevant keywords from your prompt (and immediate conversation context) to retrieve matching records from PATHMATE's sectors, careers, colleges, and scholarships database, grounding the AI response in real platform data.
+            </p>
+          </div>
+
+          <div class="grid grid-2 doc-card-grid">
+            <div class="doc-subcard">
+              <h3>How to Interact With Orbit AI</h3>
+              <ul>
+                <li>Type a question up to <strong>1,500 characters</strong> and press <strong>Enter</strong> to send (<strong>Shift+Enter</strong> inserts a newline), or click any starter card.</li>
+                <li>Responses adapt automatically across <strong>casual</strong> (short greetings/identity), <strong>standard</strong> (concise 1–3 sentence or structured answers), and <strong>detailed</strong> (roadmaps, study plans, comparisons) modes.</li>
+                <li>Replies stream progressively via Server-Sent Events (SSE) with automatic fallback to standard JSON requests if streaming is unavailable.</li>
+                <li>Manage threads from the sidebar using <strong>New Chat</strong>, <strong>Clear Chat</strong>, individual thread deletion, or <strong>Delete All</strong>.</li>
+              </ul>
+            </div>
+
+            <div class="doc-subcard">
+              <h3>Capabilities &amp; Limitations</h3>
+              <ul>
+                <li><strong>Supported:</strong> Career roadmaps, skill checklists, certification guidance, diploma vs degree tradeoffs, entrance exam preparation, study plans, interview readiness, and college/scholarship exploration context.</li>
+                <li><strong>Topic Scope:</strong> Strictly career and education focused. Unrelated queries (restaurants, recipes, live sports scores, movies, weather) are declined immediately without calling the external model.</li>
+                <li><strong>Context &amp; Rate Limits:</strong> Uses up to the 6 most recent messages in the active conversation for follow-up context; limited to <strong>15 messages per 60 seconds</strong> per user.</li>
+                <li><strong>Verification Reminder:</strong> AI responses are guidance estimates and may occasionally omit recent cutoff or deadline changes; always confirm official details on institutional portals.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Account & Authentication -->
+        <section id="doc-account-auth" class="glass-panel doc-section reveal">
+          <div class="doc-section-head">
+            <span class="doc-section-icon">{{ icon('lock-keyhole', 18) }}</span>
+            <div>
+              <h2 class="doc-section-title">5. Account &amp; Authentication</h2>
+              <p class="doc-section-kicker">Registration, OTP verification, login, password reset, and profile security.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-2 doc-card-grid">
+            <div class="doc-subcard">
+              <h3>Registration &amp; Email OTP</h3>
+              <ul>
+                <li>Requires a username (2–64 characters), valid email address, 6-digit OTP, and password (minimum 8 characters including at least one letter and one number, max 128 characters).</li>
+                <li>OTPs are delivered via Brevo transactional email API, expire after <strong>10 minutes</strong>, enforce a <strong>60-second resend cooldown</strong>, and lock after <strong>5 incorrect attempts</strong>.</li>
+                <li>Registration automatically initializes your personal student profile record.</li>
+              </ul>
+            </div>
+
+            <div class="doc-subcard">
+              <h3>Login, Password Reset &amp; Email Change</h3>
+              <ul>
+                <li><strong>Login:</strong> Authenticates email and password hash, rotates session state, and validates any redirect target so only internal relative paths are permitted.</li>
+                <li><strong>Forgot / Reset Password:</strong> Uses anti-enumeration responses and sends a single-use, SHA-256 hashed link expiring in <strong>20 minutes</strong>. Resetting or changing your password increments your account <code>session_version</code>, invalidating older sessions and unused reset tokens.</li>
+                <li><strong>Email Change:</strong> From Account Settings &rarr; Change Verified Email, send an OTP to your new email and verify it before your account identifier updates.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="doc-inline-links">
+            <a href="{{ url_for('auth.login') }}" class="btn btn-secondary btn-sm">{{ icon('log-in', 14) }} Login</a>
+            <a href="{{ url_for('auth.register') }}" class="btn btn-secondary btn-sm">{{ icon('user-plus', 14) }} Register</a>
+            <a href="{{ url_for('auth.forgot_password') }}" class="btn btn-secondary btn-sm">{{ icon('key-round', 14) }} Forgot Password</a>
+          </div>
+        </section>
+
+        <!-- 6. FAQs (Complete Migrated 26-Question Accordion) -->
+        <section id="doc-faqs" class="glass-panel doc-section reveal">
+          <div class="doc-section-head">
+            <span class="doc-section-icon">{{ icon('circle-help', 18) }}</span>
+            <div>
+              <h2 class="doc-section-title">6. Frequently Asked Questions (FAQs)</h2>
+              <p class="doc-section-kicker">All {{ total_faqs }} questions and answers across 6 categories, searchable and filterable.</p>
+            </div>
+          </div>
+
+          <!-- Search & Category Controls -->
+          <div class="doc-faq-controls">
+            <div class="faq-search-row">
+              <label for="faq-search-input" class="sr-only">Search FAQs</label>
+              <div class="faq-search-wrap">
+                {{ icon('search', 17) }}
+                <input
+                  type="search"
+                  id="faq-search-input"
+                  class="form-control faq-search-input"
+                  placeholder="Search questions or answers"
+                  autocomplete="off"
+                >
+                <button type="button" id="faq-search-clear" class="btn btn-ghost btn-sm faq-search-clear" aria-label="Clear search" style="display:none;">
+                  {{ icon('x', 15) }}
+                </button>
+              </div>
+              <div class="faq-meta-controls">
+                <span id="faq-result-count" class="badge badge-accent">{{ total_faqs }} Questions</span>
+              </div>
+            </div>
+
+            <nav class="faq-category-nav" aria-label="FAQ categories">
+              <button type="button" class="btn btn-sm faq-cat-pill is-active" data-faq-cat="all">
+                All Categories ({{ total_faqs }})
+              </button>
+              {% for cat in categories %}
+                <button type="button" class="btn btn-sm faq-cat-pill" data-faq-cat="{{ cat.slug }}">
+                  {{ icon(cat.icon, 14) }} {{ cat.label }}
+                </button>
+              {% endfor %}
+            </nav>
+          </div>
+
+          <!-- Categorized FAQ Sections -->
+          <div id="faq-sections" class="faq-sections">
+            {% for cat in categories %}
+              <section class="faq-category-section" data-faq-section="{{ cat.slug }}" aria-labelledby="faq-cat-heading-{{ cat.slug }}">
+                <div class="faq-category-head">
+                  <h3 id="faq-cat-heading-{{ cat.slug }}" class="faq-category-title">
+                    {{ icon(cat.icon, 18) }}
+                    <span>{{ cat.title }}</span>
+                  </h3>
+                  <span class="faq-category-count">{{ cat.questions|length }} items</span>
+                </div>
+
+                <div class="accordion faq-accordion">
+                  {% for item in cat.questions %}
+                    {% set answer_blob = item.answer ~ (' ' ~ (item.bullets|join(' ')) if item.bullets else '') %}
+                    <article
+                      class="glass-panel accordion-item faq-item {% if loop.first and cat.slug == 'general' %}is-open{% endif %}"
+                      data-faq-item
+                      data-faq-category="{{ cat.slug }}"
+                      data-faq-search="{{ (item.num ~ ' ' ~ item.question ~ ' ' ~ answer_blob ~ ' ' ~ cat.title)|lower }}"
+                    >
+                      <button
+                        type="button"
+                        class="accordion-trigger faq-trigger"
+                        aria-expanded="{{ 'true' if (loop.first and cat.slug == 'general') else 'false' }}"
+                        aria-controls="faq-panel-{{ item.num|lower }}"
+                        id="faq-trigger-{{ item.num|lower }}"
+                      >
+                        <span class="faq-trigger-text">
+                          <span class="faq-num-badge">{{ item.num }}</span>
+                          <span class="faq-question-label">{{ item.question }}</span>
+                        </span>
+                        {{ icon('chevron-down', 18) }}
+                      </button>
+                      <div
+                        class="accordion-panel faq-panel"
+                        id="faq-panel-{{ item.num|lower }}"
+                        role="region"
+                        aria-labelledby="faq-trigger-{{ item.num|lower }}"
+                      >
+                        <div class="accordion-panel-inner">
+                          <p class="faq-answer-text">{{ item.answer }}</p>
+                          {% if item.bullets %}
+                            <ul class="faq-answer-list">
+                              {% for bullet in item.bullets %}
+                                <li>{{ bullet }}</li>
+                              {% endfor %}
+                            </ul>
+                          {% endif %}
+                          {% if item.num == 'Q23' %}
+                            <p class="faq-inline-action">
+                              <a href="{{ url_for('main.privacy') }}" class="faq-inline-link">Read Privacy Policy {{ icon('arrow-right', 14) }}</a>
+                            </p>
+                          {% elif item.num == 'Q21' %}
+                            <p class="faq-inline-action">
+                              <a href="{{ url_for('auth.forgot_password') }}" class="faq-inline-link">Go to Forgot Password {{ icon('arrow-right', 14) }}</a>
+                            </p>
+                          {% endif %}
+                        </div>
+                      </div>
+                    </article>
+                  {% endfor %}
+                </div>
+              </section>
+            {% endfor %}
+          </div>
+
+          <div id="faq-empty-state" class="empty-state faq-empty-state" style="display:none;">
+            <div class="empty-state-icon">{{ icon('search', 24) }}</div>
+            <h3>No matching FAQs found</h3>
+            <p>Try searching with simpler keywords or switch back to all categories.</p>
+            <button type="button" id="faq-reset-filters" class="btn btn-secondary btn-sm">Reset Filters</button>
+          </div>
+        </section>
+
+        <!-- 7. Warnings, Limitations & Important Information -->
+        <section id="doc-limitations" class="glass-panel doc-section reveal">
+          <div class="doc-section-head">
+            <span class="doc-section-icon">{{ icon('info', 18) }}</span>
+            <div>
+              <h2 class="doc-section-title">7. Warnings, Limitations &amp; Important Information</h2>
+              <p class="doc-section-kicker">Reference notes on estimates, matching scores, and external verification.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-2 doc-card-grid">
+            <div class="doc-subcard">
+              <h3>Informational Guidance Only</h3>
+              <p>
+                PATHMATE provides educational and career guidance for informational purposes only. It supports student exploration and complements—but does not replace—personalized advice from qualified career counselors, admissions offices, or academic advisors.
+              </p>
+            </div>
+
+            <div class="doc-subcard">
+              <h3>Sector &amp; Career Estimates</h3>
+              <p>
+                Sector ratings (Demand, Automation Exposure, Opportunities, Stability, Overall 1.0–5.0) and career figures (Indian entry/mid-level salary ranges, stress levels, and work timings) are PATHMATE internal rubric estimates and reference records—not official labor-market rankings or guaranteed outcomes.
+              </p>
+            </div>
+
+            <div class="doc-subcard">
+              <h3>Interest Matching Scores</h3>
+              <p>
+                Interest Questionnaire match percentages (0–100%) reflect deterministic weighted alignment with your stated preferences rather than psychological aptitude testing or guaranteed career success.
+              </p>
+            </div>
+
+            <div class="doc-subcard">
+              <h3>Colleges &amp; Admissions</h3>
+              <p>
+                Listed annual fees, admission requirements, and PATHMATE ratings are approximate reference figures. Always confirm official fee structures, seat matrices, cutoff ranks, and accreditation directly on each institution's official website. PATHMATE does not guarantee admission.
+              </p>
+            </div>
+
+            <div class="doc-subcard">
+              <h3>Scholarships &amp; Eligibility</h3>
+              <p>
+                Scholarship Finder identifies potential eligibility from general scheme criteria and highlights missing or unconfirmed items. PATHMATE does not award scholarships or confirm final selection—always verify current cycle deadlines, income ceilings, and official guidelines on the respective scholarship portal.
+              </p>
+            </div>
+
+            <div class="doc-subcard">
+              <h3>Orbit AI Accuracy</h3>
+              <p>
+                AI-generated responses may occasionally contain incomplete or outdated details regarding exam schedules, cutoffs, or policies. Independently verify critical academic, legal, or financial decisions through authoritative official sources.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. Privacy & Security -->
+        <section id="doc-privacy-security" class="glass-panel doc-section reveal">
+          <div class="doc-section-head">
+            <span class="doc-section-icon">{{ icon('shield-check', 18) }}</span>
+            <div>
+              <h2 class="doc-section-title">8. Privacy &amp; Security</h2>
+              <p class="doc-section-kicker">How PATHMATE protects student accounts, sessions, and personal data.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-2 doc-card-grid">
+            <div class="doc-subcard">
+              <h3>Data Protection &amp; Hashing</h3>
+              <ul>
+                <li><strong>Stored Account Data:</strong> Username, verified email, password hash, academic profile fields, questionnaire submissions, saved bookmarks, and private Orbit AI conversations.</li>
+                <li><strong>Cryptographic Hashing:</strong> Passwords and 6-digit OTPs are stored strictly using salted password hashes; password reset tokens are stored as SHA-256 digests.</li>
+                <li><strong>Per-User Isolation:</strong> Private endpoints filter by <code>current_user.id</code> so users cannot view or modify another user's saved items, profile, or Orbit AI threads.</li>
+              </ul>
+            </div>
+
+            <div class="doc-subcard">
+              <h3>Application &amp; Network Safeguards</h3>
+              <ul>
+                <li><strong>CSRF &amp; Cookies:</strong> Flask-WTF CSRF protection on forms and <code>X-CSRFToken</code> API requests; <code>HttpOnly</code> and <code>SameSite=Lax</code> cookies (<code>Secure</code> in production).</li>
+                <li><strong>XSS &amp; Headers:</strong> Strict Content Security Policy (<code>script-src 'self'</code>), <code>X-Frame-Options: SAMEORIGIN</code>, <code>X-Content-Type-Options: nosniff</code>, and <code>bleach</code> sanitization on Orbit AI Markdown.</li>
+                <li><strong>Rate Limiting:</strong> Sliding-window rate limits on login, registration, OTP sending, password resets, email verification, and Orbit AI endpoints.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="doc-inline-links">
+            <a href="{{ url_for('main.privacy') }}" class="btn btn-secondary btn-sm">
+              {{ icon('shield-check', 14) }} Read Full Privacy Policy {{ icon('arrow-right', 14) }}
+            </a>
+          </div>
+        </section>
+
+        <!-- 9. Troubleshooting -->
+        <section id="doc-troubleshooting" class="glass-panel doc-section reveal">
+          <div class="doc-section-head">
+            <span class="doc-section-icon">{{ icon('sliders-horizontal', 18) }}</span>
+            <div>
+              <h2 class="doc-section-title">9. Troubleshooting</h2>
+              <p class="doc-section-kicker">Common issues and how to resolve them.</p>
+            </div>
+          </div>
+
+          <div class="doc-troubleshoot-list">
+            <div class="doc-subcard">
+              <h3>OTP Not Received or Verification Failed</h3>
+              <p>Wait for the 60-second resend cooldown before requesting another code, and check your spam or junk folder. Each OTP expires after 10 minutes and locks after 5 incorrect attempts—click <strong>Send OTP</strong> again to issue a fresh code. If the server reports email delivery unavailable, contact support.</p>
+            </div>
+            <div class="doc-subcard">
+              <h3>Password Reset Link Expired or Invalid</h3>
+              <p>Password reset links are single-use and valid for 20 minutes. If a link has expired or was already used, return to <a href="{{ url_for('auth.forgot_password') }}">Forgot Password</a> to request a new link. Ensure your new password is at least 8 characters and contains both a letter and a number.</p>
+            </div>
+            <div class="doc-subcard">
+              <h3>District Selector Is Disabled in Find College</h3>
+              <p>The District popup stays disabled until a <strong>State</strong> is selected. Choose a State first to unlock the District button. If applying a district returns zero colleges, clear the district selection or widen your annual fee budget and rating filters.</p>
+            </div>
+            <div class="doc-subcard">
+              <h3>Interest Questionnaire Will Not Advance</h3>
+              <p>Step 1 requires both <strong>Current Education Level</strong> and <strong>Current Qualification / Stream</strong>. Step 2 requires at least one selected interest. Step 3 requires <strong>Preferred Working Hours</strong>, <strong>Stress Tolerance</strong>, and at least one <strong>Work Environment</strong>.</p>
+            </div>
+            <div class="doc-subcard">
+              <h3>Orbit AI Refusal, Rate Limit, or Temporary Error</h3>
+              <p>Orbit AI only answers career and education questions (up to 1,500 characters per prompt). If you hit the 15 messages/minute limit or a temporary AI provider timeout, wait briefly and click the <strong>Retry</strong> button in the chat banner.</p>
+            </div>
+            <div class="doc-subcard">
+              <h3>Security Token Expired (HTTP 400) or Too Many Requests (HTTP 429)</h3>
+              <p>If a form tab has been open for over an hour, refresh the page to obtain a fresh CSRF security token and submit again. If you trigger a rate limit (429), wait the displayed cooldown seconds before retrying.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 10. Contact & Support -->
+        <section id="doc-contact-support" class="glass-panel doc-section doc-contact-card reveal">
+          <div class="faq-contact-copy">
+            <span class="eyebrow">{{ icon('message-circle', 14) }} 10. Contact &amp; Support</span>
+            <h2 class="faq-contact-title">Need help from the PATHMATE team?</h2>
+            <p class="faq-contact-desc">
+              Email us for account assistance, broken data reports, or platform feedback. Include your registered email and the page or error message you encountered (never share passwords or OTP codes).
+            </p>
+          </div>
+          <div class="faq-contact-actions">
+            <a href="mailto:{{ support_email }}" class="btn btn-primary">
+              {{ icon('mail', 16) }} {{ support_email }}
+            </a>
+            <a href="{{ url_for('main.privacy') }}" class="btn btn-secondary">
+              {{ icon('shield-check', 16) }} Privacy Policy
+            </a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script defer data-page-script="1" src="{{ url_for('static', filename='js/docs.js', v='20261209l') }}"></script>
+{% endblock %}

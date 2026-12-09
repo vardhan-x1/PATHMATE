@@ -22,13 +22,35 @@ def test_health_and_index_page(client):
     assert "/login" in html
 
 
-def test_faq_and_404(client):
-    faq = client.get("/faq")
-    assert faq.status_code == 200
-    html = faq.data.decode("utf-8")
+def test_documentation_faq_migration_and_404(client):
+    # Old /faq route is removed and returns 404
+    old_faq = client.get("/faq")
+    assert old_faq.status_code == 404
+
+    docs = client.get("/documentation")
+    assert docs.status_code == 200
+    html = docs.data.decode("utf-8")
     assert "pathmate.help@gmail.com" in html
     assert "Orbit AI" in html
     assert 'id="faq-search-input"' in html
+    assert "docs.js" in html
+
+    # All 10 required documentation sections present
+    for section_id in (
+        "doc-overview",
+        "doc-features",
+        "doc-user-guide",
+        "doc-orbit-ai",
+        "doc-account-auth",
+        "doc-faqs",
+        "doc-limitations",
+        "doc-privacy-security",
+        "doc-troubleshooting",
+        "doc-contact-support",
+    ):
+        assert f'id="{section_id}"' in html
+
+    # All 26 migrated FAQs and 6 category headings preserved
     for q_num in range(1, 27):
         assert f"Q{q_num}" in html
     for heading in (
@@ -40,6 +62,11 @@ def test_faq_and_404(client):
         "6. SUPPORT &amp; PLATFORM",
     ):
         assert heading in html
+
+    # Footer links to /documentation instead of /faq
+    index_html = client.get("/").data.decode("utf-8")
+    assert 'href="/documentation"' in index_html
+    assert 'href="/faq"' not in index_html
 
     privacy = client.get("/privacy")
     assert privacy.status_code == 200
@@ -72,8 +99,8 @@ def test_opening_animation_scoped_to_index_and_dashboard(app, client):
     assert "opening-init.js" in landing_html
     assert landing_html.index('id="pm-opening-overlay"') < landing_html.index('<main id="main-content">')
 
-    # Login, register, and FAQ pages do NOT include the opening animation
-    for path in ("/login", "/register", "/faq"):
+    # Login, register, and Documentation pages do NOT include the opening animation
+    for path in ("/login", "/register", "/documentation"):
         html = client.get(path).data.decode("utf-8")
         assert 'id="pm-opening-overlay"' not in html
         assert "opening-init.js" not in html
@@ -89,7 +116,7 @@ def test_opening_animation_scoped_to_index_and_dashboard(app, client):
     assert dash_html.index('id="pm-opening-overlay"') < dash_html.index('<main id="main-content">')
 
     # Other authenticated pages do NOT include the opening animation
-    for path in ("/explore", "/colleges", "/scholarships", "/orbit-ai", "/profile"):
+    for path in ("/explore", "/colleges", "/scholarships", "/orbit-ai", "/account-settings", "/saved"):
         html = client.get(path).data.decode("utf-8")
         assert 'id="pm-opening-overlay"' not in html
         assert "opening-init.js" not in html
@@ -130,23 +157,86 @@ def test_shared_navbar_structure_across_states(app, client):
         assert 'class="navbar-nav"' not in html
         assert "nav-login-btn" in html
         assert 'id="mobile-nav-drawer"' not in html
+        nav_header = html.split("<header", 1)[1].split("</header>", 1)[0]
+        assert "Docs &amp; FAQs" not in nav_header
 
-    # Logged-in states (dashboard, subpages, profile)
+    # Logged-in states (dashboard, subpages, account settings, saved information)
     with app.app_context():
         create_user("NavStudent", "nav@example.com", "Password123!")
     login_user_client(client, "nav@example.com", "Password123!")
 
-    dash = client.get("/dashboard").data.decode("utf-8")
-    assert 'aria-label="Dashboard sections"' in dash
-    assert 'id="mobile-nav-drawer"' in dash
-    assert 'class="avatar-btn' in dash
+    # Removed original /profile page and sidebar/journey progress; /documentation stays 200
+    assert client.get("/profile").status_code == 404
+    assert client.get("/documentation").status_code == 200
 
-    for path in ("/explore", "/colleges", "/scholarships", "/orbit-ai", "/profile"):
+    # Profile popover uses solid opaque background token cleanly without glass blur
+    comp_css = client.get("/static/css/components.css").data.decode("utf-8")
+    assert "background-color: var(--bg-elevated-solid);" in comp_css
+    assert "var(--bg-card)" not in comp_css
+    assert "var(--danger)" not in comp_css
+
+    # Verify Dashboard sections match the 5 navbar anchor IDs
+    dash_html = client.get("/dashboard").data.decode("utf-8")
+    for sec_id in ("home", "interests", "explore", "pathway", "orbit-ai"):
+        assert f'id="{sec_id}"' in dash_html
+
+    # Verify JS assets contain PJAX + scroll-spy section logic
+    core_js = client.get("/static/js/core.js").data.decode("utf-8")
+    nav_js = client.get("/static/js/navigation.js").data.decode("utf-8")
+    dash_js = client.get("/static/js/dashboard.js").data.decode("utf-8")
+    assert "scrollToSection" in core_js
+    assert "handleSameDashboardSection" in nav_js
+    assert "IntersectionObserver" in dash_js
+    assert "_pmDashScrollCleanup" in dash_js
+
+    for path in ("/dashboard", "/explore", "/colleges", "/scholarships", "/interests", "/orbit-ai", "/account-settings", "/saved"):
         html = client.get(path).data.decode("utf-8")
+        assert 'class="brand"' in html
         assert 'class="navbar-nav"' in html
+        assert 'aria-label="Main navigation"' in html
         assert 'id="mobile-nav-drawer"' in html
-        assert "Dashboard</a>" in html
-        assert "Orbit AI</a>" in html
+        assert 'id="pm-sidebar"' not in html
+        assert "Student Journey Progress" not in html
+        assert 'id="pm-profile-trigger"' in html
+        assert 'id="pm-profile-popover"' in html
+        assert "<span>Account Settings</span>" in html
+        assert "<span>Saved Information</span>" in html
+        assert "Log Out" in html
+
+        nav_header = html.split("<header", 1)[1].split("</header>", 1)[0]
+        nav_section = nav_header.split('<nav class="navbar-nav"', 1)[1].split("</nav>", 1)[0]
+        drawer = html.split('id="mobile-nav-drawer"', 1)[1].split("</div>", 1)[0]
+
+        expected_sections = (
+            ("home", "Home"),
+            ("interests", "Interest"),
+            ("explore", "Explore"),
+            ("pathway", "Pathway"),
+            ("orbit-ai", "Orbit AI"),
+        )
+        assert nav_section.count("<a ") == 5
+        assert drawer.count("<a ") == 5
+        for sec_id, nav_label in expected_sections:
+            assert f'href="/dashboard#{sec_id}"' in nav_section
+            assert f'data-scroll-spy="{sec_id}"' in nav_section
+            assert f">{nav_label}</span>" in nav_section
+            assert f'href="/dashboard#{sec_id}"' in drawer
+            assert f'data-scroll-spy="{sec_id}"' in drawer
+            assert nav_label in drawer
+
+        for removed_label in ("Colleges", "Scholarships", "Careers", "Docs &amp; FAQs", "Dashboard"):
+            assert removed_label not in nav_section
+            assert removed_label not in drawer
+
+        footer = html.split('<footer class="site-footer">', 1)[1].split("</footer>", 1)[0]
+        assert "Docs &amp; FAQs" in footer
+        assert 'href="/documentation"' in footer
+        assert "mailto:pathmate.help@gmail.com" in footer
+        assert "&copy; 2026 PATHMATE. All rights reserved." in footer
+        assert "footer-shell" not in footer
+        assert "footer-tagline" not in footer
+        assert "Privacy &amp; Security" not in footer
+        assert "Informational Career" not in footer
 
 
 def test_database_url_normalization_and_engine_options(monkeypatch):
@@ -193,7 +283,7 @@ def test_global_custom_select_modal_rendered_on_all_pages(app, client):
         "/scholarships",
         "/interests",
         "/sectors/computer-science-it",
-        "/profile",
+        "/account-settings",
     )
     for path in pages_with_selects:
         html = client.get(path).data.decode("utf-8")

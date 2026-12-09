@@ -447,7 +447,7 @@ def test_orbit_ai_frontend_markdown_and_history_markup(app, client):
     assert "<blockquote>" in html
     assert "<code>inline()</code>" in html
     assert "data-raw-markdown=" in html
-    assert "orbit_ai.js?v=20261206c" in html
+    assert "orbit_ai.js?v=20261209l" in html
 
     js_path = Path(__file__).resolve().parent.parent / "app" / "static" / "js" / "orbit_ai.js"
     js_src = js_path.read_text(encoding="utf-8")

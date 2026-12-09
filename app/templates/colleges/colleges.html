@@ -1,5 +1,4 @@
-{% extends "base.html" %} {% from "components/disclaimer.html" import
-render_disclaimer %} {% from "components/ui_macros.html" import
+{% extends "base.html" %} {% from "components/ui_macros.html" import
 verification_badge %} {% set nav_mode = 'subpage' %} {% block title %}Find
 College — PATHMATE{% endblock %} {% block content %}
 <section class="section-compact">
@@ -170,7 +169,7 @@ College — PATHMATE{% endblock %} {% block content %}
 
     <div class="directory-toolbar">
       <h2 class="directory-title">
-        Colleges (<span id="college-count">{{ colleges|length }}</span>)
+        Colleges (<span id="college-count">{{ pagination.total }}</span>)
       </h2>
       <div class="directory-search-wrap">
         <label for="college-search-input" class="sr-only"
@@ -182,6 +181,7 @@ College — PATHMATE{% endblock %} {% block content %}
           id="college-search-input"
           class="form-control directory-search-input"
           placeholder="Search colleges, cities, or courses"
+          value="{{ initial_query|default('') }}"
           autocomplete="off"
         />
         <button
@@ -189,14 +189,14 @@ College — PATHMATE{% endblock %} {% block content %}
           id="college-search-clear"
           class="btn btn-ghost btn-sm directory-search-clear"
           aria-label="Clear search"
-          style="display: none"
+          style="display: {{ 'grid' if initial_query else 'none' }}"
         >
           {{ icon('x', 15) }}
         </button>
       </div>
     </div>
 
-    <div id="colleges-grid" class="grid grid-3">
+    <div id="colleges-grid" class="grid grid-3 reveal reveal-stagger">
       {% for college in colleges %} {% set is_saved = college.id in
       saved_college_ids %} {% set college_search_blob = [ college.name,
       college.city, college.state, college.location, college.college_type,
@@ -258,9 +258,13 @@ College — PATHMATE{% endblock %} {% block content %}
         </div>
 
         <div class="card-actions">
-          <span style="font-size: 0.78rem; color: var(--text-muted)"
-            >Verified: {{ college.last_verified_at }}</span
-          >
+          <span style="font-size: 0.78rem; color: var(--text-muted)">
+            {%- if college.verification_status in ('institutional_reference', 'portal_reference', 'verified_portal') -%}
+              Verified: {{ college.last_verified_at }}
+            {%- else -%}
+              Verification pending
+            {%- endif -%}
+          </span>
           <button
             type="button"
             class="btn btn-primary btn-sm js-open-college-modal"
@@ -274,9 +278,25 @@ College — PATHMATE{% endblock %} {% block content %}
     </div>
 
     <div
+      id="colleges-pagination"
+      class="pm-pagination"
+      data-total="{{ pagination.total }}"
+      data-page="{{ pagination.page }}"
+      data-per-page="{{ pagination.per_page }}"
+      data-total-pages="{{ pagination.total_pages }}"
+      aria-label="Colleges pagination"
+    >
+      {% if pagination.total_pages > 1 %}
+        <button type="button" class="btn btn-secondary btn-sm js-page-btn" data-page="{{ pagination.page - 1 }}" {% if not pagination.has_prev %}disabled{% endif %}>Previous</button>
+        <span class="pm-pagination-info">Page {{ pagination.page }} of {{ pagination.total_pages }} ({{ pagination.total }} total)</span>
+        <button type="button" class="btn btn-secondary btn-sm js-page-btn" data-page="{{ pagination.page + 1 }}" {% if not pagination.has_next %}disabled{% endif %}>Next</button>
+      {% endif %}
+    </div>
+
+    <div
       id="colleges-empty"
       class="empty-state"
-      style="display: none; margin-top: 1.5rem"
+      style="display: {{ 'block' if not colleges else 'none' }}; margin-top: 1.5rem"
     >
       <div class="empty-state-icon">{{ icon('school', 24) }}</div>
       <h3>No colleges found</h3>
@@ -284,12 +304,6 @@ College — PATHMATE{% endblock %} {% block content %}
         No colleges matched your active filters. Try widening your budget or
         selecting another state.
       </p>
-    </div>
-
-    <div style="margin-top: 2.25rem">
-      {{ render_disclaimer("Annual fees, admission requirements, and PATHMATE
-      ratings are approximate reference figures. Always confirm official fee
-      structures and cutoff criteria directly with the institution.") }}
     </div>
   </div>
 </section>
@@ -456,5 +470,5 @@ College — PATHMATE{% endblock %} {% block content %}
   </div>
 </div>
 {% endblock %} {% block extra_js %}
-<script src="{{ url_for('static', filename='js/colleges.js') }}"></script>
+<script defer data-page-script="1" src="{{ url_for('static', filename='js/colleges.js', v='20261209l') }}"></script>
 {% endblock %}

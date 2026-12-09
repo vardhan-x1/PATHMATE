@@ -4,11 +4,14 @@ from __future__ import annotations
 
 from flask import Blueprint, jsonify, render_template, request
 from flask_login import current_user, login_required
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import joinedload
 
 from app.extensions import db
 from app.models.career import Career
 from app.models.saved_items import SavedCareer
 from app.models.sector import Sector
+from app.services.reference_data import get_explore_sectors_with_counts, get_public_counts
 
 explore_bp = Blueprint("explore", __name__)
 
@@ -17,9 +20,9 @@ explore_bp = Blueprint("explore", __name__)
 @login_required
 def index():
     """Display all career sectors with PATHMATE estimated assessment ratings."""
-    sectors = Sector.query.order_by(Sector.id.asc()).all()
-    total_careers = Career.query.count()
-    return render_template("sectors/explore.html", sectors=sectors, total_careers=total_careers)
+    sectors = get_explore_sectors_with_counts()
+    counts = get_public_counts()
+    return render_template("sectors/explore.html", sectors=sectors, total_careers=counts["careers"])
 
 
 @explore_bp.route("/sectors/<slug>")
@@ -28,13 +31,16 @@ def sector_detail(slug: str):
     """Display a dedicated sector page populated dynamically from DB."""
     sector = Sector.query.filter_by(slug=slug).first_or_404()
     careers = (
-        Career.query.filter_by(sector_id=sector.id)
+        Career.query.options(joinedload(Career.sector))
+        .filter_by(sector_id=sector.id)
         .order_by(Career.overall_rating.desc(), Career.title.asc())
         .all()
     )
     saved_ids = {
-        sc.career_id
-        for sc in SavedCareer.query.filter_by(user_id=current_user.id).all()
+        row[0]
+        for row in db.session.query(SavedCareer.career_id)
+        .filter(SavedCareer.user_id == current_user.id)
+        .all()
     }
     environments = sorted({c.work_environment for c in careers if c.work_environment})
     highlight_slug = (request.args.get("career") or "").strip()
@@ -80,5 +86,8 @@ def toggle_save_career(career_id: int):
         return jsonify({"ok": True, "saved": False, "message": "Removed from saved items"})
 
     db.session.add(SavedCareer(user_id=current_user.id, career_id=career.id))
-    db.session.commit()
+    try:
+        db.session.commit()
+    except IntegrityError:
+        db.session.rollback()
     return jsonify({"ok": True, "saved": True, "message": "Career saved successfully"})

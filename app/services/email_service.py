@@ -8,6 +8,7 @@ from datetime import timedelta
 
 import requests
 from flask import current_app
+from markupsafe import escape
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from app.extensions import db
@@ -56,7 +57,7 @@ def send_otp_email(
         OTPVerification.query.filter_by(
             email=canonical_email, purpose=purpose, verified=False
         )
-        .order_by(OTPVerification.created_at.desc())
+        .order_by(OTPVerification.created_at.desc(), OTPVerification.id.desc())
         .first()
     )
     if latest is not None:
@@ -93,7 +94,7 @@ def send_otp_email(
     payload = {
         "sender": {"name": sender_name, "email": sender_email},
         "to": [{"email": canonical_email}],
-        "subject": "Your PATHMATE Login Verification Code",
+        "subject": "Your PATHMATE Email Verification Code",
         "htmlContent": (
             "<!DOCTYPE html>"
             "<html lang='en'>"
@@ -289,7 +290,7 @@ def verify_otp_code(
     if user_id is not None:
         query = query.filter_by(user_id=user_id)
 
-    record = query.order_by(OTPVerification.created_at.desc()).first()
+    record = query.order_by(OTPVerification.created_at.desc(), OTPVerification.id.desc()).first()
     if record is None:
         return False, "No active OTP found for this email. Please click Send OTP first."
 
@@ -399,7 +400,7 @@ def send_password_reset_email(user, reset_url: str) -> tuple[bool, str, int]:
             "<h2 style='color:#596B50;margin-bottom:8px;'>PATHMATE Password Reset</h2>"
             "<p style='color:#334155;'>We received a request to reset your PATHMATE account password. "
             "Use the button below to choose a new password:</p>"
-            f"<p style='margin:22px 0;'><a href='{reset_url}' "
+            f"<p style='margin:22px 0;'><a href='{escape(reset_url)}' "
             "style='display:inline-block;padding:12px 22px;background:#596B50;color:#F4F3EE;"
             "text-decoration:none;border-radius:8px;font-weight:600;'>Reset Password</a></p>"
             f"<p style='color:#64748b;font-size:13px;'>This single-use link expires in {expiry_mins} minutes. "

@@ -31,7 +31,7 @@
         <span class="dashboard-meta-dot" aria-hidden="true"></span>
         <span><strong>{{ total_careers|default(200) }}</strong> Structured Paths</span>
         <span class="dashboard-meta-dot" aria-hidden="true"></span>
-        <span><strong>{{ total_colleges|default(160) }}+</strong> Colleges</span>
+        <span><strong>{{ total_colleges|default(160) }}</strong> Colleges</span>
       </div>
     </div>
 
@@ -302,5 +302,5 @@
 {% endblock %}
 
 {% block extra_js %}
-<script src="{{ url_for('static', filename='js/dashboard.js', v='20261209h') }}"></script>
+<script defer data-page-script="1" src="{{ url_for('static', filename='js/dashboard.js', v='20261209o') }}"></script>
 {% endblock %}

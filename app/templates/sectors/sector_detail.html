@@ -1,5 +1,4 @@
 {% extends "base.html" %}
-{% from "components/disclaimer.html" import render_disclaimer %}
 {% set nav_mode = 'subpage' %}
 {% block title %}{{ sector.name }} — PATHMATE{% endblock %}
 
@@ -94,7 +93,7 @@
       <h2 style="font-size:1.25rem;margin:0;">Career Paths (<span id="career-visible-count">{{ careers|length }}</span>)</h2>
     </div>
 
-    <div id="careers-grid" class="grid grid-3">
+    <div id="careers-grid" class="grid grid-3 reveal reveal-stagger">
       {% for career in careers %}
         {% set is_saved = career.id in saved_career_ids %}
         <article
@@ -148,10 +147,6 @@
       <h3>No Matching Careers</h3>
       <p>Try clearing your search query or adjusting the stress/environment filters.</p>
     </div>
-
-    <div style="margin-top:2.25rem;">
-      {{ render_disclaimer("All salary ranges in India, stress levels, work timings, and 5-star ratings are PATHMATE estimates.") }}
-    </div>
   </div>
 </section>
 
@@ -180,5 +175,5 @@
 {% endblock %}
 
 {% block extra_js %}
-<script src="{{ url_for('static', filename='js/sectors.js') }}"></script>
+<script defer data-page-script="1" src="{{ url_for('static', filename='js/sectors.js', v='20261209l') }}"></script>
 {% endblock %}

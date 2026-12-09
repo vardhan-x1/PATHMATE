@@ -10,37 +10,41 @@
   <link rel="shortcut icon" type="image/x-icon" href="{{ url_for('static', filename='pathmate-favicon.ico') }}">
   <link rel="icon" type="image/png" sizes="512x512" href="{{ url_for('static', filename='pathmate-favicon-512.png') }}">
   <link rel="apple-touch-icon" sizes="512x512" href="{{ url_for('static', filename='pathmate-favicon-512.png') }}">
-  <script src="{{ url_for('static', filename='js/theme-init.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/theme-init.js', v='20261209m') }}"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css', v='20261209') }}">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css', v='20261209j') }}">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css', v='20261209i') }}">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/pages.css', v='20261209j') }}">
+  <link id="pm-fonts-css" rel="stylesheet" media="print" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css', v='20261209m') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css', v='20261209m') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css', v='20261209n') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/pages.css', v='20261209m') }}">
   {% block extra_css %}{% endblock %}
 </head>
 <body>
   {% block body_overlay %}{% endblock %}
+  <div id="pm-top-progress" class="pm-top-progress" aria-hidden="true"></div>
+
   {% block navbar %}
     {% include "components/navbar.html" %}
   {% endblock %}
 
-  {% with messages = get_flashed_messages(with_categories=true) %}
-    {% if messages %}
-      <div class="container" style="padding-top: 1rem;">
-        {% for category, message in messages %}
-          <div class="alert alert-{{ category if category in ['success', 'error', 'danger', 'info', 'warning'] else 'info' }}" role="alert">
-            {{ icon('info' if category not in ['success', 'error', 'danger', 'warning'] else ('check-circle-2' if category == 'success' else 'alert-circle'), 18) }}
-            <div style="flex: 1;">{{ message }}</div>
-            <button type="button" class="btn-ghost btn-sm" data-flash-dismiss aria-label="Dismiss message" style="min-height:28px;padding:0.2rem 0.45rem;">
-              {{ icon('x', 15) }}
-            </button>
-          </div>
-        {% endfor %}
-      </div>
-    {% endif %}
-  {% endwith %}
+  <div id="pm-flash-wrap">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="container" style="padding-top: 1rem;">
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category if category in ['success', 'error', 'danger', 'info', 'warning'] else 'info' }}" role="alert">
+              {{ icon('info' if category not in ['success', 'error', 'danger', 'warning'] else ('check-circle-2' if category == 'success' else 'alert-circle'), 18) }}
+              <div style="flex: 1;">{{ message }}</div>
+              <button type="button" class="btn-ghost btn-sm" data-flash-dismiss aria-label="Dismiss message" style="min-height:28px;padding:0.2rem 0.45rem;">
+                {{ icon('x', 15) }}
+              </button>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+  </div>
 
   <main id="main-content">
     {% block content %}{% endblock %}
@@ -112,9 +116,10 @@
     </div>
   </div>
 
-  <script src="{{ url_for('static', filename='js/core.js') }}"></script>
-  <script src="{{ url_for('static', filename='js/custom-select.js') }}"></script>
-  <script src="{{ url_for('static', filename='js/animations.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='js/core.js', v='20261209o') }}"></script>
+  <script defer src="{{ url_for('static', filename='js/custom-select.js', v='20261209m') }}"></script>
+  <script defer src="{{ url_for('static', filename='js/animations.js', v='20261209m') }}"></script>
+  <script defer src="{{ url_for('static', filename='js/navigation.js', v='20261209o') }}"></script>
   {% block extra_js %}{% endblock %}
 </body>
 </html>

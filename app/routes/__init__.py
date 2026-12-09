@@ -11,7 +11,6 @@ def register_blueprints(app: Flask) -> None:
     from app.routes.colleges import colleges_bp
     from app.routes.dashboard import dashboard_bp
     from app.routes.explore import explore_bp
-    from app.routes.faq import faq_bp
     from app.routes.interests import interests_bp
     from app.routes.main import main_bp
     from app.routes.orbit_ai import orbit_ai_bp
@@ -28,6 +27,5 @@ def register_blueprints(app: Flask) -> None:
         colleges_bp,
         scholarships_bp,
         orbit_ai_bp,
-        faq_bp,
     ):
         app.register_blueprint(bp)

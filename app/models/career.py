@@ -9,6 +9,9 @@ class Career(db.Model):
     """Individual career path belonging to a Sector."""
 
     __tablename__ = "careers"
+    __table_args__ = (
+        db.Index("ix_careers_featured_rating", "is_featured", "overall_rating"),
+    )
 
     id = db.Column(db.Integer, primary_key=True)
     sector_id = db.Column(
@@ -19,7 +22,7 @@ class Career(db.Model):
     )
     title = db.Column(db.String(150), nullable=False, index=True)
     slug = db.Column(db.String(150), nullable=False, unique=True, index=True)
-    is_featured = db.Column(db.Boolean, nullable=False, default=False)
+    is_featured = db.Column(db.Boolean, nullable=False, default=False, index=True)
     description = db.Column(db.Text, nullable=False)
     entry_salary_min = db.Column(db.Integer, nullable=False)
     entry_salary_max = db.Column(db.Integer, nullable=False)
@@ -34,7 +37,7 @@ class Career(db.Model):
     work_environment = db.Column(db.String(120), nullable=False)
     future_demand_rating = db.Column(db.Float, nullable=False)
     automation_exposure_rating = db.Column(db.Float, nullable=False)
-    overall_rating = db.Column(db.Float, nullable=False)
+    overall_rating = db.Column(db.Float, nullable=False, index=True)
     source = db.Column(db.String(255), nullable=False)
     verification_status = db.Column(
         db.String(64), nullable=False, default="pathmate_estimate"

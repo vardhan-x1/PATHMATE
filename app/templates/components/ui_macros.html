@@ -3,10 +3,10 @@
     <span class="badge badge-success">{{ icon('badge-check', 13) }} Official Portal Reference</span>
   {% elif status == 'institutional_reference' %}
     <span class="badge badge-accent">{{ icon('badge-check', 13) }} Institutional Reference</span>
-  {% elif status == 'sample_development' %}
-    <span class="badge badge-warning">{{ icon('info', 13) }} Sample / Unverified Data</span>
+  {% elif status == 'unverified' %}
+    <span class="badge">{{ icon('info', 13) }} Unverified Record</span>
   {% else %}
-    <span class="badge badge-accent">{{ icon('info', 13) }} PATHMATE Estimate</span>
+    <span class="badge">{{ icon('info', 13) }} Reference Record</span>
   {% endif %}
 {% endmacro %}
 

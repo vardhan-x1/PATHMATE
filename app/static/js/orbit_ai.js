@@ -1,7 +1,9 @@
 /* Orbit AI Chat JS: Sanitized Markdown Rendering, Individual/Bulk Conversation Deletion, Confirmation Modal */
 
-document.addEventListener("DOMContentLoaded", function () {
+window.PATHMATE.registerPage("#orbit-form", function () {
   var form = document.getElementById("orbit-form");
+  if (form && form.getAttribute("data-pm-init") === "1") return;
+  if (form) form.setAttribute("data-pm-init", "1");
   var input = document.getElementById("orbit-input");
   var sendBtn = document.getElementById("orbit-send-btn");
   var messagesEl = document.getElementById("orbit-messages");
@@ -136,7 +138,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var arrow = window.PATHMATE.svgIcon("arrow-right", 14);
     messagesEl.innerHTML =
       '<div class="orbit-empty-state" id="orbit-welcome-msg">' +
-      '<div class="orbit-empty-icon">' + window.PATHMATE.svgIcon("info", 22) + "</div>" +
+      '<div class="orbit-empty-icon">' + window.PATHMATE.svgIcon("orbit", 24) + "</div>" +
       '<h2 class="orbit-empty-title">How can Orbit AI help your path today?</h2>' +
       '<p class="orbit-empty-desc">' +
       window.PATHMATE.escapeHtml(subtitle || "Ask about skills, career roadmaps, diploma vs degree options, scholarships, or interview preparation.") +
@@ -187,13 +189,16 @@ document.addEventListener("DOMContentLoaded", function () {
         return "@@INLINE_CODE_" + idx + "@@";
       });
 
-      var safe = esc(withInlinePlaceholders);
-
-      safe = safe.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (_, label, url) {
+      var inlineLinks = [];
+      var withLinkPlaceholders = withInlinePlaceholders.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (_, label, url) {
         var href = sanitizeHref(url);
         if (!href) return label;
-        return '<a href="' + href + '" target="_blank" rel="noopener noreferrer">' + label + "</a>";
+        var idx = inlineLinks.length;
+        inlineLinks.push('<a href="' + href + '" target="_blank" rel="noopener noreferrer">' + esc(label) + "</a>");
+        return "@@INLINE_LINK_" + idx + "@@";
       });
+
+      var safe = esc(withLinkPlaceholders);
 
       safe = safe.replace(/~~([^~\n]+?)~~/g, "<del>$1</del>");
       safe = safe.replace(/\*\*\*([^*\n]+?)\*\*\*/g, "<strong><em>$1</em></strong>");
@@ -202,6 +207,9 @@ document.addEventListener("DOMContentLoaded", function () {
       safe = safe.replace(/(^|[^\w*])\*([^*\n]+?)\*(?!\*)/g, "$1<em>$2</em>");
       safe = safe.replace(/(^|[^\w_])_([^_\n]+?)_(?!_)/g, "$1<em>$2</em>");
 
+      safe = safe.replace(/@@INLINE_LINK_(\d+)@@/g, function (_, idx) {
+        return inlineLinks[Number(idx)] || "";
+      });
       safe = safe.replace(/@@INLINE_CODE_(\d+)@@/g, function (_, idx) {
         return inlineCodes[Number(idx)] || "";
       });
@@ -394,11 +402,18 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   async function loadConversation(convId) {
+    lastFailedRequest = null;
+    hideError();
+    messagesEl.innerHTML =
+      '<div class="pm-orbit-skeleton" aria-hidden="true">' +
+      '<div class="pm-skeleton pm-skeleton--line" style="width:45%;margin-left:auto;"></div>' +
+      '<div class="pm-skeleton pm-skeleton--title" style="width:72%;"></div>' +
+      '<div class="pm-skeleton pm-skeleton--line" style="width:88%;"></div>' +
+      '<div class="pm-skeleton pm-skeleton--line" style="width:64%;"></div>' +
+      "</div>";
     var res = await window.PATHMATE.apiFetch("/api/orbit-ai/conversations/" + convId);
     messagesEl.innerHTML = "";
     var msgs = res.messages || [];
-    lastFailedRequest = null;
-    hideError();
     if (!msgs.length) {
       renderEmptyChatState("This session has no messages yet. Ask a career or education question below.");
     } else {

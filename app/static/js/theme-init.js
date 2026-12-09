@@ -6,4 +6,10 @@
   } catch (e) {
     document.documentElement.setAttribute("data-theme", "dark");
   }
+  document.addEventListener("DOMContentLoaded", function () {
+    var fontLink = document.getElementById("pm-fonts-css");
+    if (fontLink && fontLink.media !== "all") {
+      fontLink.media = "all";
+    }
+  });
 })();

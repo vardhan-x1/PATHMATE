@@ -154,6 +154,10 @@ def seed_all() -> dict[str, int]:
 
     db.session.commit()
 
+    from app.services.cache_service import invalidate_reference_cache
+
+    invalidate_reference_cache()
+
     return {
         "sectors": Sector.query.count(),
         "careers": Career.query.count(),

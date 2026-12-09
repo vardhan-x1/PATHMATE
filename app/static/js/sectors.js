@@ -1,7 +1,9 @@
 /* Sector Detail JS: Live Filter, Career Highlight from Dashboard, Details Modal, Bookmark Toggle */
 
-document.addEventListener("DOMContentLoaded", function () {
+window.PATHMATE.registerPage("#career-search-input", function () {
   var searchInput = document.getElementById("career-search-input");
+  if (!searchInput || searchInput.getAttribute("data-pm-init") === "1") return;
+  searchInput.setAttribute("data-pm-init", "1");
   var stressFilter = document.getElementById("career-stress-filter");
   var envFilter = document.getElementById("career-env-filter");
   var cards = Array.from(document.querySelectorAll(".career-card"));
@@ -130,8 +132,7 @@ document.addEventListener("DOMContentLoaded", function () {
           '<div style="margin-bottom:1rem;"><strong>Educational Requirements:</strong><p style="margin:0.3rem 0 0;">' + esc(c.education_requirements) + "</p></div>" +
           '<div style="margin-bottom:1rem;"><strong>Required Skills:</strong><div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-top:0.45rem;">' + skillsBadges + "</div></div>" +
           '<div style="margin-bottom:1rem;"><strong>Recommended Certifications:</strong><div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-top:0.45rem;">' + (certBadges || '<span class="badge">Role dependent</span>') + "</div></div>" +
-          '<div style="margin-bottom:1rem;"><strong>Career Roadmap:</strong><ol class="roadmap-list" style="margin-top:0.5rem;">' + roadmapHtml + "</ol></div>" +
-          '<div class="disclaimer-box"><div><strong>Note:</strong> Salaries, stress levels, timings, and ratings are PATHMATE estimates and are not guaranteed.</div></div>';
+          '<div><strong>Career Roadmap:</strong><ol class="roadmap-list" style="margin-top:0.5rem;">' + roadmapHtml + "</ol></div>";
 
         window.PATHMATE.openModal("career-modal");
       } catch (err) {

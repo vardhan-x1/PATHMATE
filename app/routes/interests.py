@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
-from flask import Blueprint, jsonify, render_template, request
+from flask import Blueprint, jsonify, render_template
 from flask_login import current_user, login_required
 
+from app.extensions import get_json_dict
 from app.models.user import InterestQuestionnaire
 from app.services.interest_matching import (
     QUESTIONNAIRE_OPTIONS,
@@ -38,7 +39,7 @@ def index():
 @login_required
 def evaluate():
     """Validate questionnaire submission, compute deterministic sector matches, and save."""
-    payload = request.get_json(silent=True) or {}
+    payload = get_json_dict()
     ok, error_msg, normalized = validate_questionnaire_payload(payload)
     if not ok:
         return jsonify({"ok": False, "error": error_msg}), 400

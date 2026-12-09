@@ -5,10 +5,11 @@ from __future__ import annotations
 from urllib.parse import urlparse
 
 from email_validator import EmailNotValidError, validate_email
-from flask import Blueprint, flash, jsonify, redirect, render_template, request, url_for
+from flask import Blueprint, current_app, flash, g, jsonify, redirect, render_template, request, session, url_for
 from flask_login import current_user, login_required, login_user, logout_user
+from sqlalchemy.exc import IntegrityError
 
-from app.extensions import db, limiter
+from app.extensions import clean_str, db, get_json_dict, limiter
 from app.models.user import PasswordResetToken, User, UserProfile, utcnow
 from app.services.email_service import (
     create_password_reset_token,
@@ -22,18 +23,41 @@ auth_bp = Blueprint("auth", __name__)
 
 
 def _is_safe_next_url(target: str) -> bool:
-    if not target:
+    if not isinstance(target, str):
         return False
-    parsed = urlparse(target)
-    return not parsed.scheme and not parsed.netloc and target.startswith("/") and not target.startswith("//")
+    cleaned = target.strip()
+    if not cleaned or "\\" in cleaned or any(ord(ch) < 32 for ch in cleaned):
+        return False
+    parsed = urlparse(cleaned)
+    return (
+        not parsed.scheme
+        and not parsed.netloc
+        and cleaned.startswith("/")
+        and not cleaned.startswith("//")
+    )
 
 
-def _normalize_email(raw: str) -> tuple[bool, str]:
+def _normalize_email(raw: object) -> tuple[bool, str]:
+    if not isinstance(raw, str):
+        return False, "Please enter a valid email address."
     try:
-        info = validate_email((raw or "").strip(), check_deliverability=False)
+        info = validate_email(raw.strip(), check_deliverability=False)
         return True, info.normalized.lower()
     except EmailNotValidError as exc:
         return False, str(exc)
+
+
+def validate_password_strength(password: str, confirm_password: str) -> str | None:
+    """Enforce consistent password complexity and length bounds across auth flows."""
+    if not isinstance(password, str) or len(password) < 8:
+        return "Password must be at least 8 characters long."
+    if len(password) > 128:
+        return "Password must be 128 characters or fewer."
+    if not any(ch.isalpha() for ch in password) or not any(ch.isdigit() for ch in password):
+        return "Password must include at least one letter and one number."
+    if password != confirm_password:
+        return "Passwords do not match."
+    return None
 
 
 @auth_bp.route("/login", methods=["GET", "POST"])
@@ -45,27 +69,33 @@ def login():
     next_url = request.args.get("next") or request.form.get("next") or ""
 
     if request.method == "POST":
-        raw_email = request.form.get("email", "")
-        password = request.form.get("password", "")
+        blocked = limiter.check_limit("auth_login", max_requests=10, window_seconds=120)
+        if blocked is not None:
+            return blocked
+
+        raw_email = clean_str(request.form.get("email"), max_length=255)
+        password = request.form.get("password") or ""
 
         ok_email, canonical_email = _normalize_email(raw_email)
         if not ok_email:
             flash("Please enter a valid email address.", "error")
             return render_template("auth/login.html", email=raw_email, next_url=next_url), 400
 
-        if not password:
-            flash("Please enter your password.", "error")
-            return render_template("auth/login.html", email=canonical_email, next_url=next_url), 400
+        if not password or len(password) > 128:
+            flash("Invalid email address or password.", "error")
+            return render_template("auth/login.html", email=canonical_email, next_url=next_url), 401 if password else 400
 
         user = User.query.filter_by(email=canonical_email).first()
         if user is None or not user.check_password(password):
             flash("Invalid email address or password.", "error")
             return render_template("auth/login.html", email=canonical_email, next_url=next_url), 401
 
+        session.clear()
+        g.pop("csrf_token", None)
         login_user(user)
         flash(f"Signed in as {user.username}.", "success")
         if _is_safe_next_url(next_url):
-            return redirect(next_url)
+            return redirect(next_url.strip())
         return redirect(url_for("dashboard.index"))
 
     return render_template("auth/login.html", email="", next_url=next_url)
@@ -75,8 +105,8 @@ def login():
 @limiter.limit(max_requests=5, window_seconds=120, key_prefix="auth_send_otp")
 def send_otp():
     """Send a 6-digit registration OTP via Brevo API."""
-    data = request.get_json(silent=True) or {}
-    raw_email = data.get("email", "")
+    data = get_json_dict()
+    raw_email = clean_str(data.get("email"), max_length=255)
     ok_email, canonical_or_err = _normalize_email(raw_email)
     if not ok_email:
         return jsonify({"ok": False, "error": "Please enter a valid email address."}), 400
@@ -103,9 +133,13 @@ def register():
         return redirect(url_for("dashboard.index"))
 
     if request.method == "POST":
-        username = (request.form.get("username") or "").strip()
-        raw_email = request.form.get("email", "")
-        otp = (request.form.get("otp") or "").strip()
+        blocked = limiter.check_limit("auth_register", max_requests=8, window_seconds=300)
+        if blocked is not None:
+            return blocked
+
+        username = clean_str(request.form.get("username"), max_length=100)
+        raw_email = clean_str(request.form.get("email"), max_length=255)
+        otp = clean_str(request.form.get("otp"), max_length=12)
         password = request.form.get("password") or ""
         confirm_password = request.form.get("confirm_password") or ""
 
@@ -120,12 +154,9 @@ def register():
             flash("Please enter a valid email address.", "error")
             return render_template("auth/register.html", form_data=form_data), 400
 
-        if len(password) < 8:
-            flash("Password must be at least 8 characters long.", "error")
-            return render_template("auth/register.html", form_data=form_data), 400
-
-        if password != confirm_password:
-            flash("Passwords do not match.", "error")
+        pw_err = validate_password_strength(password, confirm_password)
+        if pw_err:
+            flash(pw_err, "error")
             return render_template("auth/register.html", form_data=form_data), 400
 
         if User.query.filter_by(email=canonical_email).first():
@@ -141,7 +172,12 @@ def register():
         user.set_password(password)
         user.profile = UserProfile(interests_json=[])
         db.session.add(user)
-        db.session.commit()
+        try:
+            db.session.commit()
+        except IntegrityError:
+            db.session.rollback()
+            flash("An account with this email already exists. Please log in.", "error")
+            return render_template("auth/register.html", form_data=form_data), 409
 
         flash("Account created and email verified. Please log in.", "success")
         return redirect(url_for("auth.login"))
@@ -173,7 +209,11 @@ def forgot_password():
         user = User.query.filter_by(email=canonical_email).first()
         if user is not None:
             raw_token, _ = create_password_reset_token(user)
-            reset_url = url_for("auth.reset_password", token=raw_token, _external=True)
+            base_url = (current_app.config.get("APP_BASE_URL") or "").strip().rstrip("/")
+            if base_url:
+                reset_url = f"{base_url}{url_for('auth.reset_password', token=raw_token)}"
+            else:
+                reset_url = url_for("auth.reset_password", token=raw_token, _external=True)
             send_password_reset_email(user, reset_url)
 
         flash(
@@ -187,16 +227,6 @@ def forgot_password():
         )
 
     return render_template("auth/forgot_password.html", email="", submitted=False)
-
-
-def _validate_reset_password_strength(password: str, confirm_password: str) -> str | None:
-    if len(password) < 8:
-        return "Password must be at least 8 characters long."
-    if not any(ch.isalpha() for ch in password) or not any(ch.isdigit() for ch in password):
-        return "Password must include at least one letter and one number."
-    if password != confirm_password:
-        return "Passwords do not match."
-    return None
 
 
 @auth_bp.route("/reset-password/<token>", methods=["GET", "POST"])
@@ -222,7 +252,7 @@ def reset_password(token: str):
         new_pw = request.form.get("password") or ""
         confirm_pw = request.form.get("confirm_password") or ""
 
-        strength_err = _validate_reset_password_strength(new_pw, confirm_pw)
+        strength_err = validate_password_strength(new_pw, confirm_pw)
         if strength_err:
             flash(strength_err, "error")
             return (

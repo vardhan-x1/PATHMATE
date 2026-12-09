@@ -1,5 +1,4 @@
 {% extends "base.html" %}
-{% from "components/disclaimer.html" import render_disclaimer %}
 {% set nav_mode = 'subpage' %}
 {% block title %}Explore Career Sectors — PATHMATE{% endblock %}
 
@@ -23,7 +22,7 @@
       </p>
     </div>
 
-    <div class="grid grid-3 reveal">
+    <div class="grid grid-3 reveal reveal-stagger">
       {% for sector in sectors %}
         <article class="glass-panel glass-panel-interactive card">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;">
@@ -47,7 +46,7 @@
             </div>
             <div style="display:flex;justify-content:space-between;">
               <span style="color:var(--text-muted);">Career Paths Available</span>
-              <strong style="font-weight:500;">{{ sector.careers|length }} Paths</strong>
+              <strong style="font-weight:500;">{{ sector.career_count }} Paths</strong>
             </div>
           </div>
 
@@ -59,10 +58,6 @@
           </div>
         </article>
       {% endfor %}
-    </div>
-
-    <div style="margin-top:2.25rem;">
-      {{ render_disclaimer("Sector ratings reflect PATHMATE internal rubric estimates and should not be treated as official labor-market rankings.") }}
     </div>
   </div>
 </section>

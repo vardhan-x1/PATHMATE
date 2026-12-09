@@ -1,4 +1,7 @@
 {% set mode = nav_mode | default('subpage') %}
+{% set ep = request.endpoint or '' %}
+{% set show_main_nav = current_user.is_authenticated and mode != 'public' %}
+
 <header class="navbar">
   <div class="container navbar-inner">
     <a href="{{ url_for('dashboard.index') if current_user.is_authenticated else url_for('main.index') }}" class="brand" aria-label="PATHMATE Home">
@@ -6,28 +9,19 @@
       <span>PATHMATE</span>
     </a>
 
-    {% if mode == 'dashboard' %}
-      <nav class="navbar-nav" aria-label="Dashboard sections">
-        <ul class="nav-links nav-links--desktop">
-          <li><a href="#home" class="nav-link is-active" data-scroll-spy="home">{{ icon('house', 15) }} Home</a></li>
-          <li><a href="#interests" class="nav-link" data-scroll-spy="interests">{{ icon('compass', 15) }} Interests</a></li>
-          <li><a href="#explore" class="nav-link" data-scroll-spy="explore">{{ icon('binoculars', 15) }} Explore</a></li>
-          <li><a href="#pathway" class="nav-link" data-scroll-spy="pathway">{{ icon('route', 15) }} Pathway</a></li>
-          <li><a href="#orbit-ai" class="nav-link" data-scroll-spy="orbit-ai">{{ icon('orbit', 15) }} Orbit AI</a></li>
-        </ul>
-      </nav>
-    {% elif mode in ('subpage', 'profile') and current_user.is_authenticated %}
-      <nav class="navbar-nav" aria-label="Main navigation">
-        <ul class="nav-links nav-links--desktop">
-          <li><a href="{{ url_for('dashboard.index') }}" class="nav-link {{ 'is-active' if request.endpoint and request.endpoint.startswith('dashboard.') }}">{{ icon('house', 15) }} Dashboard</a></li>
-          <li><a href="{{ url_for('interests.index') }}" class="nav-link {{ 'is-active' if request.endpoint and request.endpoint.startswith('interests.') }}">{{ icon('compass', 15) }} Interests</a></li>
-          <li><a href="{{ url_for('explore.index') }}" class="nav-link {{ 'is-active' if request.endpoint and request.endpoint.startswith('explore.') }}">{{ icon('binoculars', 15) }} Explore</a></li>
-          <li><a href="{{ url_for('colleges.index') }}" class="nav-link {{ 'is-active' if request.endpoint and request.endpoint.startswith('colleges.') }}">{{ icon('school', 15) }} Colleges</a></li>
-          <li><a href="{{ url_for('scholarships.index') }}" class="nav-link {{ 'is-active' if request.endpoint and request.endpoint.startswith('scholarships.') }}">{{ icon('award', 15) }} Scholarships</a></li>
-          <li><a href="{{ url_for('orbit_ai.index') }}" class="nav-link {{ 'is-active' if request.endpoint and request.endpoint.startswith('orbit_ai.') }}">{{ icon('orbit', 15) }} Orbit AI</a></li>
-        </ul>
-      </nav>
-    {% endif %}
+    <div id="navbar-center-slot" class="pm-navbar-center-slot">
+      {% if show_main_nav %}
+        <nav class="navbar-nav" aria-label="Main navigation">
+          <ul class="nav-links nav-links--desktop">
+            <li><a href="{{ url_for('dashboard.index') }}#home" data-scroll-spy="home" class="nav-link {{ 'is-active' if ep.startswith('dashboard.') }}">{{ icon('house', 15) }} <span>Home</span></a></li>
+            <li><a href="{{ url_for('dashboard.index') }}#interests" data-scroll-spy="interests" class="nav-link">{{ icon('compass', 15) }} <span>Interest</span></a></li>
+            <li><a href="{{ url_for('dashboard.index') }}#explore" data-scroll-spy="explore" class="nav-link">{{ icon('binoculars', 15) }} <span>Explore</span></a></li>
+            <li><a href="{{ url_for('dashboard.index') }}#pathway" data-scroll-spy="pathway" class="nav-link">{{ icon('route', 15) }} <span>Pathway</span></a></li>
+            <li><a href="{{ url_for('dashboard.index') }}#orbit-ai" data-scroll-spy="orbit-ai" class="nav-link">{{ icon('orbit', 15) }} <span>Orbit AI</span></a></li>
+          </ul>
+        </nav>
+      {% endif %}
+    </div>
 
     <div class="nav-actions">
       <button type="button" class="btn btn-secondary btn-icon" data-theme-toggle aria-label="Toggle theme" title="Toggle theme">
@@ -36,9 +30,58 @@
       </button>
 
       {% if current_user.is_authenticated %}
-        <a href="{{ url_for('profile.index') }}" class="avatar-btn {{ 'is-active' if request.endpoint and request.endpoint.startswith('profile.') }}" title="Profile ({{ current_user.username }})" aria-label="Open profile for {{ current_user.username }}">
-          {{ current_user.avatar_letter }}
-        </a>
+        <div class="pm-profile-menu-wrap" id="pm-profile-menu-wrap">
+          <button
+            type="button"
+            id="pm-profile-trigger"
+            class="avatar-btn {{ 'is-active' if ep in ('profile.account_settings', 'profile.saved') }}"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-controls="pm-profile-popover"
+            title="Account menu ({{ current_user.username }})"
+            aria-label="Open profile menu for {{ current_user.username }}"
+          >
+            {{ current_user.avatar_letter }}
+          </button>
+
+          <div
+            id="pm-profile-popover"
+            class="pm-profile-popover"
+            role="menu"
+            aria-label="Profile menu"
+            aria-hidden="true"
+          >
+            <div class="pm-popover-header">
+              <div class="avatar-btn pm-popover-avatar" aria-hidden="true">{{ current_user.avatar_letter }}</div>
+              <div class="pm-popover-identity">
+                <strong class="pm-popover-name">{{ current_user.username }}</strong>
+                <span class="pm-popover-email">{{ current_user.email }}</span>
+              </div>
+            </div>
+
+            <div class="pm-popover-divider" role="separator"></div>
+
+            <a href="{{ url_for('profile.account_settings') }}" class="pm-popover-item {{ 'is-active' if ep == 'profile.account_settings' }}" role="menuitem">
+              {{ icon('sliders-horizontal', 16) }}
+              <span>Account Settings</span>
+            </a>
+            <a href="{{ url_for('profile.saved') }}" class="pm-popover-item {{ 'is-active' if ep == 'profile.saved' }}" role="menuitem">
+              {{ icon('bookmark', 16) }}
+              <span>Saved Information</span>
+            </a>
+
+            <div class="pm-popover-divider" role="separator"></div>
+
+            <form method="POST" action="{{ url_for('auth.logout') }}" class="pm-popover-logout-form">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button type="submit" class="pm-popover-item pm-popover-item--danger" role="menuitem">
+                {{ icon('log-out', 16) }}
+                <span>Log Out</span>
+              </button>
+            </form>
+          </div>
+        </div>
+
         {% if mode != 'public' %}
           <button type="button" id="mobile-nav-toggle" class="btn btn-secondary btn-icon nav-mobile-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu">
             {{ icon('menu', 20) }}
@@ -53,21 +96,10 @@
 
 {% if current_user.is_authenticated and mode != 'public' %}
   <div id="mobile-nav-drawer" class="mobile-drawer" aria-label="Mobile navigation" aria-hidden="true">
-    {% if mode == 'dashboard' %}
-      <a href="#home" class="nav-link">{{ icon('house', 16) }} Home</a>
-      <a href="#interests" class="nav-link">{{ icon('compass', 16) }} Interests</a>
-      <a href="#explore" class="nav-link">{{ icon('binoculars', 16) }} Explore</a>
-      <a href="#pathway" class="nav-link">{{ icon('route', 16) }} Pathway</a>
-      <a href="#orbit-ai" class="nav-link">{{ icon('orbit', 16) }} Orbit AI</a>
-      <hr class="mobile-drawer-divider">
-    {% endif %}
-    <a href="{{ url_for('dashboard.index') }}" class="nav-link {{ 'is-active' if request.endpoint and request.endpoint.startswith('dashboard.') }}">{{ icon('house', 16) }} Dashboard</a>
-    <a href="{{ url_for('interests.index') }}" class="nav-link {{ 'is-active' if request.endpoint and request.endpoint.startswith('interests.') }}">{{ icon('compass', 16) }} Interest Questionnaire</a>
-    <a href="{{ url_for('explore.index') }}" class="nav-link {{ 'is-active' if request.endpoint and request.endpoint.startswith('explore.') }}">{{ icon('binoculars', 16) }} Explore Sectors</a>
-    <a href="{{ url_for('colleges.index') }}" class="nav-link {{ 'is-active' if request.endpoint and request.endpoint.startswith('colleges.') }}">{{ icon('school', 16) }} Find College</a>
-    <a href="{{ url_for('scholarships.index') }}" class="nav-link {{ 'is-active' if request.endpoint and request.endpoint.startswith('scholarships.') }}">{{ icon('award', 16) }} Scholarships</a>
-    <a href="{{ url_for('orbit_ai.index') }}" class="nav-link {{ 'is-active' if request.endpoint and request.endpoint.startswith('orbit_ai.') }}">{{ icon('orbit', 16) }} Orbit AI</a>
-    <a href="{{ url_for('profile.index') }}" class="nav-link {{ 'is-active' if request.endpoint and request.endpoint.startswith('profile.') }}">{{ icon('user-round', 16) }} Profile</a>
-    <a href="{{ url_for('faq.index') }}" class="nav-link {{ 'is-active' if request.endpoint and request.endpoint.startswith('faq.') }}">{{ icon('circle-help', 16) }} FAQ</a>
+    <a href="{{ url_for('dashboard.index') }}#home" data-scroll-spy="home" class="nav-link {{ 'is-active' if ep.startswith('dashboard.') }}">{{ icon('house', 16) }} Home</a>
+    <a href="{{ url_for('dashboard.index') }}#interests" data-scroll-spy="interests" class="nav-link">{{ icon('compass', 16) }} Interest</a>
+    <a href="{{ url_for('dashboard.index') }}#explore" data-scroll-spy="explore" class="nav-link">{{ icon('binoculars', 16) }} Explore</a>
+    <a href="{{ url_for('dashboard.index') }}#pathway" data-scroll-spy="pathway" class="nav-link">{{ icon('route', 16) }} Pathway</a>
+    <a href="{{ url_for('dashboard.index') }}#orbit-ai" data-scroll-spy="orbit-ai" class="nav-link">{{ icon('orbit', 16) }} Orbit AI</a>
   </div>
 {% endif %}

@@ -4,10 +4,11 @@ from __future__ import annotations
 
 import json
 
-from flask import Blueprint, Response, jsonify, render_template, request, stream_with_context
+from flask import Blueprint, Response, current_app, jsonify, render_template, request, stream_with_context
 from flask_login import current_user, login_required
+from sqlalchemy.orm import load_only
 
-from app.extensions import db, limiter
+from app.extensions import db, get_json_dict, limiter
 from app.models.orbit import OrbitConversation, OrbitMessage
 from app.services.orbit_ai import process_orbit_message, render_markdown_safe, stream_orbit_message
 
@@ -19,7 +20,10 @@ orbit_ai_bp = Blueprint("orbit_ai", __name__)
 def index():
     """Render the Orbit AI chat interface."""
     conversations = (
-        OrbitConversation.query.filter_by(user_id=current_user.id)
+        OrbitConversation.query.options(
+            load_only(OrbitConversation.id, OrbitConversation.title, OrbitConversation.updated_at)
+        )
+        .filter_by(user_id=current_user.id)
         .order_by(OrbitConversation.updated_at.desc())
         .all()
     )
@@ -46,8 +50,10 @@ def index():
 @limiter.limit(max_requests=15, window_seconds=60, key_prefix="orbit_ai_msg")
 def send_message():
     """Send a career/education prompt to Orbit AI."""
-    payload = request.get_json(silent=True) or {}
+    payload = get_json_dict()
     prompt = payload.get("prompt", "")
+    if not isinstance(prompt, str):
+        return jsonify({"ok": False, "error": "Please enter a valid text question for Orbit AI.", "retryable": False}), 400
     conv_id = payload.get("conversation_id")
     if conv_id is not None:
         try:
@@ -77,8 +83,10 @@ def send_message():
 @limiter.limit(max_requests=15, window_seconds=60, key_prefix="orbit_ai_msg")
 def stream_message():
     """Stream an Orbit AI reply progressively over Server-Sent Events."""
-    payload = request.get_json(silent=True) or {}
+    payload = get_json_dict()
     prompt = payload.get("prompt", "")
+    if not isinstance(prompt, str):
+        return jsonify({"ok": False, "error": "Please enter a valid text question for Orbit AI.", "retryable": False}), 400
     conv_id = payload.get("conversation_id")
     if conv_id is not None:
         try:
@@ -87,8 +95,19 @@ def stream_message():
             conv_id = None
 
     def event_stream():
-        for event_name, event_payload in stream_orbit_message(current_user, prompt, conv_id):
-            yield f"event: {event_name}\ndata: {json.dumps(event_payload)}\n\n"
+        try:
+            for event_name, event_payload in stream_orbit_message(current_user, prompt, conv_id):
+                yield f"event: {event_name}\ndata: {json.dumps(event_payload)}\n\n"
+        except Exception as exc:
+            db.session.rollback()
+            current_app.logger.error("Orbit AI stream unexpected failure: %s", type(exc).__name__)
+            err_payload = {
+                "ok": False,
+                "status": 500,
+                "error": "Orbit AI encountered an unexpected error. Please try again.",
+                "retryable": True,
+            }
+            yield f"event: error\ndata: {json.dumps(err_payload)}\n\n"
 
     return Response(
         stream_with_context(event_stream()),
@@ -182,7 +201,7 @@ def delete_all_conversations():
 @login_required
 def clear_conversation():
     """Clear messages from the active conversation owned by the current user."""
-    payload = request.get_json(silent=True) or {}
+    payload = get_json_dict()
     raw_conv_id = payload.get("conversation_id")
     try:
         conv_id = int(raw_conv_id) if raw_conv_id not in (None, "") else None

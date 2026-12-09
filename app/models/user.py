@@ -130,6 +130,9 @@ class OTPVerification(db.Model):
     """Hashed OTP records for registration and email-change verification."""
 
     __tablename__ = "otp_verifications"
+    __table_args__ = (
+        db.Index("ix_otp_verifications_email_purpose", "email", "purpose", "created_at"),
+    )
 
     id = db.Column(db.Integer, primary_key=True)
     email = db.Column(db.String(255), nullable=False, index=True)
@@ -151,6 +154,9 @@ class InterestQuestionnaire(db.Model):
     """Stored interest questionnaire responses and deterministic matching results."""
 
     __tablename__ = "interest_questionnaires"
+    __table_args__ = (
+        db.Index("ix_interest_questionnaires_user_updated", "user_id", "updated_at"),
+    )
 
     id = db.Column(db.Integer, primary_key=True)
     user_id = db.Column(

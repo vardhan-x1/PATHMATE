@@ -1,13 +1,58 @@
-/* Categorized FAQ Accordion, Search, Category Filter & Keyboard Navigation */
+/* PATHMATE Documentation Page: Section Scroll-Spy & Searchable Categorized FAQ Accordion */
 
-document.addEventListener("DOMContentLoaded", function () {
+window.PATHMATE.registerPage(".doc-workspace", function () {
+  var docRoot = document.querySelector(".doc-workspace");
+  if (!docRoot || docRoot.getAttribute("data-pm-init") === "1") return;
+  docRoot.setAttribute("data-pm-init", "1");
+
+  // 1. Documentation Table of Contents Scroll-Spy
+  var navLinks = Array.from(document.querySelectorAll("[data-doc-nav]"));
+  var docSections = Array.from(document.querySelectorAll(".doc-section[id]"));
+
+  function setActiveDocNav(id) {
+    navLinks.forEach(function (link) {
+      link.classList.toggle("is-active", link.getAttribute("data-doc-nav") === id);
+    });
+  }
+
+  if (navLinks.length && docSections.length) {
+    navLinks.forEach(function (link) {
+      link.addEventListener("click", function () {
+        var targetId = link.getAttribute("data-doc-nav");
+        if (targetId) {
+          setActiveDocNav(targetId);
+          var targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            targetEl.classList.add("is-visible");
+          }
+        }
+      });
+    });
+
+    if ("IntersectionObserver" in window) {
+      var observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              setActiveDocNav(entry.target.id);
+            }
+          });
+        },
+        { rootMargin: "-22% 0px -64% 0px", threshold: 0.02 }
+      );
+      docSections.forEach(function (sec) {
+        observer.observe(sec);
+      });
+    }
+  }
+
+  // 2. Migrated FAQ Accordion, Search, Category Filter & Keyboard Navigation
   var searchInput = document.getElementById("faq-search-input");
   var clearBtn = document.getElementById("faq-search-clear");
   var resetBtn = document.getElementById("faq-reset-filters");
   var countEl = document.getElementById("faq-result-count");
   var emptyEl = document.getElementById("faq-empty-state");
   var sections = Array.from(document.querySelectorAll("[data-faq-section]"));
-  var items = Array.from(document.querySelectorAll("[data-faq-item]"));
   var catBtns = Array.from(document.querySelectorAll("[data-faq-cat]"));
   var triggers = Array.from(document.querySelectorAll(".accordion-trigger"));
   var activeCategory = "all";
