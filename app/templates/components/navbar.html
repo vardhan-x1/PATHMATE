@@ -13,11 +13,20 @@
       {% if show_main_nav %}
         <nav class="navbar-nav" aria-label="Main navigation">
           <ul class="nav-links nav-links--desktop">
-            <li><a href="{{ url_for('dashboard.index') }}#home" data-scroll-spy="home" class="nav-link {{ 'is-active' if ep.startswith('dashboard.') }}">{{ icon('house', 15) }} <span>Home</span></a></li>
-            <li><a href="{{ url_for('dashboard.index') }}#interests" data-scroll-spy="interests" class="nav-link">{{ icon('compass', 15) }} <span>Interest</span></a></li>
-            <li><a href="{{ url_for('dashboard.index') }}#explore" data-scroll-spy="explore" class="nav-link">{{ icon('binoculars', 15) }} <span>Explore</span></a></li>
-            <li><a href="{{ url_for('dashboard.index') }}#pathway" data-scroll-spy="pathway" class="nav-link">{{ icon('route', 15) }} <span>Pathway</span></a></li>
-            <li><a href="{{ url_for('dashboard.index') }}#orbit-ai" data-scroll-spy="orbit-ai" class="nav-link">{{ icon('orbit', 15) }} <span>Orbit AI</span></a></li>
+            {% if mode == 'dashboard' %}
+              <li><a href="{{ url_for('dashboard.index') }}#home" data-scroll-spy="home" class="nav-link {{ 'is-active' if ep.startswith('dashboard.') }}">{{ icon('house', 15) }} <span>Home</span></a></li>
+              <li><a href="{{ url_for('dashboard.index') }}#interests" data-scroll-spy="interests" class="nav-link">{{ icon('compass', 15) }} <span>Interest</span></a></li>
+              <li><a href="{{ url_for('dashboard.index') }}#explore" data-scroll-spy="explore" class="nav-link">{{ icon('binoculars', 15) }} <span>Explore</span></a></li>
+              <li><a href="{{ url_for('dashboard.index') }}#pathway" data-scroll-spy="pathway" class="nav-link">{{ icon('route', 15) }} <span>Pathway</span></a></li>
+              <li><a href="{{ url_for('dashboard.index') }}#orbit-ai" data-scroll-spy="orbit-ai" class="nav-link">{{ icon('orbit', 15) }} <span>Orbit AI</span></a></li>
+            {% else %}
+              <li><a href="{{ url_for('dashboard.index') }}" class="nav-link {{ 'is-active' if ep.startswith('dashboard.') }}">{{ icon('house', 15) }} <span>Home</span></a></li>
+              <li><a href="{{ url_for('interests.index') }}" class="nav-link {{ 'is-active' if ep.startswith('interests.') }}">{{ icon('compass', 15) }} <span>Interest</span></a></li>
+              <li><a href="{{ url_for('explore.index') }}" class="nav-link {{ 'is-active' if ep.startswith('explore.') }}">{{ icon('binoculars', 15) }} <span>Explore</span></a></li>
+              <li><a href="{{ url_for('scholarships.index') }}" class="nav-link {{ 'is-active' if ep.startswith('scholarships.') }}">{{ icon('award', 15) }} <span>Scholarships</span></a></li>
+              <li><a href="{{ url_for('colleges.index') }}" class="nav-link {{ 'is-active' if ep.startswith('colleges.') }}">{{ icon('school', 15) }} <span>Colleges</span></a></li>
+              <li><a href="{{ url_for('orbit_ai.index') }}" class="nav-link {{ 'is-active' if ep.startswith('orbit_ai.') }}">{{ icon('orbit', 15) }} <span>Orbit AI</span></a></li>
+            {% endif %}
           </ul>
         </nav>
       {% endif %}
@@ -96,10 +105,19 @@
 
 {% if current_user.is_authenticated and mode != 'public' %}
   <div id="mobile-nav-drawer" class="mobile-drawer" aria-label="Mobile navigation" aria-hidden="true">
-    <a href="{{ url_for('dashboard.index') }}#home" data-scroll-spy="home" class="nav-link {{ 'is-active' if ep.startswith('dashboard.') }}">{{ icon('house', 16) }} Home</a>
-    <a href="{{ url_for('dashboard.index') }}#interests" data-scroll-spy="interests" class="nav-link">{{ icon('compass', 16) }} Interest</a>
-    <a href="{{ url_for('dashboard.index') }}#explore" data-scroll-spy="explore" class="nav-link">{{ icon('binoculars', 16) }} Explore</a>
-    <a href="{{ url_for('dashboard.index') }}#pathway" data-scroll-spy="pathway" class="nav-link">{{ icon('route', 16) }} Pathway</a>
-    <a href="{{ url_for('dashboard.index') }}#orbit-ai" data-scroll-spy="orbit-ai" class="nav-link">{{ icon('orbit', 16) }} Orbit AI</a>
+    {% if mode == 'dashboard' %}
+      <a href="{{ url_for('dashboard.index') }}#home" data-scroll-spy="home" class="nav-link {{ 'is-active' if ep.startswith('dashboard.') }}">{{ icon('house', 16) }} Home</a>
+      <a href="{{ url_for('dashboard.index') }}#interests" data-scroll-spy="interests" class="nav-link">{{ icon('compass', 16) }} Interest</a>
+      <a href="{{ url_for('dashboard.index') }}#explore" data-scroll-spy="explore" class="nav-link">{{ icon('binoculars', 16) }} Explore</a>
+      <a href="{{ url_for('dashboard.index') }}#pathway" data-scroll-spy="pathway" class="nav-link">{{ icon('route', 16) }} Pathway</a>
+      <a href="{{ url_for('dashboard.index') }}#orbit-ai" data-scroll-spy="orbit-ai" class="nav-link">{{ icon('orbit', 16) }} Orbit AI</a>
+    {% else %}
+      <a href="{{ url_for('dashboard.index') }}" class="nav-link {{ 'is-active' if ep.startswith('dashboard.') }}">{{ icon('house', 16) }} Home</a>
+      <a href="{{ url_for('interests.index') }}" class="nav-link {{ 'is-active' if ep.startswith('interests.') }}">{{ icon('compass', 16) }} Interest</a>
+      <a href="{{ url_for('explore.index') }}" class="nav-link {{ 'is-active' if ep.startswith('explore.') }}">{{ icon('binoculars', 16) }} Explore</a>
+      <a href="{{ url_for('scholarships.index') }}" class="nav-link {{ 'is-active' if ep.startswith('scholarships.') }}">{{ icon('award', 16) }} Scholarships</a>
+      <a href="{{ url_for('colleges.index') }}" class="nav-link {{ 'is-active' if ep.startswith('colleges.') }}">{{ icon('school', 16) }} Colleges</a>
+      <a href="{{ url_for('orbit_ai.index') }}" class="nav-link {{ 'is-active' if ep.startswith('orbit_ai.') }}">{{ icon('orbit', 16) }} Orbit AI</a>
+    {% endif %}
   </div>
 {% endif %}

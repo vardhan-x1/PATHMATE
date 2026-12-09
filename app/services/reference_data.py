@@ -230,3 +230,113 @@ def get_explore_sectors_with_counts() -> list[SimpleNamespace]:
         ]
 
     return get_or_set("public:explore_sectors", _load)
+
+
+def get_orbit_reference_catalog() -> dict:
+    """Return cached compact public reference tuples for zero-query Orbit AI grounding."""
+
+    def _load() -> dict:
+        sectors = [
+            {
+                "name": s.name,
+                "short_description": s.short_description,
+                "overall_rating": s.overall_rating,
+                "future_demand_rating": s.future_demand_rating,
+                "search": f"{s.name} {s.short_description}".lower(),
+            }
+            for s in Sector.query.options(
+                load_only(
+                    Sector.id,
+                    Sector.name,
+                    Sector.short_description,
+                    Sector.overall_rating,
+                    Sector.future_demand_rating,
+                )
+            )
+            .order_by(Sector.id.asc())
+            .all()
+        ]
+
+        careers = [
+            {
+                "title": c.title,
+                "sector_name": c.sector.name if c.sector else "",
+                "entry_salary_min": c.entry_salary_min,
+                "entry_salary_max": c.entry_salary_max,
+                "mid_salary_min": c.mid_salary_min,
+                "mid_salary_max": c.mid_salary_max,
+                "education_requirements": c.education_requirements,
+                "skills": list((c.skills_json or [])[:5]),
+                "search": f"{c.title} {c.description}".lower(),
+            }
+            for c in Career.query.options(
+                joinedload(Career.sector).load_only(Sector.id, Sector.name),
+                load_only(
+                    Career.id,
+                    Career.sector_id,
+                    Career.title,
+                    Career.description,
+                    Career.entry_salary_min,
+                    Career.entry_salary_max,
+                    Career.mid_salary_min,
+                    Career.mid_salary_max,
+                    Career.education_requirements,
+                    Career.skills_json,
+                ),
+            ).all()
+        ]
+
+        colleges = [
+            {
+                "name": col.name,
+                "location": col.location,
+                "college_type": col.college_type,
+                "courses": list(col.courses_json or []),
+                "verification_status": col.verification_status,
+                "annual_fee_min": col.annual_fee_min,
+                "annual_fee_max": col.annual_fee_max,
+                "search": f"{col.name} {col.city}".lower(),
+            }
+            for col in College.query.options(
+                load_only(
+                    College.id,
+                    College.name,
+                    College.city,
+                    College.location,
+                    College.college_type,
+                    College.courses_json,
+                    College.verification_status,
+                    College.annual_fee_min,
+                    College.annual_fee_max,
+                )
+            ).all()
+        ]
+
+        scholarships = [
+            {
+                "name": sch.name,
+                "provider": sch.provider,
+                "award_summary": sch.award_summary,
+                "official_application_url": sch.official_application_url,
+                "search": sch.name.lower(),
+            }
+            for sch in Scholarship.query.options(
+                load_only(
+                    Scholarship.id,
+                    Scholarship.name,
+                    Scholarship.provider,
+                    Scholarship.award_summary,
+                    Scholarship.official_application_url,
+                )
+            ).all()
+        ]
+
+        return {
+            "sector_names": [s["name"] for s in sectors],
+            "sectors": sectors,
+            "careers": careers,
+            "colleges": colleges,
+            "scholarships": scholarships,
+        }
+
+    return get_or_set("public:orbit_catalog", _load)

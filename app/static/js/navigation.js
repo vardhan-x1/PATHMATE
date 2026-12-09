@@ -65,8 +65,10 @@
 
         var active = false;
         if (path === "/dashboard" && linkUrl.pathname === "/dashboard") {
-          active = linkHash === effectiveDashHash;
+          active = !linkHash || linkHash === effectiveDashHash;
         } else if (linkUrl.pathname === path && !linkHash) {
+          active = true;
+        } else if (path.indexOf("/sectors/") === 0 && linkUrl.pathname === "/explore") {
           active = true;
         }
         link.classList.toggle("is-active", active);

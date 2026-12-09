@@ -12,15 +12,11 @@ import markdown as md_lib
 import requests
 from flask import current_app
 from markupsafe import Markup
-from sqlalchemy import or_
 
 from app.extensions import db
-from app.models.career import Career
-from app.models.college import College
 from app.models.orbit import OrbitConversation, OrbitMessage
-from app.models.scholarship import Scholarship
-from app.models.sector import Sector
 from app.models.user import utcnow
+from app.services.reference_data import get_orbit_reference_catalog
 
 _ORIGINAL_REQUESTS_POST = requests.post
 _HTTP_SESSION = requests.Session()
@@ -50,8 +46,18 @@ _IDENTITY_PATTERNS = (
 _DETAILED_MARKERS = (
     "roadmap", "step by step", "step-by-step", "detailed", "in detail",
     "thoroughly", "study plan", "preparation plan", "prep plan", "compare",
-    "comparison", "difference between", "full guide", "complete guide",
-    "syllabus", "curriculum", "month by month", "week by week", "break down",
+    "comparison", "difference between", "differences between", "full guide",
+    "complete guide", "syllabus", "curriculum", "month by month",
+    "week by week", "break down", "which is better", "which one is better",
+    "pros and cons", "advantages", "disadvantages", "tradeoff", "trade-off",
+    "should i choose", "should i take", "pathway", "lateral entry",
+    "after 10th", "after 12th", "explain",
+)
+
+_COMPARISON_MARKERS = (
+    "compare", "comparison", "difference between", "differences between",
+    "which is better", "which one is better", "pros and cons", "better option",
+    "advantages and disadvantages", "should i choose", "should i take",
 )
 
 CAREER_EDU_KEYWORDS = {
@@ -167,12 +173,26 @@ def _is_casual_or_identity(prompt: str) -> bool:
     return any(re.match(pat, norm) for pat in _IDENTITY_PATTERNS)
 
 
+def _is_comparison_prompt(prompt: str) -> bool:
+    """Detect whether the prompt asks to compare two or more educational/career options."""
+    lower = (prompt or "").strip().lower()
+    if not lower:
+        return False
+    if any(marker in lower for marker in _COMPARISON_MARKERS):
+        return True
+    if re.search(r"\bvs\.?\b", lower):
+        return True
+    if re.search(r"\bbetween\b.+\band\b", lower):
+        return True
+    return False
+
+
 def _classify_prompt_mode(prompt: str) -> str:
     """Classify prompt into 'casual', 'detailed', or 'standard' for response length & token tuning."""
     if _is_casual_or_identity(prompt):
         return "casual"
     lower = (prompt or "").strip().lower()
-    if any(marker in lower for marker in _DETAILED_MARKERS) or re.search(r"\bvs\.?\b", lower):
+    if _is_comparison_prompt(lower) or any(marker in lower for marker in _DETAILED_MARKERS):
         return "detailed"
     return "standard"
 
@@ -205,10 +225,12 @@ def is_in_career_education_scope(prompt: str, has_prior_context: bool = False) -
 
 
 def _gather_database_context(prompt: str, prior_messages: list[dict] | None = None) -> str:
-    """Query structured PATHMATE records relevant to terms in the prompt (and immediate context)."""
+    """Match structured PATHMATE records from cached catalog without redundant SQL queries."""
     stop = {
         "what", "how", "can", "for", "the", "and", "with", "best", "should",
         "love", "like", "subject", "about", "give", "detailed", "tell", "need",
+        "between", "which", "better", "career", "path", "option", "options",
+        "vs", "after", "from", "into", "more", "than", "this", "that", "your",
     }
     search_text = prompt.lower()
     words = [w for w in re.findall(r"[a-zA-Z0-9]{3,}", search_text) if w not in stop]
@@ -217,64 +239,70 @@ def _gather_database_context(prompt: str, prior_messages: list[dict] | None = No
         extra = [w for w in re.findall(r"[a-zA-Z0-9]{3,}", prior_text.lower()) if w not in stop and w not in words]
         words.extend(extra[:3])
 
+    catalog = get_orbit_reference_catalog()
     snippets: list[str] = []
 
     if words:
-        filters = [
-            Career.title.ilike(f"%{w}%") | Career.description.ilike(f"%{w}%")
-            for w in words[:4]
-        ]
-        careers = Career.query.filter(or_(*filters)).limit(3).all()
-        for c in careers:
+        career_terms = words[:4]
+        matched_careers = [
+            c for c in catalog["careers"]
+            if any(term in c["search"] for term in career_terms)
+        ][:3]
+        for c in matched_careers:
             snippets.append(
-                f"Career '{c.title}' ({c.sector.name if c.sector else ''}): "
-                f"Est. entry {c.entry_salary_min:,}-{c.entry_salary_max:,} INR/yr, "
-                f"mid {c.mid_salary_min:,}-{c.mid_salary_max:,} INR/yr; "
-                f"Ed: {c.education_requirements}; Skills: {', '.join((c.skills_json or [])[:5])}."
+                f"Career '{c['title']}' ({c['sector_name']}): "
+                f"Est. entry {c['entry_salary_min']:,}-{c['entry_salary_max']:,} INR/yr, "
+                f"mid {c['mid_salary_min']:,}-{c['mid_salary_max']:,} INR/yr; "
+                f"Ed: {c['education_requirements']}; Skills: {', '.join(c['skills'])}."
             )
 
-        sec_filters = [
-            Sector.name.ilike(f"%{w}%") | Sector.short_description.ilike(f"%{w}%")
-            for w in words[:4]
-        ]
-        sectors = Sector.query.filter(or_(*sec_filters)).limit(2).all()
-        for s in sectors:
+        matched_sectors = [
+            s for s in catalog["sectors"]
+            if any(term in s["search"] for term in career_terms)
+        ][:2]
+        for s in matched_sectors:
             snippets.append(
-                f"Sector '{s.name}': est. rating {s.overall_rating}/5, "
-                f"demand {s.future_demand_rating}/5. {s.short_description}"
+                f"Sector '{s['name']}': est. rating {s['overall_rating']}/5, "
+                f"demand {s['future_demand_rating']}/5. {s['short_description']}"
             )
 
-        col_filters = [College.name.ilike(f"%{w}%") | College.city.ilike(f"%{w}%") for w in words[:3]]
-        colleges = College.query.filter(or_(*col_filters)).limit(2).all()
-        for col in colleges:
+        entity_terms = words[:3]
+        matched_colleges = [
+            col for col in catalog["colleges"]
+            if any(term in col["search"] for term in entity_terms)
+        ][:2]
+        for col in matched_colleges:
             courses_note = (
-                f"Verified courses: {', '.join(col.courses_json or [])}. "
-                if col.verification_status in ("institutional_reference", "portal_reference", "verified_portal")
+                f"Verified courses: {', '.join(col['courses'])}. "
+                if col["verification_status"] in ("institutional_reference", "portal_reference", "verified_portal")
                 else "Course list pending verification (check official portal). "
             )
             snippets.append(
-                f"College '{col.name}' ({col.location}, {col.college_type}): "
+                f"College '{col['name']}' ({col['location']}, {col['college_type']}): "
                 f"{courses_note}"
-                f"Approx fee {col.annual_fee_min:,}-{col.annual_fee_max:,} INR [{col.verification_status}]."
+                f"Approx fee {col['annual_fee_min']:,}-{col['annual_fee_max']:,} INR [{col['verification_status']}]."
             )
 
-        sch_filters = [Scholarship.name.ilike(f"%{w}%") for w in words[:3]]
-        scholarships = Scholarship.query.filter(or_(*sch_filters)).limit(2).all()
-        for sch in scholarships:
+        matched_scholarships = [
+            sch for sch in catalog["scholarships"]
+            if any(term in sch["search"] for term in entity_terms)
+        ][:2]
+        for sch in matched_scholarships:
             snippets.append(
-                f"Scholarship '{sch.name}' ({sch.provider}): {sch.award_summary}; "
-                f"Portal: {sch.official_application_url}."
+                f"Scholarship '{sch['name']}' ({sch['provider']}): {sch['award_summary']}; "
+                f"Portal: {sch['official_application_url']}."
             )
 
-    sector_names = [s.name for s in Sector.query.order_by(Sector.id.asc()).all()]
+    sector_names = catalog["sector_names"]
     if sector_names:
         snippets.append(f"PATHMATE covers {len(sector_names)} sectors: {', '.join(sector_names)}.")
 
     return "\n".join(snippets)
 
 
-_AI_REQUEST_TIMEOUT_SECONDS = 12
+_AI_REQUEST_TIMEOUT_SECONDS = 25
 _AI_MAX_RETRIES = 2
+_AI_MAX_CONTINUATIONS = 2
 _AI_BASE_BACKOFF_SECONDS = 0.5
 _AI_MAX_BACKOFF_WAIT_SECONDS = 2.0
 _TRANSIENT_HTTP_STATUSES = {500, 502, 503, 504}
@@ -500,13 +528,18 @@ def _build_gemini_endpoint(base_url: str, model: str, stream: bool = False) -> s
 def _generation_params(mode: str) -> tuple[float, int]:
     """Return (temperature, max_output_tokens) tuned for prompt complexity."""
     if mode == "casual":
-        return 0.5, 96
+        return 0.5, 160
     if mode == "detailed":
-        return 0.4, 850
-    return 0.4, 320
+        return 0.4, 2400
+    return 0.4, 1024
 
 
-def _build_system_prompt(mode: str, db_context: str = "", has_prior: bool = False) -> str:
+def _build_system_prompt(
+    mode: str,
+    db_context: str = "",
+    has_prior: bool = False,
+    is_comparison: bool = False,
+) -> str:
     """Build a compact, conversational system prompt tailored to the message type."""
     if mode == "casual":
         return (
@@ -520,11 +553,19 @@ def _build_system_prompt(mode: str, db_context: str = "", has_prior: bool = Fals
             + ("- Conversation is already active; do not repeat your introduction." if has_prior else "")
         )
 
-    length_rule = (
-        "- Provide a structured, detailed answer using clear Markdown headings and concise bullets."
-        if mode == "detailed"
-        else "- Simple questions: answer directly in 1–3 sentences. Normal questions: keep it concise and readable without excessive bolding or headings."
-    )
+    if is_comparison:
+        length_rule = (
+            "- Comparison question: provide a complete, well-structured Markdown answer covering: "
+            "(1) Direct Verdict, (2) Side-by-Side Comparison of Both Options (explain each route's timeline, "
+            "subjects/curriculum, and admission pathways such as traditional B.Tech vs lateral-entry B.Tech where relevant), "
+            "(3) Advantages & Disadvantages of Each, (4) Career Impact, (5) Practical Recommendation, and (6) Conclusion. "
+            "Finish every section cleanly without stopping mid-sentence."
+        )
+    elif mode == "detailed":
+        length_rule = "- Provide a complete, well-structured answer using clear Markdown headings and concise bullets. Complete every section cleanly."
+    else:
+        length_rule = "- Simple questions: answer directly in 1–3 complete sentences. Normal questions: keep it concise, clear, and complete without unnecessary filler."
+
     continuity_rule = (
         "- Ongoing chat: answer follow-ups directly using conversation history; never re-introduce yourself."
         if has_prior
@@ -537,7 +578,7 @@ def _build_system_prompt(mode: str, db_context: str = "", has_prior: bool = Fals
         "Scope: career paths, education pathways, colleges, scholarships, skills, certifications, study plans, and interviews. "
         "If off-topic, respond briefly and naturally, then steer back to career or education.\n"
         "Style:\n"
-        "- Sound natural and direct. Never repeat the user's question or add generic wrap-up conclusions.\n"
+        "- Sound natural and direct. Never repeat the user's question verbatim.\n"
         f"{continuity_rule}\n"
         f"{length_rule}\n"
         "- Never invent official rankings, exact cutoffs, verified deadlines, or guaranteed salaries; frame salaries and demand as estimates.\n"
@@ -615,11 +656,67 @@ def _send_provider_request(
     return post_fn(endpoint, **req_kwargs)
 
 
+_TOKEN_LIMIT_REASONS = {"MAX_TOKENS", "length"}
+_CONTINUATION_INSTRUCTION = (
+    "Continue directly from the exact character or sentence where your previous message stopped. "
+    "Do not repeat any previously written headings, sentences, or bullet points; finish completing the answer cleanly."
+)
+
+
+def _strip_continuation_overlap(existing: str, addition: str) -> str:
+    """Return only the non-overlapping suffix of a continuation piece."""
+    if not existing:
+        return addition or ""
+    if not addition:
+        return ""
+    max_overlap = min(len(existing), len(addition), 240)
+    for overlap_len in range(max_overlap, 11, -1):
+        if existing.endswith(addition[:overlap_len]):
+            return addition[overlap_len:]
+    return addition
+
+
+def _merge_continuation(existing: str, addition: str) -> tuple[str, str]:
+    """Merge continuation cleanly with overlap removal; return (merged_full, delta_added)."""
+    tail = _strip_continuation_overlap(existing, addition)
+    if not tail:
+        return existing, ""
+    if (
+        existing
+        and not existing[-1].isspace()
+        and not tail[0].isspace()
+        and existing[-1] in ".!?:;)"
+        and tail[0].isalnum()
+    ):
+        delta = f" {tail}"
+    else:
+        delta = tail
+    return f"{existing}{delta}", delta
+
+
+def _extract_finish_reason(provider: str, data: dict) -> str | None:
+    """Extract provider candidate finish reason if present."""
+    if not isinstance(data, dict):
+        return None
+    if provider == "gemini":
+        candidates = data.get("candidates") or []
+        if not candidates or not isinstance(candidates[0], dict):
+            return None
+        reason = candidates[0].get("finishReason")
+        return str(reason) if reason else None
+    choices = data.get("choices") or []
+    if not choices or not isinstance(choices[0], dict):
+        return None
+    reason = choices[0].get("finish_reason")
+    return str(reason) if reason else None
+
+
 def _extract_reply_text(provider: str, model: str, data: dict, duration_ms: int, attempts: int) -> tuple[bool, str, int, dict]:
     """Extract candidate text cleanly or return safe failure if empty/blocked."""
     if not isinstance(data, dict):
         _log_ai_event("warning", provider, model, 200, "INVALID_RESPONSE", duration_ms, attempts, "non-dict JSON payload")
         return False, "Orbit AI received an unexpected response format. Please try again.", 502, {"retryable": True}
+    finish_reason = _extract_finish_reason(provider, data)
     if provider == "gemini":
         prompt_feedback = data.get("promptFeedback") or {}
         block_reason = prompt_feedback.get("blockReason")
@@ -631,10 +728,9 @@ def _extract_reply_text(provider: str, model: str, data: dict, duration_ms: int,
         parts = (candidates[0].get("content") or {}).get("parts") or []
         reply_text = "".join(p.get("text", "") for p in parts if isinstance(p, dict)).strip()
         if not reply_text:
-            finish_reason = candidates[0].get("finishReason", "UNKNOWN")
-            _log_ai_event("warning", provider, model, 200, "EMPTY_CANDIDATE", duration_ms, attempts, f"finishReason={finish_reason}")
+            _log_ai_event("warning", provider, model, 200, "EMPTY_CANDIDATE", duration_ms, attempts, f"finishReason={finish_reason or 'UNKNOWN'}")
             return False, "Orbit AI returned an empty response. Please try rephrasing.", 502, {"retryable": True}
-        return True, reply_text, 200, {}
+        return True, reply_text, 200, {"finish_reason": finish_reason}
 
     choices = data.get("choices") or []
     if not choices:
@@ -642,9 +738,9 @@ def _extract_reply_text(provider: str, model: str, data: dict, duration_ms: int,
         return False, "Orbit AI did not return a response.", 502, {"retryable": True}
     reply_text = ((choices[0].get("message") or {}).get("content") or "").strip()
     if not reply_text:
-        _log_ai_event("warning", provider, model, 200, "EMPTY_CHOICE", duration_ms, attempts, "empty choice content")
+        _log_ai_event("warning", provider, model, 200, "EMPTY_CHOICE", duration_ms, attempts, f"finishReason={finish_reason or 'UNKNOWN'}")
         return False, "Orbit AI returned an empty response.", 502, {"retryable": True}
-    return True, reply_text, 200, {}
+    return True, reply_text, 200, {"finish_reason": finish_reason}
 
 
 def _resolve_provider_config() -> tuple[str, str, str, str]:
@@ -656,24 +752,17 @@ def _resolve_provider_config() -> tuple[str, str, str, str]:
     return provider, api_key, model, base_url
 
 
-def _call_external_ai(
+def _call_provider_once(
+    provider: str,
+    model: str,
+    base_url: str,
+    api_key: str,
     system_prompt: str,
     messages: list[dict],
     temperature: float = 0.4,
-    max_output_tokens: int = 320,
+    max_output_tokens: int = 1024,
 ) -> tuple[bool, str, int, dict]:
-    """Send chat completion request to Gemini or OpenAI-compatible endpoint with bounded transient retries."""
-    provider, api_key, model, base_url = _resolve_provider_config()
-
-    if not api_key:
-        _log_ai_event("error", provider, model, 503, "MISSING_API_KEY", 0, 0, "ORBIT_AI_API_KEY is missing")
-        return (
-            False,
-            "Orbit AI is not configured on the server yet (missing ORBIT_AI_API_KEY). Please verify server configuration.",
-            503,
-            {"retryable": False, "error_type": "MISSING_API_KEY"},
-        )
-
+    """Execute one logical provider turn with bounded transient retries."""
     started = time.monotonic()
     for attempt in range(_AI_MAX_RETRIES + 1):
         attempts_so_far = attempt + 1
@@ -804,12 +893,73 @@ def _call_external_ai(
     )
 
 
+def _call_external_ai(
+    system_prompt: str,
+    messages: list[dict],
+    temperature: float = 0.4,
+    max_output_tokens: int = 1024,
+) -> tuple[bool, str, int, dict]:
+    """Call AI provider and automatically continue when output terminates at token limits."""
+    provider, api_key, model, base_url = _resolve_provider_config()
+
+    if not api_key:
+        _log_ai_event("error", provider, model, 503, "MISSING_API_KEY", 0, 0, "ORBIT_AI_API_KEY is missing")
+        return (
+            False,
+            "Orbit AI is not configured on the server yet (missing ORBIT_AI_API_KEY). Please verify server configuration.",
+            503,
+            {"retryable": False, "error_type": "MISSING_API_KEY"},
+        )
+
+    ok, reply, code, meta = _call_provider_once(
+        provider,
+        model,
+        base_url,
+        api_key,
+        system_prompt,
+        messages,
+        temperature=temperature,
+        max_output_tokens=max_output_tokens,
+    )
+    if not ok:
+        return False, reply, code, meta
+
+    accumulated = reply
+    finish_reason = meta.get("finish_reason")
+    for _ in range(_AI_MAX_CONTINUATIONS):
+        if finish_reason not in _TOKEN_LIMIT_REASONS:
+            break
+        cont_messages = messages + [
+            {"role": "assistant", "content": accumulated},
+            {"role": "user", "content": _CONTINUATION_INSTRUCTION},
+        ]
+        cont_ok, cont_reply, _, cont_meta = _call_provider_once(
+            provider,
+            model,
+            base_url,
+            api_key,
+            system_prompt,
+            cont_messages,
+            temperature=temperature,
+            max_output_tokens=max_output_tokens,
+        )
+        if not cont_ok:
+            return True, accumulated, 200, {"incomplete": True, "finish_reason": finish_reason}
+        accumulated, delta_added = _merge_continuation(accumulated, cont_reply)
+        finish_reason = cont_meta.get("finish_reason")
+        if not delta_added:
+            break
+
+    still_truncated = finish_reason in _TOKEN_LIMIT_REASONS
+    return True, accumulated, 200, {"incomplete": still_truncated, "finish_reason": finish_reason}
+
+
 def _prepare_orbit_turn(
     user,
     prompt: str,
     conversation_id: int | None = None,
 ) -> tuple[bool, dict, int]:
-    """Validate input, resolve conversation, fetch bounded history, and check scope."""
+    """Validate input, resolve conversation & history without holding open DB write locks, and check scope."""
     if not isinstance(prompt, str):
         return False, {"error": "Please enter a question for Orbit AI."}, 400
     cleaned = prompt.replace("\x00", "").strip()
@@ -823,41 +973,47 @@ def _prepare_orbit_turn(
         conv = OrbitConversation.query.filter_by(
             id=conversation_id, user_id=user.id
         ).first()
-    if conv is None:
-        title = cleaned[:56] + ("..." if len(cleaned) > 56 else "")
-        conv = OrbitConversation(user_id=user.id, title=title)
-        db.session.add(conv)
-        db.session.flush()
 
-    recent_rows = (
-        OrbitMessage.query.filter_by(conversation_id=conv.id)
-        .order_by(OrbitMessage.id.desc())
-        .limit(6)
-        .all()
-    )
-    prior_messages = [
-        {"role": m.role, "content": m.content}
-        for m in reversed(recent_rows)
-    ]
+    default_title = cleaned[:56] + ("..." if len(cleaned) > 56 else "")
+    conv_id = conv.id if conv is not None else None
+    conv_title = conv.title if conv is not None else default_title
+
+    prior_messages: list[dict] = []
+    if conv_id is not None:
+        recent_rows = (
+            OrbitMessage.query.filter_by(conversation_id=conv_id)
+            .order_by(OrbitMessage.id.desc())
+            .limit(6)
+            .all()
+        )
+        prior_messages = [
+            {"role": m.role, "content": m.content}
+            for m in reversed(recent_rows)
+        ]
+        # End read transaction before external HTTP calls so no Postgres connection sits idle in txn.
+        db.session.rollback()
+
     has_prior = len(prior_messages) > 0
 
-    user_msg = OrbitMessage(conversation_id=conv.id, role="user", content=cleaned)
-    db.session.add(user_msg)
-
     if not is_in_career_education_scope(cleaned, has_prior_context=has_prior):
+        conv_obj = conv if conv_id is not None else OrbitConversation(user_id=user.id, title=default_title)
+        if conv_id is None:
+            db.session.add(conv_obj)
+            db.session.flush()
+        user_msg = OrbitMessage(conversation_id=conv_obj.id, role="user", content=cleaned)
         assistant_msg = OrbitMessage(
-            conversation_id=conv.id, role="assistant", content=OFF_TOPIC_REFUSAL
+            conversation_id=conv_obj.id, role="assistant", content=OFF_TOPIC_REFUSAL
         )
-        db.session.add(assistant_msg)
-        conv.updated_at = utcnow()
+        conv_obj.updated_at = utcnow()
+        db.session.add_all([user_msg, assistant_msg])
         db.session.commit()
         return (
             True,
             {
                 "refused": True,
                 "response": {
-                    "conversation_id": conv.id,
-                    "title": conv.title,
+                    "conversation_id": conv_obj.id,
+                    "title": conv_obj.title,
                     "reply": OFF_TOPIC_REFUSAL,
                     "reply_html": str(render_markdown_safe(OFF_TOPIC_REFUSAL)),
                     "refused": True,
@@ -867,8 +1023,14 @@ def _prepare_orbit_turn(
         )
 
     mode = _classify_prompt_mode(cleaned)
+    is_comparison = _is_comparison_prompt(cleaned)
     db_context = "" if mode == "casual" else _gather_database_context(cleaned, prior_messages=prior_messages)
-    system_prompt = _build_system_prompt(mode, db_context=db_context, has_prior=has_prior)
+    system_prompt = _build_system_prompt(
+        mode,
+        db_context=db_context,
+        has_prior=has_prior,
+        is_comparison=is_comparison,
+    )
     temperature, max_output_tokens = _generation_params(mode)
     recent_history = prior_messages + [{"role": "user", "content": cleaned}]
 
@@ -876,7 +1038,10 @@ def _prepare_orbit_turn(
         True,
         {
             "refused": False,
-            "conv": conv,
+            "user_id": user.id,
+            "conv_id": conv_id,
+            "conv_title": conv_title,
+            "user_prompt": cleaned,
             "system_prompt": system_prompt,
             "recent_history": recent_history,
             "temperature": temperature,
@@ -886,19 +1051,39 @@ def _prepare_orbit_turn(
     )
 
 
+def _persist_orbit_turn(prep: dict, reply_text: str) -> tuple[int, str]:
+    """Atomically save conversation + user prompt + assistant reply after AI generation succeeds."""
+    conv = None
+    if prep["conv_id"] is not None:
+        conv = OrbitConversation.query.filter_by(
+            id=prep["conv_id"], user_id=prep["user_id"]
+        ).first()
+    if conv is None:
+        conv = OrbitConversation(user_id=prep["user_id"], title=prep["conv_title"])
+        db.session.add(conv)
+        db.session.flush()
+
+    now = utcnow()
+    user_msg = OrbitMessage(conversation_id=conv.id, role="user", content=prep["user_prompt"], created_at=now)
+    assistant_msg = OrbitMessage(conversation_id=conv.id, role="assistant", content=reply_text, created_at=now)
+    conv.updated_at = now
+    db.session.add_all([user_msg, assistant_msg])
+    db.session.commit()
+    return conv.id, conv.title
+
+
 def process_orbit_message(
     user,
     prompt: str,
     conversation_id: int | None = None,
 ) -> tuple[bool, dict, int]:
-    """Validate, persist, and answer a user prompt via Orbit AI."""
+    """Validate, answer via Orbit AI (with MAX_TOKENS continuation), and persist turn atomically."""
     ok, prep, status = _prepare_orbit_turn(user, prompt, conversation_id)
     if not ok:
         return False, prep, status
     if prep["refused"]:
         return True, prep["response"], 200
 
-    conv = prep["conv"]
     ok, reply_or_error, status, meta = _call_external_ai(
         prep["system_prompt"],
         prep["recent_history"],
@@ -914,21 +1099,17 @@ def process_orbit_message(
             err_payload["error_type"] = meta["error_type"]
         return False, err_payload, status
 
-    assistant_msg = OrbitMessage(
-        conversation_id=conv.id, role="assistant", content=reply_or_error
-    )
-    db.session.add(assistant_msg)
-    conv.updated_at = utcnow()
-    db.session.commit()
+    conv_id, conv_title = _persist_orbit_turn(prep, reply_or_error)
 
     return (
         True,
         {
-            "conversation_id": conv.id,
-            "title": conv.title,
+            "conversation_id": conv_id,
+            "title": conv_title,
             "reply": reply_or_error,
             "reply_html": str(render_markdown_safe(reply_or_error)),
             "refused": False,
+            "incomplete": bool(meta.get("incomplete", False)),
         },
         200,
     )
@@ -950,8 +1131,137 @@ def _extract_stream_delta(provider: str, data: dict) -> str:
     return (choices[0].get("delta") or {}).get("content") or ""
 
 
+def _open_stream_with_retry(
+    provider: str,
+    model: str,
+    base_url: str,
+    api_key: str,
+    system_prompt: str,
+    messages: list[dict],
+    temperature: float,
+    max_output_tokens: int,
+):
+    """Open SSE provider stream with bounded transient retry prior to streaming chunks."""
+    started = time.monotonic()
+    for attempt in range(_AI_MAX_RETRIES + 1):
+        attempts_so_far = attempt + 1
+        resp = None
+        try:
+            resp = _send_provider_request(
+                provider,
+                model,
+                base_url,
+                api_key,
+                system_prompt,
+                messages,
+                temperature=temperature,
+                max_output_tokens=max_output_tokens,
+                stream=True,
+            )
+            duration_ms = int((time.monotonic() - started) * 1000)
+            if resp.status_code == 200:
+                return True, resp, None, duration_ms
+
+            error_type, detail, retry_after = _parse_provider_error(resp)
+            if hasattr(resp, "close"):
+                resp.close()
+            quota_exhausted = _is_quota_exhausted(resp.status_code, error_type, detail)
+            is_transient = (not quota_exhausted) and (
+                resp.status_code in _TRANSIENT_HTTP_STATUSES or resp.status_code == 429
+            )
+            if is_transient and attempt < _AI_MAX_RETRIES:
+                delay = _compute_backoff_delay(attempt, retry_after)
+                if delay is not None:
+                    _sleep_backoff(delay)
+                    continue
+            _, err_msg, err_status, meta = _map_provider_error(
+                resp.status_code, provider, model, error_type, detail, retry_after, duration_ms, attempts_so_far
+            )
+            return (
+                False,
+                None,
+                {
+                    "ok": False,
+                    "status": err_status,
+                    "error": err_msg,
+                    "retryable": bool(meta.get("retryable", False)),
+                    **({"retry_after": retry_after} if retry_after is not None else {}),
+                },
+                duration_ms,
+            )
+        except requests.Timeout as exc:
+            duration_ms = int((time.monotonic() - started) * 1000)
+            if attempt < 1:
+                _sleep_backoff(_compute_backoff_delay(attempt, None) or 0.5)
+                continue
+            _log_ai_event("error", provider, model, "TIMEOUT", type(exc).__name__, duration_ms, attempts_so_far, "stream timed out")
+            return (
+                False,
+                None,
+                {
+                    "ok": False,
+                    "status": 504,
+                    "error": "Orbit AI timed out waiting for a response from Gemini. Please try again.",
+                    "retryable": True,
+                },
+                duration_ms,
+            )
+        except requests.RequestException as exc:
+            duration_ms = int((time.monotonic() - started) * 1000)
+            if attempt < _AI_MAX_RETRIES:
+                _sleep_backoff(_compute_backoff_delay(attempt, None) or 0.5)
+                continue
+            _log_ai_event("error", provider, model, "NETWORK_ERROR", type(exc).__name__, duration_ms, attempts_so_far, "stream connection failure")
+            return (
+                False,
+                None,
+                {
+                    "ok": False,
+                    "status": 503,
+                    "error": "Unable to connect to the Gemini AI service due to a network error. Please check your connection and try again.",
+                    "retryable": True,
+                },
+                duration_ms,
+            )
+    return (
+        False,
+        None,
+        {
+            "ok": False,
+            "status": 503,
+            "error": "The Gemini AI service is temporarily unavailable. Please try again shortly.",
+            "retryable": True,
+        },
+        int((time.monotonic() - started) * 1000),
+    )
+
+
+def _iter_provider_sse_pass(provider: str, resp):
+    """Yield (delta_text, finish_reason) tuples parsed from an open SSE response."""
+    resp.encoding = "utf-8"
+    for raw_line in resp.iter_lines(decode_unicode=False):
+        if not raw_line:
+            continue
+        if isinstance(raw_line, bytes):
+            raw_line = raw_line.decode("utf-8", errors="replace")
+        line = raw_line.strip()
+        if not line.startswith("data:"):
+            continue
+        data_str = line[5:].strip()
+        if not data_str or data_str == "[DONE]":
+            continue
+        try:
+            parsed = json.loads(data_str)
+        except (ValueError, TypeError):
+            continue
+        delta = _extract_stream_delta(provider, parsed)
+        finish_reason = _extract_finish_reason(provider, parsed)
+        if delta or finish_reason:
+            yield delta, finish_reason
+
+
 def stream_orbit_message(user, prompt: str, conversation_id: int | None = None):
-    """Yield (event_name, payload_dict) SSE events for progressive Orbit AI replies."""
+    """Yield (event_name, payload_dict) SSE events for progressive Orbit AI replies with MAX_TOKENS continuation."""
     ok, prep, status = _prepare_orbit_turn(user, prompt, conversation_id)
     if not ok:
         yield "error", {"ok": False, "status": status, "error": prep.get("error", "Orbit AI error."), "retryable": False}
@@ -967,10 +1277,8 @@ def stream_orbit_message(user, prompt: str, conversation_id: int | None = None):
         yield "done", {"ok": True, **resp_data}
         return
 
-    conv = prep["conv"]
     provider, api_key, model, base_url = _resolve_provider_config()
     if not api_key:
-        db.session.rollback()
         _log_ai_event("error", provider, model, 503, "MISSING_API_KEY", 0, 0, "ORBIT_AI_API_KEY is missing")
         yield "error", {
             "ok": False,
@@ -981,110 +1289,148 @@ def stream_orbit_message(user, prompt: str, conversation_id: int | None = None):
         return
 
     started = time.monotonic()
-    resp = None
-    try:
-        resp = _send_provider_request(
+    accumulated = ""
+    finish_reason = None
+    incomplete = False
+    conv_id = prep["conv_id"]
+    conv_title = prep["conv_title"]
+
+    for pass_idx in range(_AI_MAX_CONTINUATIONS + 1):
+        pass_messages = prep["recent_history"]
+        if pass_idx > 0:
+            if finish_reason not in _TOKEN_LIMIT_REASONS:
+                break
+            pass_messages = prep["recent_history"] + [
+                {"role": "assistant", "content": accumulated},
+                {"role": "user", "content": _CONTINUATION_INSTRUCTION},
+            ]
+
+        opened, resp, err_payload, _ = _open_stream_with_retry(
             provider,
             model,
             base_url,
             api_key,
             prep["system_prompt"],
-            prep["recent_history"],
-            temperature=prep["temperature"],
-            max_output_tokens=prep["max_output_tokens"],
-            stream=True,
+            pass_messages,
+            prep["temperature"],
+            prep["max_output_tokens"],
         )
-        duration_ms = int((time.monotonic() - started) * 1000)
+        if not opened:
+            if pass_idx == 0:
+                yield "error", err_payload
+                return
+            incomplete = True
+            break
 
-        if resp.status_code != 200:
-            error_type, detail, retry_after = _parse_provider_error(resp)
-            _, err_msg, err_status, meta = _map_provider_error(
-                resp.status_code, provider, model, error_type, detail, retry_after, duration_ms, 1
-            )
-            db.session.rollback()
+        try:
+            pass_finish_reason = None
+            lead_buffer = ""
+            lead_flushed = pass_idx == 0
+
+            for delta, chunk_finish in _iter_provider_sse_pass(provider, resp):
+                if chunk_finish:
+                    pass_finish_reason = chunk_finish
+                if not delta:
+                    continue
+
+                if pass_idx == 0:
+                    accumulated += delta
+                    yield "chunk", {
+                        "delta": delta,
+                        "conversation_id": conv_id,
+                        "title": conv_title,
+                    }
+                elif not lead_flushed:
+                    lead_buffer += delta
+                    if len(lead_buffer) >= 180:
+                        accumulated, clean_delta = _merge_continuation(accumulated, lead_buffer)
+                        lead_flushed = True
+                        if clean_delta:
+                            yield "chunk", {
+                                "delta": clean_delta,
+                                "conversation_id": conv_id,
+                                "title": conv_title,
+                            }
+                else:
+                    accumulated += delta
+                    yield "chunk", {
+                        "delta": delta,
+                        "conversation_id": conv_id,
+                        "title": conv_title,
+                    }
+
+            if pass_idx > 0 and not lead_flushed and lead_buffer:
+                accumulated, clean_delta = _merge_continuation(accumulated, lead_buffer)
+                if clean_delta:
+                    yield "chunk", {
+                        "delta": clean_delta,
+                        "conversation_id": conv_id,
+                        "title": conv_title,
+                    }
+
+            finish_reason = pass_finish_reason
+        except requests.Timeout as exc:
+            duration_ms = int((time.monotonic() - started) * 1000)
+            _log_ai_event("error", provider, model, "TIMEOUT", type(exc).__name__, duration_ms, pass_idx + 1, "stream interrupted by timeout")
             yield "error", {
                 "ok": False,
-                "status": err_status,
-                "error": err_msg,
-                "retryable": bool(meta.get("retryable", False)),
-                **({"retry_after": retry_after} if retry_after is not None else {}),
-            }
-            return
-
-        chunks: list[str] = []
-        resp.encoding = "utf-8"
-        for raw_line in resp.iter_lines(decode_unicode=False):
-            if not raw_line:
-                continue
-            if isinstance(raw_line, bytes):
-                raw_line = raw_line.decode("utf-8", errors="replace")
-            line = raw_line.strip()
-            if not line.startswith("data:"):
-                continue
-            data_str = line[5:].strip()
-            if not data_str or data_str == "[DONE]":
-                continue
-            try:
-                parsed = json.loads(data_str)
-            except (ValueError, TypeError):
-                continue
-            delta = _extract_stream_delta(provider, parsed)
-            if delta:
-                chunks.append(delta)
-                yield "chunk", {
-                    "delta": delta,
-                    "conversation_id": conv.id,
-                    "title": conv.title,
-                }
-
-        full_reply = "".join(chunks).strip()
-        total_ms = int((time.monotonic() - started) * 1000)
-        if not full_reply:
-            db.session.rollback()
-            _log_ai_event("warning", provider, model, 200, "EMPTY_STREAM", total_ms, 1, "empty streamed reply")
-            yield "error", {
-                "ok": False,
-                "status": 502,
-                "error": "Orbit AI returned an empty response. Please try rephrasing.",
+                "status": 504,
+                "error": "Orbit AI response was interrupted by a timeout before finishing. Please try again.",
                 "retryable": True,
+                "incomplete": bool(accumulated),
             }
             return
+        except requests.RequestException as exc:
+            duration_ms = int((time.monotonic() - started) * 1000)
+            _log_ai_event("error", provider, model, "NETWORK_ERROR", type(exc).__name__, duration_ms, pass_idx + 1, "stream interrupted by network error")
+            yield "error", {
+                "ok": False,
+                "status": 503,
+                "error": "Orbit AI connection was interrupted before finishing. Please check your connection and try again.",
+                "retryable": True,
+                "incomplete": bool(accumulated),
+            }
+            return
+        finally:
+            if resp is not None and hasattr(resp, "close"):
+                resp.close()
 
-        assistant_msg = OrbitMessage(conversation_id=conv.id, role="assistant", content=full_reply)
-        db.session.add(assistant_msg)
-        conv.updated_at = utcnow()
-        db.session.commit()
-        _log_ai_event("info", provider, model, 200, "OK_STREAM", total_ms, 1, "success")
+        if finish_reason not in _TOKEN_LIMIT_REASONS:
+            break
 
-        yield "done", {
-            "ok": True,
-            "conversation_id": conv.id,
-            "title": conv.title,
-            "reply": full_reply,
-            "reply_html": str(render_markdown_safe(full_reply)),
-            "refused": False,
-        }
-
-    except requests.Timeout as exc:
-        db.session.rollback()
-        duration_ms = int((time.monotonic() - started) * 1000)
-        _log_ai_event("error", provider, model, "TIMEOUT", type(exc).__name__, duration_ms, 1, "stream timed out")
+    full_reply = accumulated.strip()
+    total_ms = int((time.monotonic() - started) * 1000)
+    if not full_reply:
+        _log_ai_event("warning", provider, model, 200, "EMPTY_STREAM", total_ms, 1, "empty streamed reply")
         yield "error", {
             "ok": False,
-            "status": 504,
-            "error": "Orbit AI timed out waiting for a response from Gemini. Please try again.",
+            "status": 502,
+            "error": "Orbit AI returned an empty response. Please try rephrasing.",
             "retryable": True,
         }
-    except requests.RequestException as exc:
-        db.session.rollback()
-        duration_ms = int((time.monotonic() - started) * 1000)
-        _log_ai_event("error", provider, model, "NETWORK_ERROR", type(exc).__name__, duration_ms, 1, "stream connection failure")
-        yield "error", {
-            "ok": False,
-            "status": 503,
-            "error": "Unable to connect to the Gemini AI service due to a network error. Please check your connection and try again.",
-            "retryable": True,
-        }
-    finally:
-        if resp is not None and hasattr(resp, "close"):
-            resp.close()
+        return
+
+    if finish_reason in _TOKEN_LIMIT_REASONS:
+        incomplete = True
+
+    saved_conv_id, saved_conv_title = _persist_orbit_turn(prep, full_reply)
+    _log_ai_event(
+        "info",
+        provider,
+        model,
+        200,
+        "OK_STREAM_INCOMPLETE" if incomplete else "OK_STREAM",
+        total_ms,
+        1,
+        "truncated" if incomplete else "success",
+    )
+
+    yield "done", {
+        "ok": True,
+        "conversation_id": saved_conv_id,
+        "title": saved_conv_title,
+        "reply": full_reply,
+        "reply_html": str(render_markdown_safe(full_reply)),
+        "refused": False,
+        "incomplete": incomplete,
+    }

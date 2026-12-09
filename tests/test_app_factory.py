@@ -189,7 +189,19 @@ def test_shared_navbar_structure_across_states(app, client):
     assert "IntersectionObserver" in dash_js
     assert "_pmDashScrollCleanup" in dash_js
 
-    for path in ("/dashboard", "/explore", "/colleges", "/scholarships", "/interests", "/orbit-ai", "/account-settings", "/saved"):
+    subpage_paths = (
+        "/explore",
+        "/sectors/computer-science-it",
+        "/colleges",
+        "/scholarships",
+        "/interests",
+        "/orbit-ai",
+        "/account-settings",
+        "/saved",
+        "/documentation",
+        "/privacy",
+    )
+    for path in ("/dashboard",) + subpage_paths:
         html = client.get(path).data.decode("utf-8")
         assert 'class="brand"' in html
         assert 'class="navbar-nav"' in html
@@ -207,26 +219,50 @@ def test_shared_navbar_structure_across_states(app, client):
         nav_section = nav_header.split('<nav class="navbar-nav"', 1)[1].split("</nav>", 1)[0]
         drawer = html.split('id="mobile-nav-drawer"', 1)[1].split("</div>", 1)[0]
 
-        expected_sections = (
-            ("home", "Home"),
-            ("interests", "Interest"),
-            ("explore", "Explore"),
-            ("pathway", "Pathway"),
-            ("orbit-ai", "Orbit AI"),
-        )
-        assert nav_section.count("<a ") == 5
-        assert drawer.count("<a ") == 5
-        for sec_id, nav_label in expected_sections:
-            assert f'href="/dashboard#{sec_id}"' in nav_section
-            assert f'data-scroll-spy="{sec_id}"' in nav_section
-            assert f">{nav_label}</span>" in nav_section
-            assert f'href="/dashboard#{sec_id}"' in drawer
-            assert f'data-scroll-spy="{sec_id}"' in drawer
-            assert nav_label in drawer
+        if path == "/dashboard":
+            expected_sections = (
+                ("home", "Home"),
+                ("interests", "Interest"),
+                ("explore", "Explore"),
+                ("pathway", "Pathway"),
+                ("orbit-ai", "Orbit AI"),
+            )
+            assert nav_section.count("<a ") == 5
+            assert drawer.count("<a ") == 5
+            for sec_id, nav_label in expected_sections:
+                assert f'href="/dashboard#{sec_id}"' in nav_section
+                assert f'data-scroll-spy="{sec_id}"' in nav_section
+                assert f">{nav_label}</span>" in nav_section
+                assert f'href="/dashboard#{sec_id}"' in drawer
+                assert f'data-scroll-spy="{sec_id}"' in drawer
+                assert nav_label in drawer
 
-        for removed_label in ("Colleges", "Scholarships", "Careers", "Docs &amp; FAQs", "Dashboard"):
-            assert removed_label not in nav_section
-            assert removed_label not in drawer
+            for removed_label in ("Colleges", "Scholarships", "Careers", "Docs &amp; FAQs", "Dashboard"):
+                assert removed_label not in nav_section
+                assert removed_label not in drawer
+        else:
+            expected_subpage_links = (
+                ("/dashboard", "Home"),
+                ("/interests", "Interest"),
+                ("/explore", "Explore"),
+                ("/scholarships", "Scholarships"),
+                ("/colleges", "Colleges"),
+                ("/orbit-ai", "Orbit AI"),
+            )
+            assert nav_section.count("<a ") == 6
+            assert drawer.count("<a ") == 6
+            for href, nav_label in expected_subpage_links:
+                assert f'href="{href}"' in nav_section
+                assert f">{nav_label}</span>" in nav_section
+                assert f'href="{href}"' in drawer
+                assert nav_label in drawer
+            for absent_label in ("Pathway", "Docs &amp; FAQs"):
+                assert absent_label not in nav_section
+                assert absent_label not in drawer
+            if path in ("/interests", "/explore", "/scholarships", "/colleges", "/orbit-ai"):
+                assert f'href="{path}" class="nav-link is-active"' in nav_section
+            elif path.startswith("/sectors/"):
+                assert 'href="/explore" class="nav-link is-active"' in nav_section
 
         footer = html.split('<footer class="site-footer">', 1)[1].split("</footer>", 1)[0]
         assert "Docs &amp; FAQs" in footer

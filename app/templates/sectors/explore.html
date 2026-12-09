@@ -1,62 +1,85 @@
-{% extends "base.html" %}
-{% set nav_mode = 'subpage' %}
-{% block title %}Explore Career Sectors — PATHMATE{% endblock %}
-
-{% block content %}
+{% extends "base.html" %} {% set nav_mode = 'subpage' %} {% block title
+%}Explore Career Sectors — PATHMATE{% endblock %} {% block content %}
 <section class="section-compact">
   <div class="container">
     <div class="section-header">
-      <span class="eyebrow">{{ icon('binoculars', 14) }} {{ sectors|length }} Career Sectors</span>
+      <span class="eyebrow"
+        >{{ icon('binoculars', 14) }} {{ sectors|length }} Career Sectors</span
+      >
       <h1 class="section-title">Explore Career Sectors</h1>
       <p class="section-subtitle">
-        Browse {{ sectors|length }} structured sectors covering {{ total_careers|default(200) }}+ career paths, inspect PATHMATE's estimated demand and automation assessments, and open any sector for full roadmaps.
-      </p>
-    </div>
-
-    <div class="glass-panel" style="padding:1.25rem 1.5rem;margin-bottom:2rem;background:var(--bg-subtle);">
-      <h2 style="font-size:1.05rem;margin-bottom:0.4rem;">About PATHMATE Assessment Ratings</h2>
-      <p style="margin:0;font-size:0.9rem;">
-        Every sector score combines four <strong>PATHMATE estimated dimensions</strong> (scale 1.0 to 5.0):
-        <strong>Estimated Future Demand</strong>, <strong>Estimated Automation Exposure</strong> (higher = more routine tasks exposed to automation),
-        <strong>Career Opportunities</strong>, and <strong>Career Stability</strong>. These are PATHMATE's own indicative estimates for student exploration — not official industry rankings or guaranteed forecasts.
+        Browse {{ sectors|length }} structured sectors covering {{
+        total_careers|default(200) }}+ career paths, inspect PATHMATE's
+        estimated demand and automation assessments, and open any sector for
+        full roadmaps.
       </p>
     </div>
 
     <div class="grid grid-3 reveal reveal-stagger">
       {% for sector in sectors %}
-        <article class="glass-panel glass-panel-interactive card">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;">
-            <div class="card-icon">{{ icon(sector.icon, 20) }}</div>
-            <span class="rating-pill" title="PATHMATE Estimated Overall Rating">
-              {{ icon('star', 14) }} {{ "%.1f"|format(sector.overall_rating) }} / 5
-            </span>
-          </div>
+      <article class="glass-panel glass-panel-interactive card">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+          "
+        >
+          <div class="card-icon">{{ icon(sector.icon, 20) }}</div>
+          <span class="rating-pill" title="PATHMATE Estimated Overall Rating">
+            {{ icon('star', 14) }} {{ "%.1f"|format(sector.overall_rating) }} /
+            5
+          </span>
+        </div>
 
-          <h2 class="card-title" style="font-size:1.18rem;">{{ sector.name }}</h2>
-          <p class="card-desc">{{ sector.short_description }}</p>
+        <h2 class="card-title" style="font-size: 1.18rem">{{ sector.name }}</h2>
+        <p class="card-desc">{{ sector.short_description }}</p>
 
-          <div style="display:flex;flex-direction:column;gap:0.5rem;font-size:0.84rem;font-variant-numeric:tabular-nums;">
-            <div style="display:flex;justify-content:space-between;">
-              <span style="color:var(--text-muted);">Estimated Future Demand</span>
-              <strong style="font-weight:500;">{{ "%.1f"|format(sector.future_demand_rating) }} / 5</strong>
-            </div>
-            <div style="display:flex;justify-content:space-between;">
-              <span style="color:var(--text-muted);">Estimated Automation Exposure</span>
-              <strong style="font-weight:500;">{{ "%.1f"|format(sector.automation_exposure_rating) }} / 5</strong>
-            </div>
-            <div style="display:flex;justify-content:space-between;">
-              <span style="color:var(--text-muted);">Career Paths Available</span>
-              <strong style="font-weight:500;">{{ sector.career_count }} Paths</strong>
-            </div>
+        <div
+          style="
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            font-size: 0.84rem;
+            font-variant-numeric: tabular-nums;
+          "
+        >
+          <div style="display: flex; justify-content: space-between">
+            <span style="color: var(--text-muted)"
+              >Estimated Future Demand</span
+            >
+            <strong style="font-weight: 500"
+              >{{ "%.1f"|format(sector.future_demand_rating) }} / 5</strong
+            >
           </div>
+          <div style="display: flex; justify-content: space-between">
+            <span style="color: var(--text-muted)"
+              >Estimated Automation Exposure</span
+            >
+            <strong style="font-weight: 500"
+              >{{ "%.1f"|format(sector.automation_exposure_rating) }} /
+              5</strong
+            >
+          </div>
+          <div style="display: flex; justify-content: space-between">
+            <span style="color: var(--text-muted)">Career Paths Available</span>
+            <strong style="font-weight: 500"
+              >{{ sector.career_count }} Paths</strong
+            >
+          </div>
+        </div>
 
-          <div class="card-actions">
-            <span class="badge">PATHMATE Estimate</span>
-            <a href="{{ url_for('explore.sector_detail', slug=sector.slug) }}" class="btn btn-primary btn-sm">
-              Explore {{ icon('arrow-right', 14, 'icon-arrow') }}
-            </a>
-          </div>
-        </article>
+        <div class="card-actions">
+          <span class="badge">PATHMATE Estimate</span>
+          <a
+            href="{{ url_for('explore.sector_detail', slug=sector.slug) }}"
+            class="btn btn-primary btn-sm"
+          >
+            Explore {{ icon('arrow-right', 14, 'icon-arrow') }}
+          </a>
+        </div>
+      </article>
       {% endfor %}
     </div>
   </div>

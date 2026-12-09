@@ -447,7 +447,7 @@ def test_orbit_ai_frontend_markdown_and_history_markup(app, client):
     assert "<blockquote>" in html
     assert "<code>inline()</code>" in html
     assert "data-raw-markdown=" in html
-    assert "orbit_ai.js?v=20261209l" in html
+    assert "orbit_ai.js?v=20261209p" in html
 
     js_path = Path(__file__).resolve().parent.parent / "app" / "static" / "js" / "orbit_ai.js"
     js_src = js_path.read_text(encoding="utf-8")
@@ -538,13 +538,13 @@ def test_orbit_ai_conversational_modes_token_limits_and_followup_context(app, cl
 
     conv_id = None
     sequence = [
-        ("hey", 96),
-        ("hello", 96),
-        ("what are you?", 96),
-        ("what is cloud computing?", 320),
-        ("give me a detailed cloud security roadmap", 850),
-        ("what about certifications?", 320),
-        ("thanks", 96),
+        ("hey", 160),
+        ("hello", 160),
+        ("what are you?", 160),
+        ("what is cloud computing?", 1024),
+        ("give me a detailed cloud security roadmap", 2400),
+        ("what about certifications?", 1024),
+        ("thanks", 160),
     ]
 
     for prompt_text, expected_max_tokens in sequence:
@@ -631,3 +631,146 @@ def test_orbit_ai_sse_streaming_endpoint(app, client, monkeypatch):
     assert off_resp.status_code == 200
     off_body = off_resp.data.decode("utf-8")
     assert '"refused": true' in off_body
+
+
+def test_orbit_ai_comparison_classification_continuation_and_zero_query_cache(app, client, monkeypatch):
+    """Verify long comparison answers get full budget, auto-continue on MAX_TOKENS without duplicates, and warm cache avoids repeated SQL."""
+    from sqlalchemy import event
+    from app.services.orbit_ai import _gather_database_context
+
+    with app.app_context():
+        create_user("CompareUser", "compare@example.com", "Password123!")
+        _gather_database_context("warm catalog")
+        queries = []
+        event.listen(db.engine, "before_cursor_execute", lambda c, cu, s, p, ctx, ex: queries.append(s))
+        ctx = _gather_database_context(
+            "Between Intermediate MPC and Diploma in Computer Science, which is better for a CSE career?"
+        )
+        assert len(queries) == 0
+        assert "15 sectors:" in ctx
+
+    csrf = login_user_client(client, "compare@example.com", "Password123!")
+    app.config["ORBIT_AI_PROVIDER"] = "gemini"
+    app.config["ORBIT_AI_API_KEY"] = "test-orbit-key"
+
+    # 1. Non-streaming MAX_TOKENS automatically continues and removes overlap
+    captured = []
+
+    def fake_post_continue(url, headers=None, json=None, timeout=25):
+        captured.append(json)
+        mock_resp = MagicMock()
+        mock_resp.status_code = 200
+        if len(captured) == 1:
+            mock_resp.json.return_value = {
+                "candidates": [
+                    {
+                        "finishReason": "MAX_TOKENS",
+                        "content": {
+                            "parts": [
+                                {
+                                    "text": (
+                                        "## Direct Verdict\nIntermediate MPC suits JEE/traditional B.Tech; Diploma CSE suits hands-on coding early.\n\n"
+                                        "## Comparison\n- Path 1: Diploma CSE (3 years) -> ECET lateral entry into 2nd year B.Tech.\n"
+                                        "- Path 2: Intermediate (1"
+                                    )
+                                }
+                            ]
+                        },
+                    }
+                ]
+            }
+        else:
+            mock_resp.json.return_value = {
+                "candidates": [
+                    {
+                        "finishReason": "STOP",
+                        "content": {
+                            "parts": [
+                                {
+                                    "text": (
+                                        "- Path 2: Intermediate (11th-12th MPC) -> EAPCET/JEE into 1st year B.Tech.\n\n"
+                                        "## Conclusion\nChoose based on math vs early practical focus."
+                                    )
+                                }
+                            ]
+                        },
+                    }
+                ]
+            }
+        return mock_resp
+
+    monkeypatch.setattr("app.services.orbit_ai.requests.post", fake_post_continue)
+    comp_prompt = "Between Intermediate MPC and Diploma in Computer Science, which is better for a CSE career?"
+    resp = client.post(
+        "/api/orbit-ai/message",
+        json={"prompt": comp_prompt},
+        headers={"X-CSRFToken": csrf},
+    )
+    assert resp.status_code == 200
+    data = resp.get_json()
+    assert len(captured) == 2
+    assert captured[0]["generationConfig"]["maxOutputTokens"] == 2400
+    sys_inst = captured[0]["system_instruction"]["parts"][0]["text"]
+    assert "Comparison question:" in sys_inst
+    assert "lateral-entry B.Tech" in sys_inst
+    assert data["incomplete"] is False
+    assert "Intermediate (11th-12th MPC)" in data["reply"]
+    assert data["reply"].count("- Path 2: Intermediate (1") == 1
+    assert "## Conclusion" in data["reply"]
+
+    # 2. Persistent MAX_TOKENS after max continuations reports incomplete=True honestly
+    def fake_always_max_tokens(url, headers=None, json=None, timeout=25):
+        mock_resp = MagicMock()
+        mock_resp.status_code = 200
+        mock_resp.json.return_value = {
+            "candidates": [
+                {
+                    "finishReason": "MAX_TOKENS",
+                    "content": {"parts": [{"text": "Partial chunk segment."}]},
+                }
+            ]
+        }
+        return mock_resp
+
+    monkeypatch.setattr("app.services.orbit_ai.requests.post", fake_always_max_tokens)
+    trunc_resp = client.post(
+        "/api/orbit-ai/message",
+        json={"prompt": "Compare JEE and EAPCET preparation strategies in detail."},
+        headers={"X-CSRFToken": csrf},
+    )
+    assert trunc_resp.status_code == 200
+    assert trunc_resp.get_json()["incomplete"] is True
+
+    # 3. Streaming continuation on MAX_TOKENS joins seamlessly across SSE passes
+    stream_calls = []
+
+    def fake_stream_continue(url, headers=None, json=None, timeout=25, stream=False):
+        stream_calls.append(json)
+        mock_resp = MagicMock()
+        mock_resp.status_code = 200
+        if len(stream_calls) == 1:
+            mock_resp.iter_lines.return_value = iter(
+                [
+                    'data: {"candidates":[{"content":{"parts":[{"text":"## Comparison\\nPath 2: Intermediate (1"}]}}]}',
+                    'data: {"candidates":[{"content":{"parts":[{"text":""}]},"finishReason":"MAX_TOKENS"}]}',
+                ]
+            )
+        else:
+            mock_resp.iter_lines.return_value = iter(
+                [
+                    'data: {"candidates":[{"content":{"parts":[{"text":"1th-12th MPC) leads cleanly to 4-year B.Tech."}]},"finishReason":"STOP"}]}'
+                ]
+            )
+        return mock_resp
+
+    monkeypatch.setattr("app.services.orbit_ai.requests.post", fake_stream_continue)
+    stream_resp = client.post(
+        "/api/orbit-ai/stream",
+        json={"prompt": comp_prompt},
+        headers={"X-CSRFToken": csrf},
+    )
+    assert stream_resp.status_code == 200
+    stream_body = stream_resp.data.decode("utf-8")
+    assert len(stream_calls) == 2
+    assert "Intermediate (11th-12th MPC) leads cleanly to 4-year B.Tech." in stream_body
+    assert '"incomplete": false' in stream_body

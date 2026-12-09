@@ -455,16 +455,27 @@
 
     enhanceAll(document);
 
-    // Observe dynamic DOM additions (modals / dynamically injected selects)
+    // Observe dynamic DOM additions (only elements that could contain <select>)
     if (window.MutationObserver) {
       var observer = new MutationObserver(function (mutations) {
         for (var i = 0; i < mutations.length; i += 1) {
+          var target = mutations[i].target;
+          if (
+            target &&
+            target.closest &&
+            target.closest("#orbit-messages, #colleges-grid, #scholarships-grid, #sectors-grid, #toast-container")
+          ) {
+            continue;
+          }
           var added = mutations[i].addedNodes;
           for (var j = 0; j < added.length; j += 1) {
             var node = added[j];
             if (node.nodeType !== 1) continue;
-            if (node.tagName === "SELECT") enhanceSelect(node);
-            else if (node.querySelectorAll) enhanceAll(node);
+            if (node.tagName === "SELECT") {
+              enhanceSelect(node);
+            } else if (node.children && node.children.length && node.querySelector("select")) {
+              enhanceAll(node);
+            }
           }
         }
       });

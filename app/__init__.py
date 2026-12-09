@@ -124,13 +124,21 @@ def create_app(config_name: str | None = None) -> Flask:
 
     @login_manager.user_loader
     def load_user(user_id: str):
+        from sqlalchemy.orm import load_only
         from app.models.user import User
 
+        user_cols = load_only(
+            User.id,
+            User.username,
+            User.email,
+            User.is_verified,
+            User.session_version,
+        )
         raw = str(user_id or "")
         if ":" in raw:
             uid_part, ver_part = raw.split(":", 1)
             try:
-                user = db.session.get(User, int(uid_part))
+                user = User.query.options(user_cols).filter_by(id=int(uid_part)).first()
                 expected_ver = int(ver_part)
             except (TypeError, ValueError):
                 return None
@@ -139,7 +147,7 @@ def create_app(config_name: str | None = None) -> Flask:
             return user
 
         try:
-            return db.session.get(User, int(raw))
+            return User.query.options(user_cols).filter_by(id=int(raw)).first()
         except (TypeError, ValueError):
             return None
 
@@ -157,6 +165,8 @@ def create_app(config_name: str | None = None) -> Flask:
     # Jinja globals & filters
     from app.services.orbit_ai import render_markdown_safe
 
+    app.jinja_env.trim_blocks = True
+    app.jinja_env.lstrip_blocks = True
     app.jinja_env.filters["inr"] = format_inr
     app.jinja_env.filters["lpa"] = format_inr_lpa
     app.jinja_env.filters["markdown"] = render_markdown_safe
@@ -199,9 +209,11 @@ def create_app(config_name: str | None = None) -> Flask:
                 "Strict-Transport-Security", "max-age=31536000; includeSubDomains"
             )
 
-        # Caching policy: static assets cached cleanly; private/auth pages never cached cross-user
+        # Caching policy: versioned static assets cached long-term; private/auth pages never cached cross-user
         if request.path.startswith("/static/"):
-            if "v" in request.args or resolved_env == "production":
+            if "v" in request.args:
+                response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
+            elif resolved_env == "production":
                 response.headers["Cache-Control"] = "public, max-age=86400"
         elif current_user.is_authenticated or request.path.startswith("/api/"):
             response.headers.setdefault("Cache-Control", "private, no-cache, no-store")

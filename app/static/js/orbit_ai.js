@@ -474,6 +474,31 @@ window.PATHMATE.registerPage("#orbit-form", function () {
     var accumulated = "";
     var streamBubble = null;
     var finalPayload = null;
+    var rafPending = 0;
+
+    function flushStreamRender() {
+      rafPending = 0;
+      if (!streamBubble || !accumulated) return;
+      streamBubble.innerHTML = renderSafeMarkdown(accumulated);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    function scheduleStreamRender() {
+      if (rafPending) return;
+      if (typeof window.requestAnimationFrame === "function") {
+        rafPending = window.requestAnimationFrame(flushStreamRender);
+      } else {
+        flushStreamRender();
+      }
+    }
+
+    function markIncompleteNote(bubble, text) {
+      if (!bubble) return;
+      var note = document.createElement("p");
+      note.className = "orbit-incomplete-note";
+      note.textContent = text;
+      bubble.appendChild(note);
+    }
 
     function processBlock(block) {
       var eventName = "message";
@@ -494,19 +519,40 @@ window.PATHMATE.registerPage("#orbit-form", function () {
           streamBubble = appendBubble("assistant", "", "");
         }
         accumulated += payload.delta || "";
-        streamBubble.innerHTML = renderSafeMarkdown(accumulated);
-        messagesEl.scrollTop = messagesEl.scrollHeight;
+        scheduleStreamRender();
       } else if (eventName === "done") {
+        if (rafPending && typeof window.cancelAnimationFrame === "function") {
+          window.cancelAnimationFrame(rafPending);
+          rafPending = 0;
+        }
         if (loadingBubble && loadingBubble.parentNode) loadingBubble.remove();
         if (!streamBubble) {
           streamBubble = appendBubble("assistant", payload.reply, payload.reply_html);
         } else {
           setAssistantBubbleContent(streamBubble, payload.reply, payload.reply_html);
         }
+        if (payload.incomplete) {
+          markIncompleteNote(
+            streamBubble,
+            "Note: This response hit the output length limit. Ask Orbit AI to continue if you want the remaining details."
+          );
+        }
+        messagesEl.scrollTop = messagesEl.scrollHeight;
         finalPayload = payload;
       } else if (eventName === "error") {
+        if (rafPending && typeof window.cancelAnimationFrame === "function") {
+          window.cancelAnimationFrame(rafPending);
+          rafPending = 0;
+        }
         if (loadingBubble && loadingBubble.parentNode) loadingBubble.remove();
-        if (streamBubble && streamBubble.parentNode) streamBubble.remove();
+        if (streamBubble && streamBubble.parentNode) {
+          if (payload.incomplete && accumulated) {
+            streamBubble.innerHTML = renderSafeMarkdown(accumulated);
+            markIncompleteNote(streamBubble, "Response interrupted before completion.");
+          } else {
+            streamBubble.remove();
+          }
+        }
         var streamErr = new Error(payload.error || "Orbit AI error.");
         streamErr.status = payload.status || 502;
         streamErr.payload = payload;
@@ -570,7 +616,13 @@ window.PATHMATE.registerPage("#orbit-form", function () {
           }),
         });
         loadingBubble.remove();
-        appendBubble("assistant", res.reply, res.reply_html);
+        var fallbackBubble = appendBubble("assistant", res.reply, res.reply_html);
+        if (res.incomplete && fallbackBubble) {
+          var note = document.createElement("p");
+          note.className = "orbit-incomplete-note";
+          note.textContent = "Note: This response hit the output length limit. Ask Orbit AI to continue if you want more detail.";
+          fallbackBubble.appendChild(note);
+        }
       }
       upsertSidebarThread(res.conversation_id, res.title);
       setActiveConvId(res.conversation_id, res.title);
