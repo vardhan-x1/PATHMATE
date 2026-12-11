@@ -24,6 +24,10 @@
     var emptyResetValue = "";
     var hasEmptyOption = false;
 
+    function isSingleClickMode() {
+      return Boolean(activeSelect && activeSelect.getAttribute("data-select-single-click") === "true");
+    }
+
     function getCleanFieldLabel(select) {
       var explicitTitle = select.getAttribute("data-select-label");
       if (explicitTitle) return explicitTitle.trim();
@@ -230,6 +234,9 @@
       if (clearBtn) {
         clearBtn.style.display = hasEmptyOption ? "inline-flex" : "none";
       }
+      if (applyBtn) {
+        applyBtn.style.display = isSingleClickMode() ? "none" : "";
+      }
 
       if (searchInputEl) searchInputEl.value = "";
       var esc = window.PATHMATE.escapeHtml;
@@ -271,9 +278,13 @@
         if (!optBtn || optBtn.disabled) return;
         pendingValue = optBtn.getAttribute("data-value") || "";
         updateModalOptionHighlights();
+        if (isSingleClickMode()) {
+          applySelection();
+        }
       });
 
       gridEl.addEventListener("dblclick", function (e) {
+        if (isSingleClickMode()) return;
         var optBtn = e.target.closest(".select-option");
         if (!optBtn || optBtn.disabled) return;
         pendingValue = optBtn.getAttribute("data-value") || "";
@@ -307,6 +318,16 @@
           e.stopPropagation();
           searchInputEl.value = "";
           filterModalOptions();
+        } else if (e.key === "ArrowDown" && gridEl) {
+          var firstOpt = Array.from(gridEl.querySelectorAll(".select-option:not(:disabled)")).find(function (el) {
+            return el.style.display !== "none";
+          });
+          if (firstOpt) {
+            e.preventDefault();
+            firstOpt.focus();
+          }
+        } else if (e.key === "Enter") {
+          e.preventDefault();
         }
       });
     }
@@ -323,6 +344,9 @@
       clearBtn.addEventListener("click", function () {
         pendingValue = emptyResetValue;
         updateModalOptionHighlights();
+        if (isSingleClickMode()) {
+          applySelection();
+        }
       });
     }
 

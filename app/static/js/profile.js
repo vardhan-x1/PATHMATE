@@ -91,6 +91,163 @@
         }
       });
     }
+
+    initDeleteAccountModal();
+  }
+
+  function initDeleteAccountModal() {
+    var openBtn = document.getElementById("delete-account-open-btn");
+    var modal = document.getElementById("delete-account-modal");
+    var form = document.getElementById("delete-account-form");
+    var pwInput = document.getElementById("delete-account-password");
+    var pwToggle = document.getElementById("delete-account-pw-toggle");
+    var errorBox = document.getElementById("delete-account-error");
+    var errorText = document.getElementById("delete-account-error-text");
+    var confirmBtn = document.getElementById("delete-account-confirm-btn");
+    var cancelBtn = document.getElementById("delete-account-cancel-btn");
+    var closeBtn = document.getElementById("delete-account-close-btn");
+
+    if (!openBtn || !modal || !form || !pwInput || !confirmBtn) return;
+
+    var isDeleting = false;
+    var origConfirmHtml = confirmBtn.innerHTML;
+
+    function showError(msg) {
+      if (errorText) errorText.textContent = msg;
+      if (errorBox) errorBox.hidden = false;
+      pwInput.setAttribute("aria-invalid", "true");
+    }
+
+    function clearError() {
+      if (errorText) errorText.textContent = "";
+      if (errorBox) errorBox.hidden = true;
+      pwInput.removeAttribute("aria-invalid");
+    }
+
+    function setBusy(busy) {
+      isDeleting = busy;
+      confirmBtn.disabled = busy;
+      if (cancelBtn) cancelBtn.disabled = busy;
+      if (closeBtn) closeBtn.disabled = busy;
+      pwInput.readOnly = busy;
+      if (busy) {
+        confirmBtn.innerHTML = '<span class="spinner" aria-hidden="true"></span> <span>Deleting Account...</span>';
+      } else {
+        confirmBtn.innerHTML = origConfirmHtml;
+      }
+    }
+
+    function resetModal() {
+      clearError();
+      pwInput.value = "";
+      pwInput.type = "password";
+      if (pwToggle) pwToggle.setAttribute("aria-label", "Show password");
+      setBusy(false);
+    }
+
+    function handleCloseModal() {
+      if (isDeleting) return;
+      if (window.PATHMATE && typeof window.PATHMATE.closeModal === "function") {
+        window.PATHMATE.closeModal("delete-account-modal");
+      } else {
+        modal.classList.remove("is-open");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+      }
+      resetModal();
+      openBtn.focus();
+    }
+
+    openBtn.addEventListener("click", function () {
+      resetModal();
+      if (window.PATHMATE && typeof window.PATHMATE.openModal === "function") {
+        window.PATHMATE.openModal("delete-account-modal");
+      } else {
+        modal.classList.add("is-open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+      }
+      window.requestAnimationFrame(function () {
+        pwInput.focus();
+      });
+    });
+
+    modal.addEventListener("click", function (e) {
+      if (e.target === modal || e.target.closest("[data-modal-close]")) {
+        e.stopPropagation();
+        handleCloseModal();
+      }
+    }, true);
+
+    document.addEventListener("keydown", function (e) {
+      if (!document.body.contains(modal) || !modal.classList.contains("is-open")) return;
+      if (e.key === "Escape") {
+        e.preventDefault();
+        e.stopPropagation();
+        if (!isDeleting) {
+          handleCloseModal();
+        }
+      }
+    }, true);
+
+    modal.addEventListener("keydown", function (e) {
+      if (e.key === "Tab") {
+        var focusables = Array.from(
+          modal.querySelectorAll(
+            'button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          )
+        ).filter(function (el) {
+          return el.offsetParent !== null;
+        });
+        if (!focusables.length) return;
+        var first = focusables[0];
+        var last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
+    pwInput.addEventListener("input", clearError);
+
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      if (isDeleting) return;
+
+      var password = pwInput.value || "";
+      if (!password) {
+        showError("Please enter your current password.");
+        pwInput.focus();
+        return;
+      }
+
+      clearError();
+      setBusy(true);
+
+      try {
+        var deleteUrl = form.getAttribute("data-delete-url") || form.getAttribute("action");
+        var res = await window.PATHMATE.apiFetch(deleteUrl, {
+          method: "POST",
+          body: JSON.stringify({ password: password }),
+        });
+        if (res && res.ok) {
+          pwInput.value = "";
+          window.location.assign((res && res.redirect_url) || "/login");
+          return;
+        }
+        setBusy(false);
+        showError((res && res.error) || "Unable to delete your account. Please try again.");
+      } catch (err) {
+        setBusy(false);
+        showError((err && err.message) || "Incorrect password. Please try again.");
+        pwInput.focus();
+        pwInput.select();
+      }
+    });
   }
 
   function initSavedWorkspace() {

@@ -21,6 +21,43 @@ def test_college_page_and_deterministic_filters(app, client):
     assert b'Select state first' in page.data
     assert b'pm-select-trigger-chevron' in page.data
     assert b'Select District' in page.data
+    assert b'id="cf-course"' in page.data
+    assert b'data-select-single-click="true"' in page.data
+    assert b'<option value="">Select Preferred Course</option>' in page.data
+    assert b'type="text"\n            id="cf-course"' not in page.data
+    assert b'placeholder="e.g. B.Tech, MBBS"' not in page.data
+
+    # Preferred Course options come strictly from verified College.courses_json data and persist on reload
+    from app.models.college import College
+    import html as html_lib
+    import re
+    page_html = page.data.decode("utf-8")
+    course_block = page_html.split('id="cf-course"', 1)[1].split("</select>", 1)[0]
+    rendered_courses = [
+        html_lib.unescape(v)
+        for v in re.findall(r'<option value="([^"]+)"', course_block)
+        if v
+    ]
+    assert len(rendered_courses) >= 100
+    assert "B.Arch" in rendered_courses
+    with app.app_context():
+        db_courses = {
+            c.strip().lower()
+            for col in College.query.all()
+            for c in (col.courses_json or [])
+            if isinstance(c, str) and c.strip()
+        }
+    assert all(rc.lower() in db_courses for rc in rendered_courses)
+
+    course_filtered_page = client.get("/colleges?course=B.Arch")
+    assert course_filtered_page.status_code == 200
+    assert b'<option value="B.Arch" selected>B.Arch</option>' in course_filtered_page.data
+
+    course_api = client.get("/api/colleges/search?course=B.Arch")
+    assert course_api.status_code == 200
+    course_results = course_api.get_json()["colleges"]
+    assert len(course_results) >= 1
+    assert all(any("b.arch" in c.lower() for c in col["courses"]) for col in course_results)
 
     # Single authoritative India districts JSON covers every college state cleanly
     dist_resp = client.get("/static/data/india_districts.json")

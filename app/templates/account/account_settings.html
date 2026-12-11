@@ -246,10 +246,114 @@
         </div>
       </div>
     </div>
+
+    <!-- Danger Zone: Permanent Account Deletion -->
+    <section class="glass-panel profile-panel profile-danger-zone" aria-labelledby="danger-zone-title">
+      <div class="profile-danger-copy">
+        <h2 id="danger-zone-title" class="profile-panel-title profile-danger-title">
+          {{ icon('triangle-alert', 18) }} Danger Zone
+        </h2>
+        <p class="profile-danger-desc">
+          Permanently delete your account and all associated data. This action cannot be undone.
+        </p>
+      </div>
+      <div class="profile-danger-actions">
+        <button
+          type="button"
+          id="delete-account-open-btn"
+          class="btn btn-danger btn-sm"
+          aria-haspopup="dialog"
+          aria-controls="delete-account-modal"
+        >
+          {{ icon('trash-2', 15) }} Delete Account
+        </button>
+      </div>
+    </section>
   </div>
 </section>
+
+<!-- Permanent Account Deletion Confirmation Modal -->
+<div
+  id="delete-account-modal"
+  class="modal-overlay delete-account-modal-overlay"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="delete-account-modal-title"
+  aria-describedby="delete-account-modal-desc"
+  aria-hidden="true"
+>
+  <div class="modal-dialog delete-account-dialog">
+    <div class="modal-header delete-account-modal-header">
+      <div class="delete-account-title-wrap">
+        <span class="delete-modal-icon-box" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/>
+            <line x1="12" y1="9" x2="12" y2="13"/>
+            <circle cx="12" cy="17" r="0.75" fill="currentColor" stroke="none"/>
+          </svg>
+        </span>
+        <h2 id="delete-account-modal-title" class="delete-account-modal-title">Permanently Delete Account?</h2>
+      </div>
+      <button type="button" id="delete-account-close-btn" class="btn btn-ghost btn-icon" data-modal-close aria-label="Close confirmation dialog">
+        {{ icon('x', 18) }}
+      </button>
+    </div>
+
+    <form
+      id="delete-account-form"
+      method="POST"
+      action="{{ url_for('profile.delete_account') }}"
+      data-delete-url="{{ url_for('profile.delete_account') }}"
+      novalidate
+    >
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="modal-body delete-account-modal-body">
+        <p id="delete-account-modal-desc" class="delete-account-warning-text">
+          Are you sure you want to permanently delete your PATHMATE account? All your personal information, profile data, saved items, and associated account data will be permanently deleted. This action cannot be undone.
+        </p>
+
+        <div class="form-group delete-account-pw-group">
+          <label class="form-label" for="delete-account-password">{{ icon('lock-keyhole', 14) }} Current Password</label>
+          <div class="password-wrap">
+            <input
+              type="password"
+              id="delete-account-password"
+              name="password"
+              class="form-control"
+              placeholder="Enter your current password"
+              maxlength="128"
+              required
+              autocomplete="current-password"
+            >
+            <button
+              type="button"
+              id="delete-account-pw-toggle"
+              class="password-toggle"
+              data-password-toggle="delete-account-password"
+              aria-label="Show password"
+            >
+              <span class="pw-icon-show" aria-hidden="true">{{ icon('eye', 18) }}</span>
+              <span class="pw-icon-hide" aria-hidden="true">{{ icon('eye-off', 18) }}</span>
+            </button>
+          </div>
+          <div id="delete-account-error" class="delete-account-error" role="alert" hidden>
+            {{ icon('alert-circle', 15) }}
+            <span id="delete-account-error-text"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer delete-account-modal-footer">
+        <button type="button" id="delete-account-cancel-btn" class="btn btn-secondary btn-sm" data-modal-close>Cancel</button>
+        <button type="submit" id="delete-account-confirm-btn" class="btn btn-danger-solid btn-sm">
+          {{ icon('trash-2', 15) }} <span>Permanently Delete Account</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
 {% endblock %}
 
 {% block extra_js %}
-<script defer data-page-script="1" src="{{ url_for('static', filename='js/profile.js', v='20261209m') }}"></script>
+<script defer data-page-script="1" src="{{ url_for('static', filename='js/profile.js', v='20261212a') }}"></script>
 {% endblock %}

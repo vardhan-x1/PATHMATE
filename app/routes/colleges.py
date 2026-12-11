@@ -47,6 +47,17 @@ def index():
         filters=filters,
         saved_college_ids=saved_ids,
         initial_query=(params.get("q") or "").strip(),
+        initial_filters={
+            "education_level": (params.get("education_level") or "").strip(),
+            "sector": (params.get("sector") or "").strip(),
+            "career": (params.get("career") or "").strip(),
+            "course": (params.get("course") or "").strip(),
+            "state": (params.get("state") or "").strip(),
+            "city": (params.get("city") or "").strip(),
+            "college_type": (params.get("college_type") or "").strip(),
+            "budget": (params.get("budget") or "").strip(),
+            "min_rating": (params.get("min_rating") or "").strip(),
+        },
     )
 
 

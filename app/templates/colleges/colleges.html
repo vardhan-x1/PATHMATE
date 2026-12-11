@@ -19,6 +19,7 @@ College — PATHMATE{% endblock %} {% block content %}
       class="glass-panel filter-panel"
       data-search-url="{{ url_for('colleges.search_api') }}"
     >
+      {% set active_filters = initial_filters if initial_filters is defined else {} %}
       <div class="filter-grid">
         <div class="form-group" style="margin-bottom: 0">
           <label class="form-label" for="cf-education-level"
@@ -31,7 +32,7 @@ College — PATHMATE{% endblock %} {% block content %}
           >
             <option value="">All Education Levels</option>
             {% for lvl in filters.education_levels %}
-            <option value="{{ lvl }}">{{ lvl }}</option>
+            <option value="{{ lvl }}" {% if active_filters.get('education_level', '').lower() == lvl.lower() %}selected{% endif %}>{{ lvl }}</option>
             {% endfor %}
           </select>
         </div>
@@ -43,7 +44,7 @@ College — PATHMATE{% endblock %} {% block content %}
           <select id="cf-sector" name="sector" class="form-select">
             <option value="">All Sectors</option>
             {% for slug, label in filters.sector_options %}
-            <option value="{{ slug }}">{{ label }}</option>
+            <option value="{{ slug }}" {% if active_filters.get('sector', '').lower() == slug.lower() %}selected{% endif %}>{{ label }}</option>
             {% endfor %}
           </select>
         </div>
@@ -55,7 +56,7 @@ College — PATHMATE{% endblock %} {% block content %}
           <select id="cf-career" name="career" class="form-select">
             <option value="">Any Career Path</option>
             {% for slug, label in filters.career_options %}
-            <option value="{{ slug }}">{{ label }}</option>
+            <option value="{{ slug }}" {% if active_filters.get('career', '').lower() == slug.lower() %}selected{% endif %}>{{ label }}</option>
             {% endfor %}
           </select>
         </div>
@@ -64,13 +65,19 @@ College — PATHMATE{% endblock %} {% block content %}
           <label class="form-label" for="cf-course"
             >{{ icon('graduation-cap', 14) }} Preferred Course</label
           >
-          <input
-            type="text"
+          <select
             id="cf-course"
             name="course"
-            class="form-control"
-            placeholder="e.g. B.Tech, MBBS"
-          />
+            class="form-select"
+            data-select-single-click="true"
+            data-select-title="Select Preferred Course"
+            data-select-subtitle="Choose a course offered across listed institutions"
+          >
+            <option value="">Select Preferred Course</option>
+            {% for course in filters.courses %}
+            <option value="{{ course }}" {% if active_filters.get('course', '').lower() == course.lower() %}selected{% endif %}>{{ course }}</option>
+            {% endfor %}
+          </select>
         </div>
 
         <div class="form-group" style="margin-bottom: 0">
@@ -80,7 +87,7 @@ College — PATHMATE{% endblock %} {% block content %}
           <select id="cf-state" name="state" class="form-select">
             <option value="">All States</option>
             {% for st in filters.states %}
-            <option value="{{ st }}">{{ st }}</option>
+            <option value="{{ st }}" {% if active_filters.get('state', '').lower() == st.lower() %}selected{% endif %}>{{ st }}</option>
             {% endfor %}
           </select>
         </div>
@@ -90,7 +97,7 @@ College — PATHMATE{% endblock %} {% block content %}
             >{{ icon('building-2', 14) }} District</label
           >
           <div class="pm-select-wrap">
-            <input type="hidden" id="cf-city" name="city" value="" />
+            <input type="hidden" id="cf-city" name="city" value="{{ active_filters.get('city', '') }}" />
             <button
               type="button"
               id="cf-city-trigger"
@@ -121,7 +128,7 @@ College — PATHMATE{% endblock %} {% block content %}
           <select id="cf-type" name="college_type" class="form-select">
             <option value="">All Types</option>
             {% for ct in filters.college_types %}
-            <option value="{{ ct }}">{{ ct }}</option>
+            <option value="{{ ct }}" {% if active_filters.get('college_type', '').lower() == ct.lower() %}selected{% endif %}>{{ ct }}</option>
             {% endfor %}
           </select>
         </div>
@@ -132,11 +139,11 @@ College — PATHMATE{% endblock %} {% block content %}
           >
           <select id="cf-budget" name="budget" class="form-select">
             <option value="">Any Budget</option>
-            <option value="0-50000">Up to ₹50,000 / year</option>
-            <option value="0-150000">Up to ₹1,50,000 / year</option>
-            <option value="0-300000">Up to ₹3,00,000 / year</option>
-            <option value="0-600000">Up to ₹6,00,000 / year</option>
-            <option value="600000+">Above ₹6,00,000 / year</option>
+            <option value="0-50000" {% if active_filters.get('budget') == '0-50000' %}selected{% endif %}>Up to ₹50,000 / year</option>
+            <option value="0-150000" {% if active_filters.get('budget') == '0-150000' %}selected{% endif %}>Up to ₹1,50,000 / year</option>
+            <option value="0-300000" {% if active_filters.get('budget') == '0-300000' %}selected{% endif %}>Up to ₹3,00,000 / year</option>
+            <option value="0-600000" {% if active_filters.get('budget') == '0-600000' %}selected{% endif %}>Up to ₹6,00,000 / year</option>
+            <option value="600000+" {% if active_filters.get('budget') == '600000+' %}selected{% endif %}>Above ₹6,00,000 / year</option>
           </select>
         </div>
 
@@ -146,9 +153,9 @@ College — PATHMATE{% endblock %} {% block content %}
           >
           <select id="cf-rating" name="min_rating" class="form-select">
             <option value="">Any Rating</option>
-            <option value="4.5">4.5+ Stars</option>
-            <option value="4.0">4.0+ Stars</option>
-            <option value="3.5">3.5+ Stars</option>
+            <option value="4.5" {% if active_filters.get('min_rating') == '4.5' %}selected{% endif %}>4.5+ Stars</option>
+            <option value="4.0" {% if active_filters.get('min_rating') == '4.0' %}selected{% endif %}>4.0+ Stars</option>
+            <option value="3.5" {% if active_filters.get('min_rating') == '3.5' %}selected{% endif %}>3.5+ Stars</option>
           </select>
         </div>
 
@@ -470,5 +477,5 @@ College — PATHMATE{% endblock %} {% block content %}
   </div>
 </div>
 {% endblock %} {% block extra_js %}
-<script defer data-page-script="1" src="{{ url_for('static', filename='js/colleges.js', v='20261209l') }}"></script>
+<script defer data-page-script="1" src="{{ url_for('static', filename='js/colleges.js', v='20261212a') }}"></script>
 {% endblock %}

@@ -14,6 +14,7 @@ window.PATHMATE.registerPage("#college-filter-form", function () {
   var searchClearBtn = document.getElementById("college-search-clear");
   var resetBtn = document.getElementById("cf-reset-btn");
   var modalSaveBtn = document.getElementById("college-modal-save-btn");
+  var courseSelect = document.getElementById("cf-course");
   var stateSelect = document.getElementById("cf-state");
   var cityInput = document.getElementById("cf-city");
   var districtTrigger = document.getElementById("cf-city-trigger");
@@ -476,25 +477,31 @@ window.PATHMATE.registerPage("#college-filter-form", function () {
     });
   }
 
-  if (stateSelect) {
-    var initParams = new URLSearchParams(window.location.search || "");
-    var preState = (initParams.get("state") || "").trim();
-    if (preState) {
-      var matchOpt = Array.from(stateSelect.options).find(function (opt) {
-        return opt.value.toLowerCase() === preState.toLowerCase();
-      });
-      if (matchOpt) {
-        stateSelect.value = matchOpt.value;
-        if (window.PATHMATE && window.PATHMATE.CustomSelectModal) {
-          window.PATHMATE.CustomSelectModal.syncTrigger(stateSelect);
-        }
+  function syncSelectFromParam(selectEl, paramVal) {
+    if (!selectEl || !paramVal) return;
+    var target = paramVal.trim().toLowerCase();
+    var matchOpt = Array.from(selectEl.options).find(function (opt) {
+      return opt.value.toLowerCase() === target;
+    });
+    if (matchOpt) {
+      selectEl.value = matchOpt.value;
+      if (window.PATHMATE && window.PATHMATE.CustomSelectModal) {
+        window.PATHMATE.CustomSelectModal.syncTrigger(selectEl);
       }
     }
+  }
 
+  var initParams = new URLSearchParams(window.location.search || "");
+  if (courseSelect) {
+    syncSelectFromParam(courseSelect, initParams.get("course") || "");
+    courseSelect.addEventListener("change", function () {
+      runSearch(1);
+    });
+  }
+
+  if (stateSelect) {
+    syncSelectFromParam(stateSelect, initParams.get("state") || "");
     syncDistrictTriggerState();
-    if (preState && stateSelect.value) {
-      runSearch();
-    }
 
     stateSelect.addEventListener("change", async function () {
       var nextState = stateSelect.value;
@@ -503,11 +510,11 @@ window.PATHMATE.registerPage("#college-filter-form", function () {
 
       if (!nextState) {
         closeDistrictModalUI();
-        runSearch();
+        runSearch(1);
         return;
       }
 
-      await runSearch();
+      await runSearch(1);
       openDistrictModal(nextState);
     });
   }
@@ -515,14 +522,33 @@ window.PATHMATE.registerPage("#college-filter-form", function () {
   async function runSearch(targetPage) {
     var formData = new FormData(form);
     var params = new URLSearchParams();
+    var urlParams = new URLSearchParams();
     formData.forEach(function (val, key) {
-      if (String(val).trim()) params.append(key, String(val).trim());
+      var trimmed = String(val).trim();
+      if (trimmed) {
+        params.append(key, trimmed);
+        urlParams.append(key, trimmed);
+      }
     });
     var qVal = searchInput ? searchInput.value.trim() : "";
-    if (qVal) params.set("q", qVal);
+    if (qVal) {
+      params.set("q", qVal);
+      urlParams.set("q", qVal);
+    }
     currentPage = Math.max(1, targetPage || 1);
     params.set("page", String(currentPage));
     params.set("per_page", String(perPage));
+    if (currentPage > 1) {
+      urlParams.set("page", String(currentPage));
+    }
+
+    var nextQuery = urlParams.toString();
+    var nextUrl = window.location.pathname + (nextQuery ? "?" + nextQuery : "");
+    if (window.location.pathname + window.location.search !== nextUrl) {
+      try {
+        window.history.replaceState(window.history.state, "", nextUrl);
+      } catch (e) {}
+    }
 
     var seq = (searchRequestSeq += 1);
     if (emptyEl) emptyEl.style.display = "none";
@@ -593,7 +619,12 @@ window.PATHMATE.registerPage("#college-filter-form", function () {
 
   if (resetBtn) {
     resetBtn.addEventListener("click", function () {
-      form.reset();
+      form.querySelectorAll("select").forEach(function (sel) {
+        sel.value = "";
+        if (window.PATHMATE && window.PATHMATE.CustomSelectModal) {
+          window.PATHMATE.CustomSelectModal.syncTrigger(sel);
+        }
+      });
       if (cityInput) cityInput.value = "";
       if (searchInput) searchInput.value = "";
       if (searchClearBtn) searchClearBtn.style.display = "none";

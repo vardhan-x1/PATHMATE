@@ -3,14 +3,16 @@
 from __future__ import annotations
 
 from email_validator import EmailNotValidError, validate_email
-from flask import Blueprint, flash, jsonify, redirect, render_template, request, url_for
-from flask_login import current_user, login_required, login_user
+from flask import Blueprint, current_app, flash, g, jsonify, redirect, render_template, request, session, url_for
+from flask_login import current_user, login_required, login_user, logout_user
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import joinedload
 
 from app.extensions import clean_str, db, get_json_dict, limiter
 from app.models.career import Career
+from app.models.orbit import OrbitConversation, OrbitMessage
 from app.models.saved_items import SavedCareer, SavedCollege, SavedScholarship
-from app.models.user import InterestQuestionnaire, PasswordResetToken, User, UserProfile, utcnow
+from app.models.user import InterestQuestionnaire, OTPVerification, PasswordResetToken, User, UserProfile, utcnow
 from app.routes.auth import validate_password_strength
 from app.services.email_service import send_otp_email, verify_otp_code
 from app.services.interest_matching import QUESTIONNAIRE_OPTIONS
@@ -194,6 +196,78 @@ def verify_email_change():
     current_user.updated_at = utcnow()
     db.session.commit()
     return jsonify({"ok": True, "message": "Email updated and verified.", "email": canonical_email})
+
+
+@profile_bp.route("/profile/delete", methods=["POST"])
+@login_required
+@limiter.limit(max_requests=8, window_seconds=120, key_prefix="account_delete")
+def delete_account():
+    """Verify current password and permanently delete the authenticated user's account and data."""
+    wants_json = request.is_json or "application/json" in request.headers.get("Accept", "")
+    if request.is_json:
+        raw_pw = get_json_dict().get("password")
+        password = raw_pw if isinstance(raw_pw, str) else ""
+    else:
+        password = request.form.get("password") or ""
+
+    def _error_response(message: str, status_code: int):
+        if wants_json:
+            return jsonify({"ok": False, "error": message}), status_code
+        flash(message, "error")
+        return redirect(url_for("profile.account_settings"))
+
+    if not password or len(password) > 128:
+        return _error_response(
+            "Please enter your current password." if not password else "Incorrect password. Please try again.",
+            400 if not password else 401,
+        )
+
+    user = db.session.get(User, current_user.id)
+    if user is None or not user.check_password(password):
+        return _error_response("Incorrect password. Please try again.", 401)
+
+    user_id = user.id
+    user_email = user.email
+
+    try:
+        conv_ids = [
+            cid
+            for (cid,) in db.session.query(OrbitConversation.id).filter_by(user_id=user_id).all()
+        ]
+        if conv_ids:
+            OrbitMessage.query.filter(OrbitMessage.conversation_id.in_(conv_ids)).delete(
+                synchronize_session=False
+            )
+        OrbitConversation.query.filter_by(user_id=user_id).delete(synchronize_session=False)
+        SavedCareer.query.filter_by(user_id=user_id).delete(synchronize_session=False)
+        SavedCollege.query.filter_by(user_id=user_id).delete(synchronize_session=False)
+        SavedScholarship.query.filter_by(user_id=user_id).delete(synchronize_session=False)
+        InterestQuestionnaire.query.filter_by(user_id=user_id).delete(synchronize_session=False)
+        PasswordResetToken.query.filter_by(user_id=user_id).delete(synchronize_session=False)
+        OTPVerification.query.filter(
+            (OTPVerification.user_id == user_id) | (OTPVerification.email == user_email)
+        ).delete(synchronize_session=False)
+        UserProfile.query.filter_by(user_id=user_id).delete(synchronize_session=False)
+        User.query.filter_by(id=user_id).delete(synchronize_session=False)
+        db.session.commit()
+    except SQLAlchemyError:
+        db.session.rollback()
+        current_app.logger.exception("Permanent account deletion failed for user_id=%s", user_id)
+        return _error_response(
+            "Unable to delete your account right now. Please try again.",
+            500,
+        )
+
+    db.session.expunge_all()
+    logout_user()
+    session.clear()
+    g.pop("csrf_token", None)
+    flash("Your PATHMATE account has been permanently deleted.", "success")
+    redirect_url = url_for("auth.login")
+
+    if wants_json:
+        return jsonify({"ok": True, "redirect_url": redirect_url}), 200
+    return redirect(redirect_url)
 
 
 @profile_bp.route("/api/profile/saved/career/<int:career_id>", methods=["DELETE"])

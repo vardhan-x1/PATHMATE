@@ -22,9 +22,8 @@ def get_college_filter_options() -> dict:
     """Return filter dropdown options sourced directly from database records (cached)."""
 
     def _load() -> dict:
-        col_pairs = (
-            db.session.query(College.state, College.college_type)
-            .distinct()
+        col_rows = (
+            db.session.query(College.state, College.college_type, College.courses_json)
             .all()
         )
         careers = (
@@ -38,14 +37,22 @@ def get_college_filter_options() -> dict:
             .all()
         )
 
-        states = sorted({row[0] for row in col_pairs if row[0]})
-        college_types = sorted({row[1] for row in col_pairs if row[1]})
+        states = sorted({row[0] for row in col_rows if row[0]})
+        college_types = sorted({row[1] for row in col_rows if row[1]})
+        course_map: dict[str, str] = {}
+        for row in col_rows:
+            for raw_course in (row[2] or []):
+                cleaned = raw_course.strip() if isinstance(raw_course, str) else ""
+                if cleaned:
+                    course_map.setdefault(cleaned.lower(), cleaned)
+        courses = sorted(course_map.values(), key=lambda c: c.lower())
         career_options = [(row[0], row[1]) for row in careers]
         sector_options = [(row[0], row[1]) for row in sectors]
 
         return {
             "states": states,
             "college_types": college_types,
+            "courses": courses,
             "career_options": career_options,
             "sector_options": sector_options,
             "education_levels": COLLEGE_EDUCATION_LEVELS,

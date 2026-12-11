@@ -2217,6 +2217,154 @@
   letter-spacing: normal;
 }
 
+/* Danger Zone & Permanent Account Deletion Modal */
+.profile-danger-zone {
+  margin-top: 1.5rem;
+  padding: 1.25rem 1.65rem;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  border-color: rgba(214, 127, 127, 0.28);
+}
+
+[data-theme="light"] .profile-danger-zone {
+  border-color: rgba(169, 75, 75, 0.24);
+}
+
+.profile-danger-copy {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.profile-danger-title .icon {
+  color: var(--accent-danger);
+}
+
+.profile-danger-desc {
+  margin: 0.35rem 0 0;
+  font-size: 0.89rem;
+  color: var(--text-secondary);
+  line-height: 1.52;
+}
+
+.profile-danger-actions {
+  flex-shrink: 0;
+}
+
+.delete-account-modal-overlay {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.delete-account-dialog {
+  max-width: 470px;
+  background: var(--bg-elevated-solid);
+}
+
+.delete-account-modal-header {
+  align-items: center;
+}
+
+.delete-account-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.delete-modal-icon-box {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-md);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: rgba(214, 127, 127, 0.12);
+  border: 1px solid rgba(214, 127, 127, 0.34);
+  color: var(--accent-danger);
+}
+
+[data-theme="light"] .delete-modal-icon-box {
+  background: rgba(169, 75, 75, 0.08);
+  border-color: rgba(169, 75, 75, 0.28);
+}
+
+.delete-account-modal-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text-primary);
+}
+
+.delete-account-warning-text {
+  margin: 0 0 1.1rem;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.delete-account-pw-group {
+  margin-bottom: 0;
+}
+
+.password-toggle .pw-icon-hide {
+  display: none;
+}
+
+.password-toggle[aria-label="Hide password"] .pw-icon-show {
+  display: none;
+}
+
+.password-toggle[aria-label="Hide password"] .pw-icon-hide {
+  display: inline-flex;
+}
+
+.delete-account-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  margin-top: 0.65rem;
+  padding: 0.6rem 0.78rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(214, 127, 127, 0.40);
+  background: rgba(214, 127, 127, 0.10);
+  color: var(--accent-danger);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.delete-account-error[hidden] {
+  display: none;
+}
+
+.delete-account-error .icon {
+  margin-top: 2px;
+}
+
+[data-theme="light"] .delete-account-error {
+  border-color: rgba(169, 75, 75, 0.32);
+  background: rgba(169, 75, 75, 0.08);
+}
+
+.delete-account-modal-footer {
+  justify-content: flex-end;
+}
+
+.btn-danger-solid {
+  background: var(--accent-danger);
+  border-color: var(--accent-danger);
+  color: var(--text-inverse);
+  font-weight: 600;
+}
+
+.btn-danger-solid:hover:not(:disabled) {
+  filter: brightness(0.92);
+  transform: translateY(-1px);
+}
+
 @media (max-width: 900px) {
   .profile-workspace {
     padding: 1.5rem 0 2.5rem;
@@ -2263,6 +2411,23 @@
   .profile-email-input-row .btn {
     width: 100%;
   }
+  .profile-danger-zone {
+    padding: 1.2rem;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .profile-danger-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .delete-account-modal-footer {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .delete-account-modal-footer .btn {
+    width: 100%;
+    justify-content: center;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2272,7 +2437,9 @@
   .profile-saved-card,
   .profile-saved-card:hover,
   .profile-matched-badges .badge,
-  .profile-matched-badges .badge:hover {
+  .profile-matched-badges .badge:hover,
+  .btn-danger-solid:hover:not(:disabled),
+  .delete-account-dialog {
     transition: none;
     transform: none;
   }
