@@ -12,7 +12,7 @@ _A personalized career guidance platform for discovering possibilities, explorin
 [![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=flat-square&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
 [![Gemini](https://img.shields.io/badge/Gemini-AI_Assistant-8E75B2?style=flat-square&logo=googlegemini&logoColor=white)](https://ai.google.dev/)
 
-[🌐 LIVE-DEMO](https://pathmate-rxk0.onrender.com) · [Explore Repository](https://github.com/vardhanx1-lgtm/PATHMATE) · [Report an Issue](https://github.com/vardhanx1-lgtm/PATHMATE/issues)
+[🌐 LIVE-DEMO](https://pathmate-m3yo.onrender.com) · [Explore Repository](https://github.com/vardhanx1-lgtm/PATHMATE) · [Report an Issue](https://github.com/vardhanx1-lgtm/PATHMATE/issues)
 
 </div>
 
